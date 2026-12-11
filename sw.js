@@ -1,4 +1,4 @@
-const CACHE="gsp-divine-v15-1";
+const CACHE="gsp-divine-v15-3";
 const ASSETS=["./","./index.html","./manifest.webmanifest","./icon.svg","logo-gsp.jpg","ecole-guinee-bg.jpg"];
 self.addEventListener("install",e=>{self.skipWaiting();e.waitUntil(caches.open(CACHE).then(c=>c.addAll(ASSETS)))});
 self.addEventListener("activate",e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(n=>n!==CACHE).map(n=>caches.delete(n)))).then(()=>self.clients.claim())));

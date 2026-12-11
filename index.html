@@ -198,12 +198,20 @@ main{min-width:0}.topbar{height:66px;background:#fff;border-bottom:1px solid var
 @media(max-width:700px){.doc-card-actions{width:100%;margin-left:0}.doc-card-actions button{width:100%}}
 @media print{.school-print{min-height:0}.blank-line{break-inside:avoid}}
 
+.installBtn{display:none;align-items:center;gap:7px;border:0;border-radius:11px;padding:9px 14px;background:linear-gradient(90deg,#0788fa,#0870dc);color:#fff;font-weight:800;box-shadow:0 5px 14px #0878e840}
+.installBtn.show{display:inline-flex}.installBtn:hover{filter:brightness(1.08)}
+.auth-card .installBtn{width:100%;justify-content:center;margin-top:10px;background:#fff;color:#0759b5;border:1px solid #b9d5f5;box-shadow:none}
+@media(max-width:600px){.top-right .installBtn span{display:none}}
+.netBadge{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:6px 11px;font-size:12px;font-weight:800;background:#e6f7ee;color:#0b7a3e;border:1px solid #bfe6cf;white-space:nowrap}
+.netBadge.off{background:#fff1e0;color:#a85a00;border-color:#f3d2a4}.netBadge.sync{background:#eaf5ff;color:#0759b5;border-color:#b9d5f5}
+.netBadge i{width:8px;height:8px;border-radius:50%;background:currentColor;display:inline-block}
+@media(max-width:600px){.netBadge .t{display:none}}
 </style>
 </head>
 <body>
 <div id="auth" class="auth-screen" style="display:none">
  <section class="auth-visual"><div class="auth-brand"><div class="auth-mark"><img src="logo-gsp.jpg" alt="Logo officiel GSP Divine Grâce"></div><div><strong>Groupe Scolaire Divine Grâce<br>de N’Zérékoré</strong><span class="auth-red-badge">GSP DIVINE GRÂCE</span></div></div><div class="auth-photo-caption"><span class="auth-kicker">L’EXCELLENCE PAR L’ÉDUCATION</span><h1>Construisons<br>l’avenir ensemble.</h1><p>Un espace de gestion scolaire moderne, simple et sécurisé.</p></div><div class="auth-place">📍 Nakoyakpala · N’Zérékoré · Guinée</div></section>
- <section class="auth-panel"><div class="auth-card"><div class="auth-mobile-photo"><div class="auth-mark"><img src="logo-gsp.jpg" alt="Logo GSP Divine Grâce"></div></div><div class="auth-emblem"><img src="logo-gsp.jpg" alt="Logo GSP Divine Grâce"></div><div class="auth-heading"><div class="auth-overline">BIENVENUE DANS VOTRE ESPACE</div><h2 id="authTitle">GSP DIVINE GRÂCE</h2><p id="authInfo">Connectez-vous avec votre adresse e-mail et votre mot de passe.</p></div><div id="authFields"></div><div id="authError" class="danger auth-error" role="alert"></div><button class="primary auth-submit" id="authBtn">Se connecter <span>→</span></button><div class="auth-roles"><div><b>♛</b><span>Fondateur</span></div><div><b>♟</b><span>Directeur</span></div><div><b>▦</b><span>Comptable</span></div><div><b>▤</b><span>Secrétariat</span></div><div><b>◆</b><span>Enseignant</span></div></div><div class="auth-contact"><span>☎ +224 627 54 19 25</span><a href="https://wa.me/224627541925" target="_blank" rel="noopener">WhatsApp ↗</a></div><div class="auth-copyright">© 2026 GSP DIVINE GRÂCE · Propulsé par HABATECH</div></div></section>
+ <section class="auth-panel"><div class="auth-card"><div class="auth-mobile-photo"><div class="auth-mark"><img src="logo-gsp.jpg" alt="Logo GSP Divine Grâce"></div></div><div class="auth-emblem"><img src="logo-gsp.jpg" alt="Logo GSP Divine Grâce"></div><div class="auth-heading"><div class="auth-overline">BIENVENUE DANS VOTRE ESPACE</div><h2 id="authTitle">GSP DIVINE GRÂCE</h2><p id="authInfo">Connectez-vous avec votre adresse e-mail et votre mot de passe.</p></div><div id="authFields"></div><div id="authError" class="danger auth-error" role="alert"></div><button class="primary auth-submit" id="authBtn">Se connecter <span>→</span></button><button class="installBtn" type="button">📲 <span>Installer l'application</span></button><div class="auth-roles"><div><b>♛</b><span>Fondateur</span></div><div><b>♟</b><span>Directeur</span></div><div><b>▦</b><span>Comptable</span></div><div><b>▤</b><span>Secrétariat</span></div><div><b>◆</b><span>Enseignant</span></div></div><div class="auth-contact"><span>☎ +224 627 54 19 25</span><a href="https://wa.me/224627541925" target="_blank" rel="noopener">WhatsApp ↗</a></div><div class="auth-copyright">© 2026 GSP DIVINE GRÂCE · Propulsé par HABATECH</div></div></section>
 </div>
 <div id="lock"><div class="box"><div style="font-size:42px">🔒</div><h3 style="margin:6px 0">GSP DIVINE GRÂCE</h3><div class="muted" style="font-size:13px">Saisissez le code d'accès</div><input id="lockIn" type="password" inputmode="numeric" autocomplete="off"><button class="primary" style="width:100%" id="lockBtn">Déverrouiller</button><div id="lockErr" class="danger" style="font-size:12px;margin-top:8px"></div></div></div>
 <div class="shell">
@@ -229,7 +237,7 @@ main{min-width:0}.topbar{height:66px;background:#fff;border-bottom:1px solid var
  <div class="sidebar-foot" id="sbFoot"></div>
 </aside>
 <main>
- <header class="topbar"><div class="top-left"><button class="iconbtn" id="menuBtn">☰</button><span class="year" id="topYear"></span></div><div class="top-right"><button class="iconbtn" title="Verrouiller" data-act="lock">🔒</button><div class="profile"><div class="avatar">GSP</div><span>Connexion requise</span></div></div></header>
+ <header class="topbar"><div class="top-left"><button class="iconbtn" id="menuBtn">☰</button><span class="year" id="topYear"></span></div><div class="top-right"><span class="netBadge" id="netBadge" title="État de la connexion"><i></i><span class="t">En ligne</span></span><button class="installBtn" title="Installer l'application" aria-label="Installer l'application">📲 <span>Installer</span></button><button class="iconbtn" title="Verrouiller" data-act="lock">🔒</button><div class="profile"><div class="avatar">GSP</div><span>Connexion requise</span></div></div></header>
  <section class="content" id="view"></section>
 </main>
 </div>
@@ -281,7 +289,7 @@ function fromFlat(F){const d=copy(DEF),ph={};
 const BKEY="gsp-divine-base-v15";
 let base={};try{base=JSON.parse(localStorage.getItem(BKEY)||"{}")}catch(e){}
 function persist(){try{localStorage.setItem(KEY,JSON.stringify(S));localStorage.setItem(BKEY,JSON.stringify(base))}catch(e){toast("⚠ Stockage plein ou indisponible")}}
-const schoolRef=()=>fbDb.collection("schools").doc(SCHOOL);
+let PEND=0;const schoolRef=()=>fbDb.collection("schools").doc(SCHOOL);
 let cloudReady=false;
 function diffOps(F){const ops=[];
  for(const p of new Set([...Object.keys(F),...Object.keys(base)])){const [c,id]=p.split("/");if(!can(c,1))continue;
@@ -297,7 +305,7 @@ function flush(){if(!cloudReady||!fbAuth?.currentUser)return;
    if(x.del){b.delete(ref);delete base[x.p]}
    else{if(x.keys){const d={},FP=firebase.firestore.FieldPath;for(const k of x.keys)d[k]=k in x.data?x.data[k]:firebase.firestore.FieldValue.delete();b.set(ref,d,{mergeFields:x.keys.map(k=>new FP(k))})}
     else b.set(ref,x.data,{merge:true});base[x.p]=x.data}}
-  b.commit().then(()=>cloudStatus("Enregistré sur Firebase")).catch(e=>{for(const p in before){if(before[p])base[p]=before[p];else delete base[p]}persist();cloudStatus("Échec cloud : "+e.message);toast("⚠ Modification non enregistrée en ligne : "+e.code)})}
+  PEND+=part.length;b.commit().then(()=>cloudStatus("Enregistré sur Firebase")).catch(e=>{for(const p in before){if(before[p])base[p]=before[p];else delete base[p]}persist();cloudStatus("Échec cloud : "+e.message);toast("⚠ Modification non enregistrée en ligne : "+e.code)}).finally(()=>{PEND=Math.max(0,PEND-part.length);pendUi()})}
  persist()}
 function receive(c,snap){const F=toFlat(S);let changed=false;
  const changes=[...snap.docChanges()];
@@ -399,8 +407,12 @@ function classStats(classId,term){
 function mention(m){if(m==null)return"—";return m>=16?"Très bien":m>=14?"Bien":m>=12?"Assez bien":m>=10?"Passable":"Insuffisant"}
 function apprec(m){if(m==null)return"—";return m>=16?"Excellent":m>=14?"Très bien":m>=12?"Bien":m>=10?"Passable":"Insuffisant"}
 function conseil(m){if(m==null)return"—";return m>=16?"Félicitations du conseil de classe.":m>=14?"Encouragements du conseil de classe.":m>=12?"Travail satisfaisant, peut mieux faire.":m>=10?"Résultats justes, il faut redoubler d'efforts.":"Résultats insuffisants. Avertissement de travail."}
-function nextMat(){S.seq.mat=(S.seq.mat||0)+1;return `GSP-${String(new Date().getFullYear()).slice(2)}-${pad(S.seq.mat)}`}
-function nextRecu(){S.seq.recu=(S.seq.recu||0)+1;return `REC-${new Date().getFullYear()}-${pad(S.seq.recu)}`}
+const devCode=()=>{try{let c=localStorage.getItem("gsp-device-code");if(!c){c=Math.random().toString(36).slice(2,5).toUpperCase().padEnd(3,"X");localStorage.setItem("gsp-device-code",c)}return c}catch(e){return "XXX"}};
+const isOffline=()=>!navigator.onLine||!cloudReady;
+function offNo(k){let n=0;try{n=(+localStorage.getItem("gsp-off-"+k)||0)+1;localStorage.setItem("gsp-off-"+k,n)}catch(e){n=Date.now()%1000}return devCode()+"-"+pad(n)}
+function nextMat(){const y=String(new Date().getFullYear()).slice(2);if(isOffline())return `GSP-${y}-${offNo("mat")}`;S.seq.mat=(S.seq.mat||0)+1;return `GSP-${y}-${pad(S.seq.mat)}`}
+function nextRecu(){const y=new Date().getFullYear();if(isOffline())return `REC-${y}-${offNo("recu")}`;S.seq.recu=(S.seq.recu||0)+1;return `REC-${y}-${pad(S.seq.recu)}`}
+
 function enLettres(n){n=Math.floor(n);if(n===0)return"zéro";
  const u=["","un","deux","trois","quatre","cinq","six","sept","huit","neuf","dix","onze","douze","treize","quatorze","quinze","seize","dix-sept","dix-huit","dix-neuf"],t=["","","vingt","trente","quarante","cinquante","soixante"];
  const b100=(n,fin)=>{if(n<20)return u[n];const d=Math.floor(n/10),r=n%10;
@@ -959,5 +971,31 @@ authShow("login");
 {const p=decodeURIComponent(location.hash.slice(1));cur=PAGES[p]?p:"dashboard";document.querySelectorAll(".nav").forEach(b=>b.classList.toggle("active",b.dataset.page===cur));render()}
 if("serviceWorker" in navigator&&location.protocol.startsWith("http")){navigator.serviceWorker.register("./sw.js").catch(()=>{})}
 window.addEventListener("beforeunload",saveNow);window.addEventListener("pagehide",saveNow);document.addEventListener("visibilitychange",()=>{if(document.hidden)saveNow()});
+
+/* ===== Bouton installateur PWA ===== */
+(()=>{let dp=null;
+const btns=()=>document.querySelectorAll(".installBtn");
+const standalone=()=>matchMedia("(display-mode: standalone)").matches||navigator.standalone===true;
+const ios=/iphone|ipad|ipod/i.test(navigator.userAgent)&&!window.MSStream;
+const show=()=>btns().forEach(b=>b.classList.toggle("show",!standalone()&&(!!dp||ios||/^http/.test(location.protocol))));
+const info=m=>{try{toast(m);const t=document.getElementById("toast");clearTimeout(toast.t);toast.t=setTimeout(()=>t.style.display="none",6000)}catch(_){alert(m)}};
+window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();dp=e;show()});
+window.addEventListener("appinstalled",()=>{dp=null;show();info("Application installée ✔")});
+document.addEventListener("click",async e=>{const b=e.target.closest(".installBtn");if(!b)return;
+ if(dp){dp.prompt();try{await dp.userChoice}catch(_){}dp=null;show()}
+ else if(ios)info("Sur iPhone/iPad : touchez Partager ⬆️ puis « Sur l'écran d'accueil ».");
+ else info("Ouvrez le menu du navigateur (⋮) puis « Installer l'application » ou « Ajouter à l'écran d'accueil ».")});
+matchMedia("(display-mode: standalone)").addEventListener?.("change",show);
+show();setTimeout(show,1500)})();
+
+/* ===== Indicateur hors ligne / saisies en attente ===== */
+function pendCount(){try{return PEND+(cloudReady&&fbAuth?.currentUser?diffOps(toFlat(S)).length:0)}catch(e){return PEND}}
+function pendUi(){const b=document.getElementById("netBadge");if(!b)return;
+ const n=pendCount(),off=!navigator.onLine,t=b.querySelector(".t");
+ b.classList.toggle("off",off);b.classList.toggle("sync",!off&&n>0);
+ t.textContent=off?(n>0?`Hors ligne · ${n} en attente`:"Hors ligne"):(n>0?`Synchronisation… ${n}`:"En ligne");
+ b.title=off?"Pas d'internet : les saisies sont gardées sur cet appareil et seront envoyées au retour de la connexion.":(n>0?"Envoi des saisies en cours.":"Tout est synchronisé.")}
+window.addEventListener("online",()=>{pendUi();try{flush()}catch(e){}});window.addEventListener("offline",pendUi);
+setInterval(pendUi,2000);pendUi();
 </script>
 </body></html>
