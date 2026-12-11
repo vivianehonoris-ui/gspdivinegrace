@@ -1,0 +1,963 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#083b82"><title>GSP Divine Grâce — Gestion scolaire</title>
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg" type="image/svg+xml">
+<style>
+:root{--navy:#082f70;--blue:#0878e8;--sky:#eaf5ff;--gold:#e7b83f;--ink:#102b59;--muted:#6d7f9d;--line:#dce9f7;--shadow:0 8px 24px #123d7115}
+*{box-sizing:border-box}body{margin:0;background:#f3f8ff;color:var(--ink);font:15px Inter,Segoe UI,Arial,sans-serif}
+button,input,select{font:inherit}button{cursor:pointer}
+.shell{display:grid;grid-template-columns:260px 1fr;min-height:100vh}
+aside{background:linear-gradient(180deg,#06347c,#061f52);color:#fff;padding:18px 14px;position:sticky;top:0;height:100vh;overflow:auto}
+.brand{display:flex;align-items:center;gap:12px;padding:8px 6px 20px;border-bottom:1px solid #ffffff25}
+.crest{width:54px;height:54px;border-radius:12px;background:#fff;display:grid;place-items:center;overflow:hidden;padding:2px;box-shadow:0 5px 18px #0003}.crest img{width:100%;height:100%;object-fit:contain}
+.brand strong{display:block;font-size:15px;letter-spacing:.4px}.brand small{color:#c7ddff;font-size:11px}
+.location{font-size:11px;color:#d5e6ff;padding:14px 8px 18px;line-height:1.7}
+nav{display:grid;gap:5px}.nav{border:0;background:transparent;color:#e9f3ff;text-align:left;padding:11px 12px;border-radius:12px;display:flex;gap:12px;align-items:center;font-weight:600}
+.nav .ico{width:23px;text-align:center;font-size:18px}.nav:hover,.nav.active{background:linear-gradient(90deg,#0788fa,#0870dc);box-shadow:0 5px 14px #001c4c70;color:#fff}
+.sidebar-foot{margin-top:25px;padding:13px;border:1px solid #ffffff35;border-radius:14px;color:#d4e7ff;font-size:11px;line-height:1.6}.sidebar-foot a{display:flex;align-items:center;gap:7px;color:#fff;text-decoration:none;font-weight:700;margin-top:8px;padding:7px 8px;border-radius:9px;background:#ffffff12}.sidebar-foot a:hover{background:#ffffff25}.contact-footer{display:block;overflow:hidden;white-space:nowrap;width:100%;max-width:100%;padding:9px 0;border:1px solid #b9d5f5;border-radius:10px;background:linear-gradient(90deg,#eaf4ff,#fff);color:#084a91;font-weight:800}.contact-footer .ticker-track{display:inline-flex;align-items:center;gap:30px;min-width:max-content;padding-left:100%;animation:contactTicker 24s linear infinite}.contact-footer:hover .ticker-track{animation-play-state:paused}.contact-footer a{color:#0759b5;font-weight:900;text-decoration:none}.contact-footer a:hover{text-decoration:underline}@keyframes contactTicker{from{transform:translateX(0)}to{transform:translateX(-100%)}}@media(prefers-reduced-motion:reduce){.contact-footer .ticker-track{animation:none;padding-left:0}}
+main{min-width:0}.topbar{height:66px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 25px;position:sticky;top:0;z-index:4}
+.top-left,.top-right{display:flex;align-items:center;gap:14px}.year{border:1px solid var(--line);background:#f8fbff;padding:9px 14px;border-radius:12px;color:var(--ink);font-weight:700}
+.iconbtn{border:0;background:#f1f7ff;color:#174b8c;width:38px;height:38px;border-radius:12px;font-size:18px}
+.profile{display:flex;align-items:center;gap:9px;font-weight:700}.avatar{width:37px;height:37px;border-radius:50%;background:#d9eaff;color:#0753a9;display:grid;place-items:center;font-weight:800}
+.content{padding:20px 24px 26px;max-width:1700px;margin:auto}
+.hero{min-height:190px;border-radius:22px;overflow:hidden;position:relative;padding:26px 30px;color:#fff;background:linear-gradient(105deg,rgba(4,35,86,.88) 0%,rgba(5,73,137,.68) 58%,rgba(4,65,119,.40) 100%),url("ecole-guinee-bg.jpg") center 48%/cover no-repeat;box-shadow:var(--shadow)}
+.hero:after{content:"🎓";position:absolute;right:6%;bottom:-28px;font-size:150px;opacity:.22;transform:rotate(-12deg)}
+.hero h1{margin:0 0 5px;font-size:clamp(25px,3vw,39px);letter-spacing:.5px}.hero p{margin:0;color:#e2f1ff;font-weight:600}.ribbon{display:inline-block;margin-top:17px;padding:8px 14px;border-radius:8px;background:linear-gradient(90deg,#f5d36e,#d99b23);color:#172d54;font-weight:800}
+.hero-loc{position:absolute;right:25px;bottom:20px;font-weight:700;font-size:13px;z-index:1}
+.stats{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:13px;margin:16px 0}
+.stat{background:#fff;border:1px solid var(--line);border-radius:17px;padding:15px;box-shadow:var(--shadow);display:flex;align-items:center;gap:12px;min-width:0}
+.stat-ico{width:49px;height:49px;flex:0 0 49px;border-radius:14px;display:grid;place-items:center;font-size:23px;color:white;background:linear-gradient(145deg,#168df3,#0759c8)}
+.stat:nth-child(2) .stat-ico{background:linear-gradient(145deg,#a16aff,#6632c9)}.stat:nth-child(3) .stat-ico{background:linear-gradient(145deg,#35d77b,#079a50)}.stat:nth-child(4) .stat-ico{background:linear-gradient(145deg,#ffbd45,#f07800)}.stat:nth-child(5) .stat-ico{background:linear-gradient(145deg,#ff6685,#d92352)}
+.stat label{display:block;color:var(--muted);font-size:12px;font-weight:700}.stat strong{font-size:clamp(17px,1.8vw,25px);white-space:nowrap}
+.panels{display:grid;grid-template-columns:1.35fr 1fr 1.05fr;gap:14px}
+.panel{background:#fff;border:1px solid var(--line);border-radius:18px;padding:17px;box-shadow:var(--shadow);min-width:0}
+.panel h3{margin:0 0 16px;font-size:16px}
+.chart{height:190px;display:flex;align-items:end;gap:12px;padding:10px 8px 25px;border-bottom:1px solid var(--line);background:repeating-linear-gradient(to bottom,transparent 0,transparent 37px,#eaf1fa 38px)}
+.bar{flex:1;min-width:12px;border-radius:7px 7px 0 0;background:linear-gradient(180deg,#49b3ff,#0969d4);position:relative}
+.bar span{position:absolute;top:-23px;left:50%;transform:translateX(-50%);font-size:10px;font-weight:800;background:#0759bb;color:white;padding:3px 5px;border-radius:5px}
+.chart-labels{display:flex;justify-content:space-around;font-size:10px;color:var(--muted);margin-top:8px}
+.cycles{display:grid;gap:13px}.cycle{display:grid;grid-template-columns:95px 1fr 35px;align-items:center;gap:8px;font-size:12px}.track{height:9px;background:#edf3fb;border-radius:20px;overflow:hidden}.fill{height:100%;border-radius:20px;background:linear-gradient(90deg,#12a5fa,#0757bd)}
+.activity{display:grid;gap:12px}.activity-row{display:flex;gap:10px;align-items:center;padding-bottom:10px;border-bottom:1px solid #edf2f8}.activity-ico{width:34px;height:34px;border-radius:11px;background:#e8f4ff;display:grid;place-items:center}.activity-row b{font-size:12px}.activity-row small{display:block;color:var(--muted);margin-top:3px;font-size:11px}
+.quick{margin-top:15px}.quick-grid{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:9px}
+.quick button{border:0;border-radius:14px;min-height:83px;color:white;font-weight:700;background:linear-gradient(145deg,#1ba3fa,#0756bd);box-shadow:0 5px 12px #0759b52a;padding:10px 5px}
+.quick button:nth-child(3n+2){background:linear-gradient(145deg,#43d67e,#07944a)}.quick button:nth-child(3n){background:linear-gradient(145deg,#ffbd4d,#e87500)}.quick button span{display:block;font-size:22px;margin-bottom:5px}
+.footer{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:16px;padding:12px 4px;color:#617895;font-size:11px}
+.page-title{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:4px 0 16px}.page-title h2{margin:0;font-size:25px}.primary{border:0;border-radius:11px;background:linear-gradient(90deg,#087fe9,#0756b8);color:white;padding:11px 16px;font-weight:800;box-shadow:0 5px 12px #0759b52b}
+.table-wrap{overflow:auto;background:white;border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow)}table{border-collapse:collapse;width:100%;min-width:650px}th,td{text-align:left;padding:14px 15px;border-bottom:1px solid #edf2f8;font-size:13px}th{background:#f4f8fe;color:#456080;font-size:11px;text-transform:uppercase;letter-spacing:.4px}
+.search{border:1px solid var(--line);border-radius:11px;padding:11px 13px;min-width:220px;background:white}
+.notice{padding:14px;border-radius:13px;background:#edf6ff;color:#245182;font-size:13px;margin:12px 0}
+.modal-bg{position:fixed;inset:0;background:#061a38a8;display:none;place-items:center;padding:18px;z-index:10}.modal{background:white;border-radius:18px;padding:22px;width:min(480px,100%);box-shadow:0 20px 60px #001c4c55}.modal h3{margin-top:0}.modal input,.modal select{width:100%;padding:11px;border:1px solid var(--line);border-radius:10px;margin:6px 0 13px}.modal-actions{display:flex;justify-content:flex-end;gap:8px}.secondary{border:1px solid var(--line);background:#f5f9ff;padding:10px 14px;border-radius:10px}
+@media(max-width:1100px){.stats{grid-template-columns:repeat(3,1fr)}.panels{grid-template-columns:1fr 1fr}.panels .panel:last-child{grid-column:1/-1}.quick-grid{grid-template-columns:repeat(5,1fr)}}
+@media(max-width:720px){.shell{grid-template-columns:1fr}aside{position:fixed;z-index:8;left:-275px;width:260px;transition:left .25s}aside.open{left:0}.topbar{padding:0 13px;height:58px}.content{padding:13px}.hero{padding:22px 19px;min-height:165px;background-position:center 48%}.hero-loc{left:20px;right:auto;bottom:12px;font-size:11px}.stats{grid-template-columns:repeat(2,1fr);gap:8px}.stat{padding:11px;gap:8px}.stat-ico{width:39px;height:39px;flex-basis:39px;font-size:18px}.stat strong{font-size:17px}.panels{grid-template-columns:1fr}.panels .panel:last-child{grid-column:auto}.quick-grid{grid-template-columns:repeat(3,1fr)}.quick button{min-height:75px}.profile span{display:none}.year{font-size:11px;padding:8px}.footer{font-size:10px}}
+
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0 14px}.tab{border:1px solid var(--line);background:#fff;padding:9px 14px;border-radius:10px;font-weight:700;color:var(--ink)}.tab.on{background:linear-gradient(90deg,#087fe9,#0756b8);color:#fff;border-color:transparent}
+.badge{display:inline-block;padding:3px 9px;border-radius:20px;font-size:11px;font-weight:700;white-space:nowrap}.b-ok{background:#e1f7ea;color:#07763c}.b-warn{background:#fff1d6;color:#a65f00}.b-bad{background:#ffe3e8;color:#b81d3d}.b-info{background:#e3f1ff;color:#0b5cb5}
+.modal.wide{width:min(660px,100%);max-height:92vh;overflow:auto}.grid2{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}.grid2 .full{grid-column:1/-1}
+.modal label{font-size:12px;font-weight:700;color:var(--muted)}.modal textarea{width:100%;padding:11px;border:1px solid var(--line);border-radius:10px;margin:6px 0 13px;font:inherit;min-height:70px}
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:12px 0}.toolbar select,.toolbar input[type=date],.toolbar input[type=number]{border:1px solid var(--line);border-radius:11px;padding:10px 12px;background:#fff}
+.sm{padding:5px 9px;font-size:12px;border-radius:8px}.danger{color:#b81d3d}.muted{color:var(--muted)}
+.cycle.wide{grid-template-columns:150px 1fr 100px}.cycle.wide b:last-child{text-align:right}
+.mk{display:inline-flex;gap:4px}.mk button{border:1px solid var(--line);background:#fff;border-radius:8px;width:36px;height:32px;font-weight:800;color:#6d7f9d}.mk .P.on{background:#07944a;color:#fff;border-color:#07944a}.mk .A.on{background:#d92352;color:#fff;border-color:#d92352}.mk .R.on{background:#f07800;color:#fff;border-color:#f07800}
+.gin{width:80px;padding:7px;border:1px solid var(--line);border-radius:8px;text-align:center}
+.edt{min-width:760px}.edt td{padding:6px;vertical-align:top;height:62px;min-width:110px}.edt .cell{width:100%;min-height:50px;border:1px dashed #c4d8ee;background:#fafdff;border-radius:10px;font-size:11px;padding:6px;text-align:left;color:var(--ink)}.edt .cell.f{border:1px solid #9fcaf5;background:#e8f4ff}
+#printDoc{display:none;position:fixed;inset:0;background:#fff;z-index:30;overflow:auto;padding:16px}.doc-actions{position:sticky;top:0;background:#fff;padding:8px 0;display:flex;gap:8px;justify-content:flex-end;z-index:2}
+.bul{max-width:800px;margin:0 auto 24px;border:2px solid #082f70;padding:22px;font-size:13px;page-break-after:always;background:#fff}.bul h2{margin:0;text-align:center;color:#082f70}.bul .sub{text-align:center;color:#456080;font-size:12px;margin:3px 0}.bul .ttl{text-align:center;font-weight:800;background:#082f70;color:#fff;padding:7px;margin:12px 0;letter-spacing:.5px}
+.bul .info{display:grid;grid-template-columns:1fr 1fr;gap:4px 18px;margin-bottom:10px}.bul table{min-width:0;border:1px solid #082f70}.bul th,.bul td{border:1px solid #9db4d4;padding:6px 8px;font-size:12px}.bul th{background:#e8f1fc}.bul .sign{display:flex;justify-content:space-between;margin-top:28px;font-weight:700}
+.recu{max-width:640px;margin:0 auto;border:2px solid #082f70;padding:22px}.recu h2{margin:0;color:#082f70;text-align:center}.recu .row{display:flex;justify-content:space-between;gap:12px;border-bottom:1px dotted #9db4d4;padding:7px 0}.recu .big{font-size:20px;font-weight:800;color:#082f70;text-align:center;margin:14px 0}
+#toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:#082f70;color:#fff;padding:11px 18px;border-radius:12px;z-index:50;display:none;box-shadow:0 8px 24px #0004;font-weight:600}
+#lock{position:fixed;inset:0;background:linear-gradient(160deg,#06347c,#061f52);z-index:60;display:none;place-items:center;padding:20px}#lock .box{background:#fff;border-radius:20px;padding:28px;width:min(360px,100%);text-align:center}#lock input{width:100%;padding:12px;border:1px solid var(--line);border-radius:10px;margin:14px 0;text-align:center;font-size:20px;letter-spacing:6px}
+.ph{width:76px;height:76px;border-radius:50%;object-fit:cover;background:#eaf5ff;border:2px solid var(--line)}.av{width:34px;height:34px;border-radius:50%;object-fit:cover;vertical-align:middle;margin-right:9px;background:#d9eaff;display:inline-grid;place-items:center;font-weight:800;color:#0753a9;font-size:12px}.crest img{width:100%;height:100%;object-fit:contain;border-radius:16px}.bul .ph,.bul .logo{float:right}.logo{height:60px;object-fit:contain}
+.seals{display:flex;gap:6px;justify-content:center;align-items:center;margin-top:6px;min-height:10px}.seals img{max-height:90px;max-width:140px;object-fit:contain}
+.panels.two{grid-template-columns:1fr 1fr}.grid2 input{width:100%;padding:11px;border:1px solid var(--line);border-radius:10px;margin:6px 0 13px}.grid2 label{display:block}.panel div{min-width:0}input[type=file]{max-width:100%;width:100%;min-width:0;font-size:12px}
+@media(max-width:1100px){.panels.two{grid-template-columns:1fr 1fr}}
+@media(max-width:720px){.panels.two{grid-template-columns:1fr}.search{min-width:0;width:100%}.toolbar>*{max-width:100%}.panel h3 select{float:none;display:block;margin-top:6px}}
+.pbar{height:7px;background:#edf3fb;border-radius:20px;overflow:hidden;min-width:70px}.pbar i{display:block;height:100%;background:linear-gradient(90deg,#12a5fa,#0757bd)}
+.stat strong{font-size:clamp(16px,1.5vw,22px)}.stats.four{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:720px){.grid2{grid-template-columns:1fr}.stats.four{grid-template-columns:repeat(2,1fr)}.cycle.wide{grid-template-columns:100px 1fr 80px}}
+/* Bordures renforcées des cartes : contraste net sur le fond photographique */
+.stat,.panel,.table-wrap,.notice,.modal,.quick button{
+  border:1.5px solid #a9c8ee;
+  box-shadow:0 0 0 2px rgba(255,255,255,.82),0 7px 20px rgba(8,47,112,.12);
+}
+.stat,.panel,.table-wrap,.quick button{transition:border-color .18s ease,box-shadow .18s ease,transform .18s ease}
+.stat:hover,.panel:hover,.table-wrap:hover,.quick button:hover{
+  border-color:#287fda;
+  box-shadow:0 0 0 2px rgba(40,127,218,.10),0 10px 24px rgba(8,47,112,.17);
+}
+.stat{border-radius:17px}.panel{border-radius:18px}.table-wrap{border-radius:16px}
+.quick button{border-radius:14px;border-width:1.5px;border-color:rgba(255,255,255,.75)}
+@media(max-width:720px){.stat,.panel,.table-wrap{border-width:1.5px;box-shadow:0 0 0 1px rgba(255,255,255,.8),0 5px 14px rgba(8,47,112,.12)}}
+@media print{body>*:not(#printDoc){display:none!important}#printDoc{display:block!important;position:static;padding:0}.doc-actions{display:none}.bul{border-width:1px;margin:0}body{background:#fff}}
+
+/* Connexion premium responsive GSP Divine Grâce */
+.auth-password{position:relative}.auth-card #authFields .auth-password input{padding-right:52px}.auth-password button{position:absolute;right:8px;top:7px;width:36px;height:34px;border:0;border-radius:8px;background:#edf5ff;color:#0759b5;font-size:17px}
+.auth-screen{position:fixed;inset:0;z-index:80;display:grid;grid-template-columns:minmax(0,1.12fr) minmax(440px,.88fr);background:#f5f9ff;overflow:auto}
+.auth-visual{position:relative;min-height:100vh;padding:clamp(28px,5vw,70px);display:flex;flex-direction:column;justify-content:space-between;color:#fff;background:linear-gradient(115deg,rgba(3,35,91,.88),rgba(4,73,143,.48) 60%,rgba(5,51,111,.16)),url("ecole-guinee-bg.jpg") center/cover no-repeat}
+.auth-visual:after{content:"";position:absolute;inset:auto 0 0;height:28%;background:linear-gradient(transparent,rgba(2,31,77,.62));pointer-events:none}
+.auth-brand{display:flex;align-items:center;gap:15px;position:relative;z-index:1}.auth-mark{width:58px;height:58px;display:grid;place-items:center;border-radius:15px;background:#fff;overflow:hidden;box-shadow:0 8px 25px #001b4c55;padding:3px}.auth-mark img{width:100%;height:100%;object-fit:contain}.auth-brand strong{display:block;font-size:clamp(19px,2vw,28px);letter-spacing:.3px}.auth-brand span{display:block;color:#e0efff;font-size:13px;margin-top:4px}
+.auth-photo-caption{position:relative;z-index:1;max-width:580px;margin:50px 0}.auth-kicker{display:inline-block;padding:8px 13px;border-radius:30px;background:#ffffff20;border:1px solid #ffffff55;font-size:11px;font-weight:800;letter-spacing:1.4px}.auth-photo-caption h1{font-size:clamp(42px,5vw,68px);line-height:1.04;margin:20px 0 13px;letter-spacing:-1.5px}.auth-photo-caption p{font-size:17px;color:#e8f3ff;max-width:430px;line-height:1.6}.auth-place{position:relative;z-index:1;font-weight:700;font-size:14px;color:#f1f7ff}
+.auth-panel{display:grid;place-items:center;padding:34px 28px;background:radial-gradient(ellipse at 50% 0,#e6f2ff 0,transparent 48%),#f8fbff}.auth-card{width:min(100%,480px);padding:34px 38px 25px;background:#fff;border:1px solid #d9e8fa;border-radius:26px;box-shadow:0 22px 65px rgba(7,54,115,.13);text-align:center}.auth-emblem{width:82px;height:82px;margin:-2px auto 15px;display:grid;place-items:center;border-radius:18px;background:#fff;border:2px solid #e7bd4d;box-shadow:0 5px 18px #0b43801c;overflow:hidden;padding:3px}.auth-emblem img{width:100%;height:100%;object-fit:contain}.auth-overline{font-size:10px;letter-spacing:1.5px;color:#a87914;font-weight:900}.auth-heading h2{color:#082f70;font-size:25px;margin:8px 0 6px}.auth-heading p{color:#71839d;font-size:13px;line-height:1.5;margin:0 0 23px}.auth-card #authFields{text-align:left}.auth-card #authFields label{display:block;color:#284a76;font-size:12px;font-weight:800;margin:0 0 6px}.auth-card #authFields input{width:100%;height:49px;border:1px solid #cbdcf0;border-radius:12px;background:#fbfdff;padding:0 14px;margin:0 0 15px;color:#102b59;outline:none;transition:.18s}.auth-card #authFields input:focus{border-color:#1684e9;box-shadow:0 0 0 3px #1684e91c;background:#fff}.auth-submit{width:100%;height:51px;border-radius:13px;font-size:15px;letter-spacing:.2px;margin-top:4px;box-shadow:0 8px 18px #0759b538}.auth-submit span{font-size:21px;margin-left:8px}.auth-error{font-size:12px;margin:0 0 10px;min-height:15px;text-align:left}.auth-roles{display:grid;grid-template-columns:repeat(5,1fr);gap:7px;margin:22px 0 17px}.auth-roles div{min-width:0;padding:10px 3px 8px;border:1px solid #e0eaf6;border-radius:11px;background:#f9fcff}.auth-roles b{display:block;color:#0759b5;font-size:19px;margin-bottom:4px}.auth-roles div:first-child b{color:#d59a13}.auth-roles span{display:block;font-size:9px;font-weight:800;color:#385779;white-space:nowrap}.auth-contact{display:flex;justify-content:center;align-items:center;gap:16px;padding-top:13px;border-top:1px solid #edf2f8;font-size:12px;font-weight:800;color:#31547d}.auth-contact a{color:#07864d;text-decoration:none}.auth-copyright{margin-top:16px;font-size:10px;color:#8a9bb1}.auth-mobile-photo{display:none}
+@media(max-width:850px){.auth-screen{grid-template-columns:1fr;background:#f5f9ff}.auth-visual{display:none}.auth-panel{min-height:100vh;padding:18px 14px;align-items:start;background:linear-gradient(180deg,#eaf4ff 0,#f8fbff 42%)}.auth-card{width:min(100%,480px);padding:0 22px 22px;border-radius:22px;margin:auto}.auth-mobile-photo{height:145px;margin:0 -22px 22px;display:flex;justify-content:center;align-items:center;border-radius:21px 21px 38% 38%;background:linear-gradient(0deg,rgba(3,43,102,.35),rgba(3,43,102,.05)),url("ecole-guinee-bg.jpg") center 42%/cover no-repeat}.auth-mobile-photo .auth-mark{width:66px;height:66px;border:3px solid #e7bd4d;border-radius:50%;font-size:34px}.auth-emblem{display:none}.auth-heading h2{font-size:23px}.auth-roles{gap:5px;margin:19px 0 15px}.auth-roles div{padding:8px 1px}.auth-roles span{font-size:8px}.auth-contact{flex-wrap:wrap;gap:10px}.auth-copyright{padding-bottom:4px}}
+@media(max-width:380px){.auth-card{padding-left:15px;padding-right:15px}.auth-mobile-photo{margin-left:-15px;margin-right:-15px}.auth-roles span{font-size:7px}.auth-contact{font-size:11px}}
+
+ 
+/* V10 — identité officielle GSP Divine Grâce */
+.auth-visual{background-image:linear-gradient(115deg,rgba(0,42,126,.82),rgba(0,80,170,.38) 58%,rgba(0,35,100,.18)),url("ecole-guinee-bg.jpg");background-position:center;background-size:cover}
+.auth-brand{align-items:center;gap:18px}
+.auth-brand strong{font-size:clamp(20px,2.1vw,30px);line-height:1.12;font-weight:900;text-shadow:0 2px 8px #001d55}
+.auth-red-badge{display:inline-block!important;margin-top:8px!important;padding:5px 17px;border-radius:22px;background:#e51b23;border:2px solid #fff;color:#fff!important;font-size:15px!important;font-weight:900;letter-spacing:.5px;box-shadow:0 3px 12px #001b4c55}
+.auth-photo-caption h1{font-size:clamp(38px,4.7vw,64px);text-shadow:0 3px 14px #001c4d}
+.auth-place{font-size:15px;text-shadow:0 2px 7px #001b4c}
+.auth-card{border:2px solid #d6e5fa;box-shadow:0 22px 65px rgba(0,39,110,.18)}
+.auth-heading h2{font-weight:950;letter-spacing:-.4px}
+.auth-submit{background:linear-gradient(100deg,#0879ed,#092fc5)!important;border:1px solid #052b9e!important;box-shadow:0 5px 13px #0647b833}
+.auth-roles div{background:#fff;border:1px solid #d4e2f5;box-shadow:0 3px 8px #062c6414}
+.auth-roles div:first-child{border-color:#f0d38a}
+.auth-contact a{font-weight:900}
+@media(max-width:850px){
+ .auth-mobile-photo{height:190px;margin:0 -22px 18px;border-radius:21px 21px 42% 42%;background-image:linear-gradient(0deg,rgba(0,45,130,.28),rgba(0,40,100,.08)),url("ecole-guinee-bg.jpg");background-position:center 40%;background-size:cover}
+ .auth-mobile-photo .auth-mark{width:112px;height:112px;border-radius:20px;border:3px solid #fff;box-shadow:0 6px 20px #001b4c55;background:#fff;padding:4px}
+ .auth-card{padding-bottom:18px}
+ .auth-emblem{display:none}
+ .auth-heading h2{font-size:24px;color:#0739b2}
+ .auth-heading p{margin-bottom:18px}
+ .auth-roles{margin:17px -5px 15px}
+ .auth-roles div{padding:8px 1px}
+ .auth-contact{background:linear-gradient(110deg,#0736a8,#075bd0);color:#fff;margin:15px -22px -18px;padding:18px 8px;border-radius:0 0 22px 22px;border:0}
+ .auth-contact a{color:#fff}
+ .auth-copyright{padding:12px 0 0}
+}
+
+
+/* Documents imprimables */
+.doc-template-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:13px;margin-top:16px}
+.doc-template-card{display:flex;align-items:center;gap:10px;background:#fff;border:1px solid #d8e6f7;border-radius:14px;padding:13px;box-shadow:0 4px 15px #0a36720b}
+.doc-template-icon{width:42px;height:42px;border-radius:11px;background:#edf5ff;display:grid;place-items:center;font-size:22px}
+.doc-template-card b,.doc-template-card small{display:block}.doc-template-card small{font-size:11px;color:#71839d;margin-top:4px}.doc-template-card button{margin-left:auto;white-space:nowrap}
+#printDoc{background:#e9eff7;padding:20px;overflow:auto}
+.school-print,.student-card-print{background:#fff;color:#14233c;max-width:820px;margin:18px auto;padding:34px 42px 70px;min-height:1050px;border:1px solid #d5e1ef;box-shadow:0 8px 30px #001b4c15;font-family:Arial,sans-serif;position:relative}
+.school-doc-head{display:flex;align-items:center;gap:18px;border-bottom:4px solid #0752bd;padding-bottom:13px;margin-bottom:24px}
+.doc-logo{width:88px;height:88px;object-fit:contain}.school-doc-head h2{margin:0;color:#082e7b;font-size:21px}.school-doc-head p{margin:6px 0 0;font-size:11px}
+.doc-red{display:inline-block;background:#e51b23;color:#fff;padding:4px 16px;border-radius:20px;margin-top:6px;font-size:12px}
+.doc-title{text-align:center;color:#fff;background:linear-gradient(90deg,#0738a8,#0865d5);padding:11px;border-radius:8px;font-size:20px;margin:20px 0 8px}
+.doc-subtitle{text-align:center;font-weight:bold;margin-bottom:18px}
+.school-print h4{background:#eaf2ff;color:#083b9c;padding:8px;border-left:5px solid #e51b23;margin:22px 0 12px}
+.school-print p{line-height:1.7;font-size:13px}.doc-fields{display:grid;grid-template-columns:1fr 1fr;gap:4px 20px}
+.doc-date{text-align:right;margin-top:30px}.doc-sign-row{display:flex;justify-content:space-between;gap:40px;margin-top:50px;text-align:center;font-weight:bold;font-size:12px;min-height:75px}
+.doc-table{width:100%;border-collapse:collapse;margin:18px 0;font-size:12px}.doc-table th{background:#073da8;color:#fff}.doc-table td,.doc-table th{border:1px solid #9fb7d8;padding:8px;text-align:left}.doc-table tr:nth-child(even){background:#f1f6ff}
+.doc-footer{position:absolute;bottom:16px;left:42px;right:42px;border-top:3px solid #0752bd;padding-top:8px;font-size:10px;color:#17417d}.doc-footer span{float:right;color:#e51b23;font-weight:bold}
+.doc-stamp{display:inline-grid;place-items:center;width:74px;height:74px;border:3px double #e51b23;color:#e51b23;border-radius:50%;font-weight:bold;transform:rotate(-12deg)}
+.doc-sign,.doc-seal{max-width:110px;max-height:70px;object-fit:contain}
+.student-card-print{max-width:540px;min-height:340px;padding:22px;border:3px solid #073da8;border-radius:16px}.student-card-print h2{text-align:center;background:#073da8;color:#fff;padding:10px}.card-info{display:flex;gap:18px;margin:20px 0}.student-photo{width:105px;height:130px;border:1px solid #9cb4d5;display:grid;place-items:center;color:#8094af}.card-bottom{background:#073da8;color:#fff;padding:9px;text-align:center}
+@media(max-width:700px){.doc-template-card{flex-wrap:wrap}.doc-template-card button{width:100%}.school-print{padding:20px;min-height:0}.school-doc-head h2{font-size:15px}.doc-logo{width:65px;height:65px}.doc-fields{grid-template-columns:1fr}}
+@media print{
+ body *{visibility:hidden!important}#printDoc,#printDoc *{visibility:visible!important}
+ #printDoc{display:block!important;position:absolute;inset:0;background:#fff;padding:0;overflow:visible}
+ .doc-actions{display:none!important}.school-print,.student-card-print{box-shadow:none;border:0;margin:0 auto;max-width:none;min-height:0;padding:12mm 13mm;page-break-after:always}
+ .school-print:last-child{page-break-after:auto}.page-break{page-break-before:always}
+ @page{size:A4;margin:0}
+}
+
+
+/* Carte scolaire PVC officielle — 85,6 × 54 mm */
+.student-card-print.pvc-card{width:85.6mm;height:54mm;min-height:54mm;max-width:85.6mm;margin:18px auto;padding:2.1mm 2.3mm;box-sizing:border-box;overflow:hidden;border:0;border-radius:3mm;background:linear-gradient(145deg,#fff 0%,#f3f8ff 65%,#e8f2ff 100%);box-shadow:0 8px 26px #001b4c25;position:relative;font-family:Arial,sans-serif}
+.pvc-card:before{content:"";position:absolute;left:0;right:0;top:0;height:13mm;background:linear-gradient(110deg,#061e78,#0876e8);clip-path:polygon(0 0,100% 0,100% 68%,72% 100%,0 76%)}
+.pvc-top{height:12mm;position:relative;z-index:1;display:flex;align-items:center;gap:2mm;color:white}
+.pvc-top>img{width:12mm;height:12mm;object-fit:contain;background:#fff;border:1px solid #fff;border-radius:1.5mm}
+.pvc-school{flex:1;text-align:center;line-height:1.08;text-shadow:0 1px 2px #001b4c}
+.pvc-school strong{display:block;font-size:7pt;font-weight:900}
+.pvc-school b{display:inline-block;background:#e51b23;border:1px solid #fff;border-radius:8mm;padding:.5mm 3mm;font-size:7pt;margin-top:.6mm}
+.pvc-school small{display:block;color:#fff;font-size:5.3pt;margin-top:.5mm}
+.pvc-school-photo{width:13mm;height:11mm;border-radius:1.5mm;background:url("ecole-guinee-bg.jpg") center/cover;border:1px solid #fff}
+.pvc-title{position:relative;margin:1.4mm auto .6mm;width:65%;text-align:center;background:#073da8;color:#fff;border-radius:8mm;padding:1mm;font-size:10pt;font-weight:900;letter-spacing:.4pt}
+.pvc-year{text-align:center;color:#fff;background:#e51b23;border-radius:8mm;width:53%;margin:0 auto 1.5mm;padding:.6mm;font-size:6pt;font-weight:900;position:relative}
+.pvc-content{display:grid;grid-template-columns:21mm 1fr 15mm;gap:1.8mm;align-items:center;position:relative;z-index:1}
+.pvc-student-photo{height:26mm;width:21mm;border:1px solid #0752bd;border-radius:2mm;background:#eaf3ff;display:grid;place-items:center;overflow:hidden;color:#51719a;font-size:6pt}
+.pvc-student-photo img{width:100%;height:100%;object-fit:cover}
+.pvc-details p{display:flex;gap:1mm;align-items:baseline;margin:0;padding:.8mm 0;border-bottom:.25mm solid #b9cce5;font-size:6.1pt;line-height:1.1;white-space:nowrap}
+.pvc-details p b{color:#092e80;min-width:17mm}.pvc-details p strong{color:#101827;font-size:6.5pt}
+.pvc-qr{border:1px solid #0752bd;border-radius:1.5mm;background:#fff;padding:.8mm;text-align:center}
+.pvc-qr canvas,.pvc-qr img{width:13mm!important;height:13mm!important;display:block;margin:auto}.pvc-qr small{font-size:4pt;color:#123d83}
+.pvc-barcode{position:absolute;left:27mm;bottom:4mm;font-family:monospace;font-size:5pt;letter-spacing:1.1pt;color:#111;border-left:1px solid #111;border-right:1px solid #111;padding:1mm 2mm;background:repeating-linear-gradient(90deg,#111 0 .35mm,transparent .35mm .75mm,#111 .75mm 1mm,transparent 1mm 1.5mm)}
+.pvc-seal{position:absolute;right:3mm;bottom:2.7mm;width:10mm;height:10mm;border:1px solid #dc1d24;color:#c51c25;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:5pt;font-weight:900;background:#fff;text-align:center}
+.pvc-seal img{max-width:8mm;max-height:7mm;object-fit:contain}.pvc-seal small{font-size:3.4pt}
+.pvc-bottom{position:absolute;bottom:0;left:0;right:0;height:2mm;background:linear-gradient(90deg,#06247e,#0879e8);color:#fff;display:flex;justify-content:space-between;padding:0 2mm;font-size:4.2pt;align-items:center}
+.qr-fallback{font-size:5pt;color:#b42318}
+@media print{
+ #printDoc .student-card-print.pvc-card{width:85.6mm!important;height:54mm!important;min-height:54mm!important;max-width:85.6mm!important;margin:0!important;padding:2.1mm 2.3mm!important;border-radius:3mm!important;box-shadow:none!important;page-break-after:always}
+ @page{size:85.6mm 54mm;margin:0}
+}
+
+
+.doc-card-actions{display:flex;flex-direction:column;gap:5px;margin-left:auto}
+.blank-line{display:flex;align-items:baseline;gap:8px;margin:8px 0!important;min-height:18px}
+.blank-line b{white-space:nowrap;min-width:145px}.blank-line span{border-bottom:1px solid #637d9e;flex:1;height:16px}
+.qr-blank{width:13mm;height:13mm;border:1px dashed #6f88ad;display:grid;place-items:center;color:#55739c;font-size:7pt;font-weight:bold}
+@media(max-width:700px){.doc-card-actions{width:100%;margin-left:0}.doc-card-actions button{width:100%}}
+@media print{.school-print{min-height:0}.blank-line{break-inside:avoid}}
+
+</style>
+</head>
+<body>
+<div id="auth" class="auth-screen" style="display:none">
+ <section class="auth-visual"><div class="auth-brand"><div class="auth-mark"><img src="logo-gsp.jpg" alt="Logo officiel GSP Divine Grâce"></div><div><strong>Groupe Scolaire Divine Grâce<br>de N’Zérékoré</strong><span class="auth-red-badge">GSP DIVINE GRÂCE</span></div></div><div class="auth-photo-caption"><span class="auth-kicker">L’EXCELLENCE PAR L’ÉDUCATION</span><h1>Construisons<br>l’avenir ensemble.</h1><p>Un espace de gestion scolaire moderne, simple et sécurisé.</p></div><div class="auth-place">📍 Nakoyakpala · N’Zérékoré · Guinée</div></section>
+ <section class="auth-panel"><div class="auth-card"><div class="auth-mobile-photo"><div class="auth-mark"><img src="logo-gsp.jpg" alt="Logo GSP Divine Grâce"></div></div><div class="auth-emblem"><img src="logo-gsp.jpg" alt="Logo GSP Divine Grâce"></div><div class="auth-heading"><div class="auth-overline">BIENVENUE DANS VOTRE ESPACE</div><h2 id="authTitle">GSP DIVINE GRÂCE</h2><p id="authInfo">Connectez-vous avec votre adresse e-mail et votre mot de passe.</p></div><div id="authFields"></div><div id="authError" class="danger auth-error" role="alert"></div><button class="primary auth-submit" id="authBtn">Se connecter <span>→</span></button><div class="auth-roles"><div><b>♛</b><span>Fondateur</span></div><div><b>♟</b><span>Directeur</span></div><div><b>▦</b><span>Comptable</span></div><div><b>▤</b><span>Secrétariat</span></div><div><b>◆</b><span>Enseignant</span></div></div><div class="auth-contact"><span>☎ +224 627 54 19 25</span><a href="https://wa.me/224627541925" target="_blank" rel="noopener">WhatsApp ↗</a></div><div class="auth-copyright">© 2026 GSP DIVINE GRÂCE · Propulsé par HABATECH</div></div></section>
+</div>
+<div id="lock"><div class="box"><div style="font-size:42px">🔒</div><h3 style="margin:6px 0">GSP DIVINE GRÂCE</h3><div class="muted" style="font-size:13px">Saisissez le code d'accès</div><input id="lockIn" type="password" inputmode="numeric" autocomplete="off"><button class="primary" style="width:100%" id="lockBtn">Déverrouiller</button><div id="lockErr" class="danger" style="font-size:12px;margin-top:8px"></div></div></div>
+<div class="shell">
+<aside id="sidebar">
+ <div class="brand"><div class="crest"><img src="logo-gsp.jpg" alt="Logo GSP Divine Grâce"></div><div><strong id="sbName">GSP DIVINE GRÂCE</strong><small>Groupe Scolaire Privé</small></div></div>
+ <div class="location" id="sbLoc"></div>
+ <nav id="nav">
+  <button class="nav active" data-page="dashboard"><span class="ico">⌂</span> Tableau de bord</button>
+  <button class="nav" data-page="Élèves"><span class="ico">👥</span> Élèves</button>
+  <button class="nav" data-page="Personnel"><span class="ico">👨‍🏫</span> Personnel</button>
+  <button class="nav" data-page="Classes & Niveaux"><span class="ico">🎓</span> Classes & Niveaux</button>
+  <button class="nav" data-page="Inscriptions"><span class="ico">📝</span> Inscriptions</button>
+  <button class="nav" data-page="Notes & Bulletins"><span class="ico">🅰️</span> Notes & Bulletins</button>
+  <button class="nav" data-page="Présences"><span class="ico">📅</span> Présences</button>
+  <button class="nav" data-page="Comptabilité"><span class="ico">💰</span> Comptabilité</button>
+  <button class="nav" data-page="Emploi du temps"><span class="ico">🗓️</span> Emploi du temps</button>
+  <button class="nav" data-page="Discipline"><span class="ico">🛡️</span> Discipline</button>
+  <button class="nav" data-page="Bibliothèque"><span class="ico">📖</span> Bibliothèque</button>
+  <button class="nav" data-page="Rapports"><span class="ico">📊</span> Rapports</button>
+  <button class="nav" data-page="Documents à imprimer"><span class="ico">🖨️</span> Documents à imprimer</button>
+  <button class="nav" data-page="Paramètres"><span class="ico">⚙️</span> Paramètres</button>
+ </nav>
+ <div class="sidebar-foot" id="sbFoot"></div>
+</aside>
+<main>
+ <header class="topbar"><div class="top-left"><button class="iconbtn" id="menuBtn">☰</button><span class="year" id="topYear"></span></div><div class="top-right"><button class="iconbtn" title="Verrouiller" data-act="lock">🔒</button><div class="profile"><div class="avatar">GSP</div><span>Connexion requise</span></div></div></header>
+ <section class="content" id="view"></section>
+</main>
+</div>
+<div class="modal-bg" id="modalBg"><div class="modal" id="modal"></div></div>
+<div id="printDoc"></div>
+<div id="toast"></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+<script>
+"use strict";
+const firebaseConfig = {"apiKey": "AIzaSyAydPMj62a3rnqu4lHKnhwyYHZGGv0HlWc", "authDomain": "gsp-divine-grace.firebaseapp.com", "projectId": "gsp-divine-grace", "storageBucket": "gsp-divine-grace.firebasestorage.app", "messagingSenderId": "347568172849", "appId": "1:347568172849:web:7d83e84ab03c1e62930a10"};
+let fbApp=null,fbAuth=null,fbDb=null,cloudUnsub=null,cloudApplying=false;
+try{fbApp=firebase.initializeApp(firebaseConfig);fbAuth=firebase.auth();fbDb=firebase.firestore();fbDb.enablePersistence({synchronizeTabs:true}).catch(()=>{})}catch(e){console.error(e)}
+function cloudStatus(msg){const el=document.getElementById("cloudStatus");if(el)el.textContent=msg}
+/* ===== Synchronisation V15 : un document par fiche, droits par rôle ===== */
+const SCHOOL="gsp-divine-grace";
+const LISTS=["classes","students","staff","subjects","payments","expenses","discipline","books","loans","enrol","log"];
+const COLLS=[...LISTS,"grades","attendance","schedule","photos","config"];
+const ALL="founder director accountant secretary teacher";
+// [lecture, écriture] — doit rester identique à firestore.rules
+const ACL={classes:[ALL,"founder director secretary"],students:[ALL,"founder director secretary"],
+ staff:[ALL,"founder director"],subjects:[ALL,"founder director"],
+ payments:["founder director accountant","founder accountant secretary"],expenses:["founder director accountant","founder accountant"],
+ discipline:["founder director","founder director"],books:["founder director","founder director"],loans:["founder director","founder director"],
+ enrol:["founder director secretary","founder director secretary"],log:[ALL,ALL],
+ grades:["founder director teacher","founder director teacher"],attendance:[ALL,"founder director secretary teacher"],
+ schedule:["founder director teacher","founder director"],photos:[ALL,"founder director secretary"],config:[ALL,"founder director accountant secretary"]};
+const can=(c,i)=>!!activeUser&&ACL[c][i].split(" ").includes(activeUser.role);
+const enc=k=>encodeURIComponent(k);
+const same=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
+const copy=o=>JSON.parse(JSON.stringify(o));
+function toFlat(S){const F={};
+ for(const c of LISTS)for(const it of S[c]||[]){const o=copy(it),id=enc(o.id||o.at);if(o.photo){F[`photos/${c}_${id}`]={p:o.photo};delete o.photo}F[`${c}/${id}`]=o}
+ for(const t in S.grades)for(const sid in S.grades[t])F[`grades/${enc(t+"|"+sid)}`]=copy(S.grades[t][sid]);
+ for(const k in S.attendance)F[`attendance/${enc(k)}`]=copy(S.attendance[k]);
+ for(const k in S.schedule){const [c,d,i]=k.split("|");(F[`schedule/${enc(c)}`]??={})[d+"|"+i]=copy(S.schedule[k])}
+ F["config/settings"]=copy(S.settings);F["config/seq"]=copy(S.seq);return F}
+function fromFlat(F){const d=copy(DEF),ph={};
+ for(const p in F)if(p.startsWith("photos/"))ph[p.slice(7)]=F[p].p;
+ for(const p of Object.keys(F).sort()){const [c,id]=p.split("/"),v=copy(F[p]),k=decodeURIComponent(id);
+  if(LISTS.includes(c)){if(ph[c+"_"+id])v.photo=ph[c+"_"+id];d[c].push(v)}
+  else if(c==="grades"){const [t,sid]=k.split("|");(d.grades[t]??={})[sid]=v}
+  else if(c==="attendance")d.attendance[k]=v;
+  else if(c==="schedule")for(const f in v)d.schedule[k+"|"+f]=v[f];
+  else if(c==="config")Object.assign(d[id],v)}
+ d.log.sort((a,b)=>b.at.localeCompare(a.at));d.log=d.log.slice(0,40);return d}
+const BKEY="gsp-divine-base-v15";
+let base={};try{base=JSON.parse(localStorage.getItem(BKEY)||"{}")}catch(e){}
+function persist(){try{localStorage.setItem(KEY,JSON.stringify(S));localStorage.setItem(BKEY,JSON.stringify(base))}catch(e){toast("⚠ Stockage plein ou indisponible")}}
+const schoolRef=()=>fbDb.collection("schools").doc(SCHOOL);
+let cloudReady=false;
+function diffOps(F){const ops=[];
+ for(const p of new Set([...Object.keys(F),...Object.keys(base)])){const [c,id]=p.split("/");if(!can(c,1))continue;
+  const n=F[p],o=base[p];if(same(n,o))continue;
+  if(!n)ops.push({p,c,id,del:true});
+  else if(!o)ops.push({p,c,id,data:n});
+  else{const keys=[...new Set([...Object.keys(n),...Object.keys(o)])].filter(k=>!same(n[k],o[k]));if(keys.length)ops.push({p,c,id,data:n,keys})}}
+ return ops}
+function flush(){if(!cloudReady||!fbAuth?.currentUser)return;
+ const ops=diffOps(toFlat(S));
+ while(ops.length){const part=ops.splice(0,20),b=fbDb.batch(),before={};
+  for(const x of part){const ref=schoolRef().collection(x.c).doc(x.id);before[x.p]=base[x.p];
+   if(x.del){b.delete(ref);delete base[x.p]}
+   else{if(x.keys){const d={},FP=firebase.firestore.FieldPath;for(const k of x.keys)d[k]=k in x.data?x.data[k]:firebase.firestore.FieldValue.delete();b.set(ref,d,{mergeFields:x.keys.map(k=>new FP(k))})}
+    else b.set(ref,x.data,{merge:true});base[x.p]=x.data}}
+  b.commit().then(()=>cloudStatus("Enregistré sur Firebase")).catch(e=>{for(const p in before){if(before[p])base[p]=before[p];else delete base[p]}persist();cloudStatus("Échec cloud : "+e.message);toast("⚠ Modification non enregistrée en ligne : "+e.code)})}
+ persist()}
+function receive(c,snap){const F=toFlat(S);let changed=false;
+ const changes=[...snap.docChanges()];
+ if(snap.metadata&&!snap.metadata.fromCache){ // fiches supprimées ailleurs pendant que cet appareil était fermé
+  const ids=new Set(snap.docs.map(d=>d.id)),seen=new Set(changes.map(x=>x.doc.id));
+  for(const p in base){const [pc,id]=p.split("/");if(pc===c&&!ids.has(id)&&!seen.has(id))changes.push({type:"removed",doc:{id}})}}
+ for(const ch of changes){const p=`${c}/${ch.doc.id}`,r=ch.type==="removed"?undefined:ch.doc.data(),o=base[p],l=F[p];
+  let m=r;
+  if(can(c,1)&&!same(l,o)){ // saisie locale pas encore envoyée : on la conserve champ par champ
+   if(!l||!r)m=l;else{m={...r};for(const k of new Set([...Object.keys(l),...Object.keys(o||{})]))if(!same(l[k],o?.[k])){if(k in l)m[k]=l[k];else delete m[k]}}}
+  if(r)base[p]=r;else delete base[p];
+  if(!same(m,l)){changed=true;if(m)F[p]=m;else delete F[p]}}
+ if(changed)S=fromFlat(F);persist();if(changed&&cloudReady)render()}
+async function migrate(){
+ const meta=schoolRef().collection("meta").doc("schema");
+ if((await meta.get({source:"server"})).exists)return;
+ if(activeUser.role!=="founder")throw new Error("Le Fondateur doit se connecter en premier pour préparer la base V15.");
+ const old=await schoolRef().get({source:"server"});
+ if(old.exists&&old.data().state)S=Object.assign(fresh(),old.data().state);
+ const entries=Object.entries(toFlat(S));
+ for(let i=0;i<entries.length;i+=20){const b=fbDb.batch();for(const [p,v] of entries.slice(i,i+20)){const [c,id]=p.split("/");b.set(schoolRef().collection(c).doc(id),v)}await b.commit()}
+ await meta.set({v:15});
+}
+async function cloudPull(){
+ if(!fbDb||!fbAuth.currentUser)return;
+ cloudReady=false;cloudStatus("Chargement des données…");
+ await migrate();
+ // on ne garde en cache que ce que ce profil a le droit de voir
+ const F=toFlat(S),kept={},kb={};
+ for(const p in base){const c=p.split("/")[0];if(can(c,0)||can(c,1)){if(F[p])kept[p]=F[p];kb[p]=base[p]}}
+ for(const p in F){const c=p.split("/")[0];if(!base[p]&&Object.keys(kb).length&&can(c,1))kept[p]=F[p]}
+ base=kb;S=fromFlat(kept);
+ const subs=[];cloudUnsub=()=>{subs.forEach(u=>u());cloudReady=false};
+ await Promise.all(COLLS.filter(c=>can(c,0)).map(c=>new Promise((ok,ko)=>subs.push(schoolRef().collection(c).onSnapshot(s=>{receive(c,s);ok()},e=>{cloudStatus("Erreur cloud : "+e.message);ko(e)})))));
+ cloudReady=true;flush();cloudStatus("Connecté · données actualisées en direct");
+}
+let cloudSaveT;
+function cloudPush(){clearTimeout(cloudSaveT);cloudSaveT=setTimeout(flush,700)}
+
+let A_enrol,A_saveEnrol,A_bulletins,A_pay,A_savePay,A_slot,A_saveSlot,A_loan,A_saveLoan;
+/* ============ Utilitaires ============ */
+const KEY="gsp-divine-data-v2";
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+const money=n=>(Math.round(+n||0)).toLocaleString("fr-FR").replace(/[  ]/g," ")+" GNF";
+const num=n=>(Math.round(+n||0)).toLocaleString("fr-FR").replace(/[  ]/g," ");
+const today=()=>new Date().toISOString().slice(0,10);
+const fdate=d=>d?String(d).split("-").reverse().join("/"):"—";
+const short=n=>{n=Math.round(+n||0);return Math.abs(n)>=1e6?(n/1e6).toFixed(1).replace(".",",")+" M":num(n)};
+const f1=n=>n==null?"—":(Math.round(n*100)/100).toFixed(2).replace(".",",");
+const pad=(n,l=4)=>String(n).padStart(l,"0");
+const DAYS=["Lundi","Mardi","Mercredi","Jeudi","Vendredi","Samedi"];
+const SLOTS=["07:30-08:30","08:30-09:30","09:30-10:30","10:45-11:45","11:45-12:45","14:00-15:00","15:00-16:00"];
+const TERMS={T1:"1er Trimestre",T2:"2ème Trimestre",T3:"3ème Trimestre",A:"Annuel"};
+const CYCLES=["Préscolaire","Primaire","Collège","Lycée"];
+const DEF={settings:{nom:"GSP DIVINE GRÂCE",sousTitre:"Groupe Scolaire Privé Divine Grâce",adresse:"Quartier Nakoyakpala · N'Zérékoré — Guinée",devise:"L'excellence au service de l'éducation",annee:"2026–2027",wClasse:1,wCompo:2,pin:"",directeur:"",tel:""},
+ accounts:[],classes:[],students:[],staff:[],subjects:[],grades:{},attendance:{},payments:[],expenses:[],schedule:{},discipline:[],books:[],loans:[],enrol:[],log:[],seq:{mat:0,recu:0}};
+const DEF_SUBJ=[["Français",3],["Mathématiques",3],["Anglais",2],["Histoire-Géographie",2],["Sciences Physiques",2],["SVT",2],["Éducation civique",1],["EPS",1]];
+let S=load();
+function fresh(){const d=structuredClone(DEF);d.subjects=DEF_SUBJ.map(([name,coef])=>({id:uid(),name,coef}));return d}
+function load(){const d=fresh();try{const x=JSON.parse(localStorage.getItem(KEY)||"null");if(x&&typeof x==="object"){for(const k in x)d[k]=(k==="settings"||k==="seq")?Object.assign(d[k],x[k]):x[k]}}catch(e){}return d}
+let saveT;function save(){clearTimeout(saveT);saveT=setTimeout(()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){toast("⚠ Stockage plein ou indisponible")}cloudPush()},150)}
+function saveNow(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}cloudPush()}
+function toast(m){const t=$("#toast");t.textContent=m;t.style.display="block";clearTimeout(toast.t);toast.t=setTimeout(()=>t.style.display="none",2600)}
+function log(ic,txt){S.log.unshift({ic,txt,at:new Date().toISOString()});S.log=S.log.slice(0,40)}
+const cls=id=>S.classes.find(c=>c.id===id);
+const stu=id=>S.students.find(s=>s.id===id);
+const sName=s=>s?`${s.nom} ${s.prenoms}`.trim():"—";
+const subj=id=>S.subjects.find(x=>x.id===id);
+const staffOf=id=>S.staff.find(x=>x.id===id);
+const active=s=>(s.statut||"Actif")==="Actif";
+const UI={tab:{},f:{}};
+function ini(r){return ((r.prenoms?r.nom[0]+r.prenoms[0]:(r.nom||"?").split(/\s+/).slice(0,2).map(x=>x[0]).join(""))||"?").toUpperCase()}
+const av=r=>r.photo?`<img class="av" src="${r.photo}" alt="">`:`<span class="av">${esc(ini(r))}</span>`;
+function resizeImg(file,max,png,cb){const rd=new FileReader();rd.onload=()=>{const im=new Image();im.onload=()=>{const k=Math.min(1,max/Math.max(im.width,im.height)),c=document.createElement("canvas");c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);const x=c.getContext("2d");if(!png){x.fillStyle="#fff";x.fillRect(0,0,c.width,c.height)}x.drawImage(im,0,0,c.width,c.height);cb(png?c.toDataURL("image/png"):c.toDataURL("image/jpeg",.82))};im.onerror=()=>toast("Image illisible");im.src=rd.result};rd.readAsDataURL(file)}
+const seals=()=>(S.settings.cachet||S.settings.signature)?`<div class="seals">${S.settings.cachet?`<img src="${S.settings.cachet}" alt="">`:""}${S.settings.signature?`<img src="${S.settings.signature}" alt="" style="max-height:55px">`:""}</div>`:"";
+function badge(t,k){return `<span class="badge b-${k}">${esc(t)}</span>`}
+function waLink(tel,msg){let d=String(tel||"").replace(/\D/g,"");if(!d)return"";if(d.length===9)d="224"+d;return `https://wa.me/${d}?text=${encodeURIComponent(msg)}`}
+
+/* ============ Calculs ============ */
+const MOTIFS_SCOL=["Inscription","Scolarité"];
+const due=s=>{const c=cls(s.classId);return (+c?.inscription||0)+(+c?.frais||0)};
+const paidScol=s=>S.payments.filter(p=>p.studentId===s.id&&MOTIFS_SCOL.includes(p.motif)).reduce((a,p)=>a+(+p.montant||0),0);
+const paidAll=s=>S.payments.filter(p=>p.studentId===s.id).reduce((a,p)=>a+(+p.montant||0),0);
+function totals(){const rec=S.payments.reduce((a,p)=>a+(+p.montant||0),0);const dep=S.expenses.reduce((a,p)=>a+(+p.montant||0),0);let imp=0,du=0;S.students.filter(active).forEach(s=>{const d=due(s);du+=d;imp+=Math.max(0,d-paidScol(s))});return{rec,dep,imp,du,solde:rec-dep}}
+function subjAvg(sid,sub,term){
+ if(term==="A"){const v=["T1","T2","T3"].map(t=>subjAvg(sid,sub,t)).filter(x=>x!=null);return v.length?v.reduce((a,b)=>a+b,0)/v.length:null}
+ const g=S.grades[term]?.[sid]?.[sub];if(!g)return null;const c=g.c,e=g.e,wc=+S.settings.wClasse||1,we=+S.settings.wCompo||2;
+ const hc=typeof c==="number",he=typeof e==="number";
+ if(hc&&he)return (c*wc+e*we)/(wc+we);if(hc)return c;if(he)return e;return null}
+function genAvg(sid,term){
+ if(term==="A"){const v=["T1","T2","T3"].map(t=>genAvg(sid,t)).filter(x=>x!=null);return v.length?v.reduce((a,b)=>a+b,0)/v.length:null}
+ let t=0,cf=0;S.subjects.forEach(sb=>{const a=subjAvg(sid,sb.id,term);if(a!=null){t+=a*(+sb.coef||1);cf+=(+sb.coef||1)}});return cf?t/cf:null}
+function classStats(classId,term){
+ const arr=S.students.filter(s=>s.classId===classId&&active(s)).map(s=>({s,m:genAvg(s.id,term)}));
+ const ranked=arr.filter(x=>x.m!=null).sort((a,b)=>b.m-a.m);
+ ranked.forEach((x,i)=>{x.rang=i>0&&Math.abs(ranked[i-1].m-x.m)<1e-9?ranked[i-1].rang:i+1});return{arr,ranked}}
+function mention(m){if(m==null)return"—";return m>=16?"Très bien":m>=14?"Bien":m>=12?"Assez bien":m>=10?"Passable":"Insuffisant"}
+function apprec(m){if(m==null)return"—";return m>=16?"Excellent":m>=14?"Très bien":m>=12?"Bien":m>=10?"Passable":"Insuffisant"}
+function conseil(m){if(m==null)return"—";return m>=16?"Félicitations du conseil de classe.":m>=14?"Encouragements du conseil de classe.":m>=12?"Travail satisfaisant, peut mieux faire.":m>=10?"Résultats justes, il faut redoubler d'efforts.":"Résultats insuffisants. Avertissement de travail."}
+function nextMat(){S.seq.mat=(S.seq.mat||0)+1;return `GSP-${String(new Date().getFullYear()).slice(2)}-${pad(S.seq.mat)}`}
+function nextRecu(){S.seq.recu=(S.seq.recu||0)+1;return `REC-${new Date().getFullYear()}-${pad(S.seq.recu)}`}
+function enLettres(n){n=Math.floor(n);if(n===0)return"zéro";
+ const u=["","un","deux","trois","quatre","cinq","six","sept","huit","neuf","dix","onze","douze","treize","quatorze","quinze","seize","dix-sept","dix-huit","dix-neuf"],t=["","","vingt","trente","quarante","cinquante","soixante"];
+ const b100=(n,fin)=>{if(n<20)return u[n];const d=Math.floor(n/10),r=n%10;
+  if(d===7)return "soixante"+(r===1?" et ":"-")+u[10+r];if(d===9)return "quatre-vingt-"+u[10+r];
+  if(d===8)return r===0?(fin?"quatre-vingts":"quatre-vingt"):"quatre-vingt-"+u[r];
+  return t[d]+(r===0?"":(r===1?" et un":"-"+u[r]))};
+ const b1000=(n,fin)=>{const c=Math.floor(n/100),r=n%100;let s="";if(c>0)s=(c>1?u[c]+" ":"")+"cent"+(c>1&&r===0&&fin?"s":"");if(r>0)s+=(s?" ":"")+b100(r,fin);return s};
+ const out=[];for(const [v,nm] of [[1e9,"milliard"],[1e6,"million"],[1e3,"mille"]]){const q=Math.floor(n/v);if(q>0){n%=v;out.push(nm==="mille"?(q===1?"":b1000(q,false)+" ")+"mille":b1000(q,false)+" "+nm+(q>1?"s":""))}}
+ if(n>0)out.push(b1000(n,true));return out.join(" ")}
+
+/* ============ Schémas CRUD ============ */
+const clsOpts=()=>S.classes.map(c=>[c.id,c.nom]);
+const stuOpts=()=>[...S.students].sort((a,b)=>sName(a).localeCompare(sName(b))).map(s=>[s.id,`${sName(s)} — ${cls(s.classId)?.nom||"sans classe"}`]);
+const staffOpts=()=>[["","— Aucun —"],...S.staff.filter(x=>x.fonction==="Enseignant").map(x=>[x.id,x.nom])];
+const CFG={
+ students:{page:"Élèves",label:"élève",coll:"students",filter:"classId",
+  fields:[{k:"photo",t:"photo"},{k:"nom",l:"Nom",req:1},{k:"prenoms",l:"Prénoms",req:1},{k:"sexe",l:"Sexe",t:"select",o:["M","F"]},{k:"naissance",l:"Date de naissance",t:"date"},{k:"classId",l:"Classe",t:"select",o:clsOpts,req:1},{k:"statut",l:"Statut",t:"select",o:["Actif","Transféré","Abandon"]},{k:"parent",l:"Parent / Tuteur"},{k:"tel",l:"Téléphone parent",t:"tel"},{k:"adresse",l:"Adresse",full:1}],
+  cols:[["Matricule",r=>esc(r.matricule)],["Élève",r=>`${av(r)}<b>${esc(r.nom)}</b> ${esc(r.prenoms)}`],["Classe",r=>esc(cls(r.classId)?.nom||"—")],["Sexe",r=>esc(r.sexe||"—")],["Parent",r=>esc(r.parent||"—")],["Téléphone",r=>esc(r.tel||"—")],["Statut",r=>badge(r.statut||"Actif",active(r)?"ok":"warn")]],
+  sort:(a,b)=>sName(a).localeCompare(sName(b)),init:r=>{r.matricule=nextMat();r.statut=r.statut||"Actif"}},
+ staff:{page:"Personnel",label:"membre du personnel",coll:"staff",
+  fields:[{k:"photo",t:"photo"},{k:"nom",l:"Nom complet",req:1},{k:"fonction",l:"Fonction",t:"select",o:["Enseignant","Directeur","Directeur des études","Comptable","Surveillant","Secrétaire","Gardien","Autre"]},{k:"matieres",l:"Matière(s) enseignée(s)"},{k:"tel",l:"Téléphone",t:"tel"},{k:"salaire",l:"Salaire mensuel (GNF)",t:"number"},{k:"embauche",l:"Date d'embauche",t:"date"},{k:"statut",l:"Statut",t:"select",o:["Actif","Congé","Parti"]}],
+  cols:[["Nom",r=>`${av(r)}<b>${esc(r.nom)}</b>`],["Fonction",r=>esc(r.fonction||"—")],["Matières",r=>esc(r.matieres||"—")],["Téléphone",r=>esc(r.tel||"—")],["Salaire",r=>r.salaire?money(r.salaire):"—"],["Statut",r=>badge(r.statut||"Actif",(r.statut||"Actif")==="Actif"?"ok":"warn")]],
+  sort:(a,b)=>a.nom.localeCompare(b.nom),init:r=>{r.statut=r.statut||"Actif"}},
+ classes:{page:"Classes & Niveaux",label:"classe",coll:"classes",
+  fields:[{k:"nom",l:"Nom de la classe",req:1,ph:"Ex. 6ème Année A"},{k:"cycle",l:"Cycle",t:"select",o:CYCLES},{k:"titulaire",l:"Titulaire",t:"select",o:staffOpts},{k:"capacite",l:"Effectif maximum",t:"number"},{k:"inscription",l:"Frais d'inscription (GNF)",t:"number"},{k:"frais",l:"Scolarité annuelle (GNF)",t:"number"}],
+  cols:[["Classe",r=>`<b>${esc(r.nom)}</b>`],["Cycle",r=>esc(r.cycle||"—")],["Titulaire",r=>esc(staffOf(r.titulaire)?.nom||"—")],["Effectif",r=>{const n=S.students.filter(s=>s.classId===r.id&&active(s)).length;return `${n}${r.capacite?" / "+r.capacite:""}`}],["Inscription",r=>money(r.inscription)],["Scolarité",r=>money(r.frais)]],
+  sort:(a,b)=>CYCLES.indexOf(a.cycle)-CYCLES.indexOf(b.cycle)||a.nom.localeCompare(b.nom,"fr",{numeric:true})},
+ discipline:{page:"Discipline",label:"incident",coll:"discipline",
+  fields:[{k:"studentId",l:"Élève",t:"select",o:stuOpts,req:1,full:1},{k:"date",l:"Date",t:"date",req:1},{k:"type",l:"Type",t:"select",o:["Retard","Absence injustifiée","Indiscipline","Bagarre","Tenue non conforme","Fraude","Autre"]},{k:"description",l:"Description",t:"textarea",full:1},{k:"sanction",l:"Sanction",full:1,ph:"Ex. Avertissement, retenue, exclusion 2 jours…"}],
+  cols:[["Date",r=>fdate(r.date)],["Élève",r=>`<b>${esc(sName(stu(r.studentId)))}</b>`],["Classe",r=>esc(cls(stu(r.studentId)?.classId)?.nom||"—")],["Type",r=>badge(r.type||"Autre","warn")],["Description",r=>esc(r.description||"—")],["Sanction",r=>esc(r.sanction||"—")]],
+  sort:(a,b)=>(b.date||"").localeCompare(a.date||""),init:r=>{r.date=r.date||today()}},
+ books:{page:"Bibliothèque",label:"livre",coll:"books",
+  fields:[{k:"titre",l:"Titre",req:1,full:1},{k:"auteur",l:"Auteur"},{k:"categorie",l:"Catégorie",t:"select",o:["Manuel scolaire","Roman","Science","Histoire","Dictionnaire","Religion","Autre"]},{k:"qte",l:"Quantité",t:"number"}],
+  cols:[["Titre",r=>`<b>${esc(r.titre)}</b>`],["Auteur",r=>esc(r.auteur||"—")],["Catégorie",r=>esc(r.categorie||"—")],["Quantité",r=>r.qte||0],["Disponible",r=>{const d=(+r.qte||0)-S.loans.filter(l=>l.bookId===r.id&&!l.retour).length;return badge(d,d>0?"ok":"bad")}]],
+  sort:(a,b)=>a.titre.localeCompare(b.titre)},
+ expenses:{page:"Dépenses",label:"dépense",coll:"expenses",
+  fields:[{k:"date",l:"Date",t:"date",req:1},{k:"categorie",l:"Catégorie",t:"select",o:["Salaires","Fournitures","Électricité / Eau","Entretien","Transport","Communication","Autre"]},{k:"libelle",l:"Libellé",req:1,full:1},{k:"montant",l:"Montant (GNF)",t:"number",req:1},{k:"obs",l:"Observation"}],
+  cols:[["Date",r=>fdate(r.date)],["Libellé",r=>`<b>${esc(r.libelle)}</b>`],["Catégorie",r=>badge(r.categorie||"Autre","info")],["Montant",r=>`<b>${money(r.montant)}</b>`]],
+  sort:(a,b)=>(b.date||"").localeCompare(a.date||""),init:r=>{r.date=r.date||today()}}
+};
+const optPairs=(f)=>{let o=typeof f.o==="function"?f.o():f.o||[];return o.map(x=>Array.isArray(x)?x:[x,x])};
+function fieldVal(f,r){const v=r[f.k];if(f.t==="select"){const p=optPairs(f).find(x=>x[0]===v);return p?p[1]:(v??"")}return v??""}
+function fieldHTML(f,v){
+ const nm=`name="${f.k}"`,ph=f.ph?` placeholder="${esc(f.ph)}"`:"";
+ let inner;
+ if(f.t==="photo")return `<div class="full"><label>Photo</label><div style="display:flex;gap:14px;align-items:center;margin:6px 0 13px">${v?`<img id="phPrev" class="ph" src="${v}">`:`<img id="phPrev" class="ph" alt="" style="visibility:hidden">`}<div><input type="file" accept="image/*" data-chg="photoPick" style="border:0;padding:0;margin:0 0 8px"><button type="button" class="secondary sm" data-act="photoClear">Retirer la photo</button></div></div><input type="hidden" name="photo" value="${esc(v)}"></div>`;
+ if(f.t==="select")inner=`<select ${nm}>${optPairs(f).map(([a,b])=>`<option value="${esc(a)}"${a===v?" selected":""}>${esc(b)}</option>`).join("")}</select>`;
+ else if(f.t==="textarea")inner=`<textarea ${nm}${ph}>${esc(v)}</textarea>`;
+ else inner=`<input ${nm} type="${f.t==="number"?"number":f.t==="date"?"date":f.t==="tel"?"tel":"text"}" value="${esc(v)}"${ph}${f.t==="number"?' min="0" step="any"':""}>`;
+ return `<div class="${f.full?"full":""}"><label>${esc(f.l)}${f.req?" *":""}</label>${inner}</div>`}
+function form(){const o={};document.querySelectorAll("#modal [name]").forEach(e=>o[e.name]=e.value);return o}
+function modal(html,wide){const m=$("#modal");m.className="modal"+(wide?" wide":"");m.innerHTML=html;$("#modalBg").style.display="grid"}
+function closeModal(){$("#modalBg").style.display="none"}
+function showDoc(html){$("#printDoc").innerHTML=`<div class="doc-actions"><button class="primary" data-act="print">🖨 Imprimer</button><button class="secondary" data-act="closeDoc">Fermer</button></div>${html}`;$("#printDoc").style.display="block"}
+
+/* ============ Pages ============ */
+const head=(t,right="")=>`<div class="page-title"><div><h2>${t}</h2><p class="muted" style="margin:5px 0">${esc(S.settings.nom)} · Année scolaire ${esc(S.settings.annee)}</p></div><div>${right}</div></div>`;
+const tabs=(key,list,def)=>{const cur=UI.tab[key]||def;return `<div class="tabs">${list.map(([k,l])=>`<button class="tab${cur===k?" on":""}" data-act="tab" data-k="${key}" data-v="${k}">${l}</button>`).join("")}</div>`};
+const curTab=(key,def)=>UI.tab[key]||def;
+const selClass=(key,all)=>{const v=UI.f[key]||"";return `<select data-chg="uif" data-k="${key}">${all?'<option value="">Toutes les classes</option>':""}${S.classes.map(c=>`<option value="${c.id}"${c.id===v?" selected":""}>${esc(c.nom)}</option>`).join("")}</select>`};
+function ensureClass(key){if(!cls(UI.f[key]))UI.f[key]=S.classes[0]?.id||""}
+const noClass=()=>`<div class="notice">Aucune classe n'existe encore. Créez d'abord vos classes dans <b>Classes & Niveaux</b> (ou chargez les données de démonstration dans <b>Paramètres</b>).</div>`;
+
+function pDash(){
+ const t=totals(),st=S.students.filter(active),ens=S.staff.filter(x=>x.fonction==="Enseignant"&&(x.statut||"Actif")==="Actif").length;
+ const byClass=S.classes.map(c=>[c.nom,st.filter(s=>s.classId===c.id).length]),max=Math.max(1,...byClass.map(x=>x[1]));
+ const cyc=CYCLES.map(cy=>[cy,st.filter(s=>cls(s.classId)?.cycle===cy).length]);const tot=st.length||1;
+ const ic={eleve:"👤",paiement:"💳",note:"🎓",presence:"☑️",autre:"🔔"};
+ const empty=!S.classes.length&&!S.students.length;
+ return `<section class="hero"><h1>${esc(S.settings.nom)}</h1><p>${esc(S.settings.sousTitre)}</p><div class="ribbon">${esc(S.settings.devise)}</div><div class="hero-loc">📍 ${esc(S.settings.adresse)} 🇬🇳</div></section>
+ ${empty?`<div class="notice">👋 Bienvenue. L'application est vide. Commencez par créer vos <b>classes</b>, ou <button class="secondary sm" data-act="demo">charger des données de démonstration</button> pour explorer toutes les fonctions.</div>`:""}
+ <section class="stats">
+  <div class="stat"><div class="stat-ico">👥</div><div><label>Élèves</label><strong>${num(st.length)}</strong></div></div>
+  <div class="stat"><div class="stat-ico">👨‍🏫</div><div><label>Enseignants</label><strong>${ens}</strong></div></div>
+  <div class="stat"><div class="stat-ico">🎓</div><div><label>Classes</label><strong>${S.classes.length}</strong></div></div>
+  <div class="stat"><div class="stat-ico">💰</div><div><label>Recettes (GNF)</label><strong>${short(t.rec)}</strong></div></div>
+  <div class="stat"><div class="stat-ico">🧾</div><div><label>Impayés (GNF)</label><strong>${short(t.imp)}</strong></div></div>
+ </section>
+ <section class="panels">
+  <div class="panel"><h3>📈 Effectifs par classe</h3><div class="cycles">${byClass.map(([n,v])=>`<div class="cycle wide"><b>${esc(n)}</b><div class="track"><div class="fill" style="width:${v/max*100}%"></div></div><b>${v}</b></div>`).join("")||'<p class="muted">Aucune classe.</p>'}</div></div>
+  <div class="panel"><h3>🎯 Répartition par cycle</h3><div class="cycles">${cyc.map(([n,v])=>`<div class="cycle"><b>${n}</b><div class="track"><div class="fill" style="width:${v/tot*100}%"></div></div><b>${Math.round(v/tot*100)}%</b></div>`).join("")}</div>
+   <p class="muted" style="font-size:12px;margin-top:14px">Recouvrement scolarité : <b>${t.du?Math.round((t.du-t.imp)/t.du*100):0}%</b> · Solde de caisse : <b>${money(t.solde)}</b></p></div>
+  <div class="panel"><h3>🔔 Activités récentes</h3><div class="activity">${S.log.slice(0,6).map(l=>`<div class="activity-row"><div class="activity-ico">${l.ic||"🔔"}</div><div><b>${esc(l.txt)}</b><small>${new Date(l.at).toLocaleString("fr-FR",{dateStyle:"short",timeStyle:"short"})}</small></div></div>`).join("")||'<p class="muted">Aucune activité pour le moment.</p>'}</div></div>
+ </section>
+ <section class="panel quick"><h3>⚡ Accès rapide aux modules</h3><div class="quick-grid">
+  ${[["Inscriptions","📝","Inscriptions"],["Notes & Bulletins","🅰️","Notes"],["Présences","📅","Présences"],["Comptabilité","💰","Comptabilité"],["Emploi du temps","🗓️","Emploi du temps"],["Classes & Niveaux","🎓","Classes"],["Personnel","👨‍🏫","Personnel"],["Bibliothèque","📖","Bibliothèque"],["Discipline","🛡️","Discipline"],["Rapports","📊","Rapports"]].map(([p,i,l])=>`<button data-go="${p}"><span>${i}</span>${l}</button>`).join("")}
+ </div></section>
+ <div class="footer"><span>© ${new Date().getFullYear()} ${esc(S.settings.nom)} · ${esc(S.settings.adresse)}</span><span>💾 Données enregistrées sur cet appareil · Synchronisation Firebase à activer</span><div class="contact-footer" aria-label="Contacts et assistance"><div class="ticker-track"><span>📢 BESOIN D’INFORMATIONS OU D’ASSISTANCE ? CONTACTEZ GSP DIVINE GRÂCE</span><a href="tel:+224627541925">☎ APPELER : +224 627 54 19 25</a><a href="https://wa.me/224627541925?text=Bonjour%2C%20je%20souhaite%20des%20informations%20sur%20GSP%20DIVINE%20GR%C3%82CE" target="_blank" rel="noopener">🟢 WHATSAPP : +224 627 54 19 25</a><span>📍 NAKOYAKPALA – N’ZÉRÉKORÉ</span></div></div></div>`}
+
+function pCrud(key,extraBtn=""){
+ const c=CFG[key];let rows=S[c.coll];
+ if(c.filter&&UI.f["crud_"+key])rows=rows.filter(r=>r[c.filter]===UI.f["crud_"+key]);
+ if(c.sort)rows=[...rows].sort(c.sort);
+ const flt=c.filter?`<select data-chg="uif" data-k="crud_${key}"><option value="">Toutes les classes</option>${S.classes.map(x=>`<option value="${x.id}"${x.id===UI.f["crud_"+key]?" selected":""}>${esc(x.nom)}</option>`).join("")}</select>`:"";
+ return head(c.page,`<button class="primary" data-act="new" data-k="${key}">＋ Ajouter</button>`)+
+ `<div class="toolbar"><input class="search" data-srch placeholder="Rechercher...">${flt}<button class="secondary" data-act="csv" data-k="${key}">⬇ Export CSV</button><button class="secondary" data-act="print">🖨 Imprimer</button><span class="muted" style="font-size:12px">${rows.length} enregistrement(s)</span></div>`+
+ tableHTML(key,rows)}
+function tableHTML(key,rows){const c=CFG[key];
+ return `<div class="table-wrap"><table><thead><tr>${c.cols.map(x=>`<th>${x[0]}</th>`).join("")}<th></th></tr></thead><tbody>${rows.map(r=>`<tr>${c.cols.map(x=>`<td>${x[1](r)}</td>`).join("")}<td style="white-space:nowrap"><button class="secondary sm" data-act="edit" data-k="${key}" data-id="${r.id}">✎</button> <button class="secondary sm danger" data-act="del" data-k="${key}" data-id="${r.id}">🗑</button></td></tr>`).join("")||`<tr><td colspan="${c.cols.length+1}" style="text-align:center;padding:35px;color:#71839d">Aucun enregistrement pour le moment.</td></tr>`}</tbody></table></div>`}
+
+/* --- Inscriptions --- */
+function pInscr(){
+ const rows=[...S.enrol].sort((a,b)=>(b.date||"").localeCompare(a.date||""));
+ return head("Inscriptions",`<button class="primary" data-act="enrol" data-m="new">＋ Nouvelle inscription</button> <button class="secondary" data-act="enrol" data-m="re">↻ Réinscription</button>`)+
+ `<div class="notice">Une inscription crée la fiche élève, l'affecte à une classe et enregistre le premier versement avec son reçu imprimable.</div>
+ <div class="table-wrap"><table><thead><tr><th>Date</th><th>Élève</th><th>Matricule</th><th>Classe</th><th>Type</th><th>Versement initial</th></tr></thead><tbody>${rows.map(e=>{const s=stu(e.studentId);return `<tr><td>${fdate(e.date)}</td><td><b>${esc(sName(s))}</b></td><td>${esc(s?.matricule||"—")}</td><td>${esc(cls(e.classId)?.nom||"—")}</td><td>${badge(e.type==="re"?"Réinscription":"Nouvelle","info")}</td><td>${e.montant?money(e.montant):"—"}</td></tr>`}).join("")||`<tr><td colspan="6" style="text-align:center;padding:35px;color:#71839d">Aucune inscription pour le moment.</td></tr>`}</tbody></table></div>`}
+A_enrol=(d)=>{
+ if(!S.classes.length){toast("Créez d'abord une classe");return}
+ const re=d.m==="re";
+ const stF=[{k:"nom",l:"Nom",req:1},{k:"prenoms",l:"Prénoms",req:1},{k:"sexe",l:"Sexe",t:"select",o:["M","F"]},{k:"naissance",l:"Date de naissance",t:"date"},{k:"parent",l:"Parent / Tuteur"},{k:"tel",l:"Téléphone parent",t:"tel"},{k:"adresse",l:"Adresse",full:1}];
+ modal(`<h3>${re?"Réinscription":"Nouvelle inscription"}</h3><div class="grid2">
+  ${re?fieldHTML({k:"studentId",l:"Élève",t:"select",o:stuOpts,full:1,req:1},""):stF.map(f=>fieldHTML(f,"")).join("")}
+  ${fieldHTML({k:"classId",l:"Classe",t:"select",o:clsOpts,req:1},S.classes[0].id)}
+  ${fieldHTML({k:"mode",l:"Mode de paiement",t:"select",o:["Espèces","Orange Money","Virement"]},"Espèces")}
+  ${fieldHTML({k:"montant",l:"Versement initial (GNF)",t:"number"},"")}
+  ${fieldHTML({k:"date",l:"Date",t:"date"},today())}</div>
+  <div class="modal-actions"><button class="secondary" data-act="closeModal">Annuler</button><button class="primary" data-act="saveEnrol" data-m="${d.m}">Enregistrer</button></div>`,true)};
+A_saveEnrol=(d)=>{
+ const f=form(),re=d.m==="re";let s;
+ if(re){s=stu(f.studentId);if(!s){toast("Choisissez un élève");return}}
+ else{if(!f.nom.trim()||!f.prenoms.trim()){toast("Nom et prénoms obligatoires");return}}
+ const c=cls(f.classId);const n=S.students.filter(x=>x.classId===f.classId&&active(x)&&(!s||x.id!==s.id)).length;
+ if(c?.capacite&&n>=+c.capacite&&!confirm(`La classe ${c.nom} est complète (${n}/${c.capacite}). Inscrire quand même ?`))return;
+ if(re){s.classId=f.classId;s.statut="Actif"}
+ else{s={id:uid(),matricule:nextMat(),nom:f.nom.trim().toUpperCase(),prenoms:f.prenoms.trim(),sexe:f.sexe,naissance:f.naissance,parent:f.parent,tel:f.tel,adresse:f.adresse,classId:f.classId,statut:"Actif"};S.students.push(s)}
+ const m=+f.montant||0;S.enrol.push({id:uid(),studentId:s.id,classId:f.classId,date:f.date||today(),type:d.m,montant:m});
+ let pid=null;if(m>0){pid=uid();S.payments.push({id:pid,recu:nextRecu(),studentId:s.id,date:f.date||today(),montant:m,motif:"Inscription",mode:f.mode,obs:""})}
+ log("👤",`${re?"Réinscription":"Nouvelle inscription"} : ${sName(s)} (${c.nom})`);save();closeModal();render();if(pid)showRecu(pid)};
+
+/* --- Notes & Bulletins --- */
+function pNotes(){
+ ensureClass("nb");const cur=curTab("nb","saisie");
+ let h=head("Notes & Bulletins")+tabs("nb",[["saisie","✏️ Saisie des notes"],["palmares","🏆 Palmarès"],["bulletins","📄 Bulletins"]],"saisie");
+ if(!S.classes.length)return h+noClass();
+ const term=UI.f.term||"T1",c=UI.f.nb;
+ const termSel=(a)=>`<select data-chg="uif" data-k="term">${(a?["T1","T2","T3","A"]:["T1","T2","T3"]).map(t=>`<option value="${t}"${t===term||(!a&&term==="A"&&t==="T1")?" selected":""}>${TERMS[t]}</option>`).join("")}</select>`;
+ const tm=(!UI.f.term||(cur==="saisie"&&UI.f.term==="A"))?"T1":UI.f.term;
+ if(cur==="saisie"){
+  if(!S.subjects.length)return h+`<div class="notice">Ajoutez des matières dans Paramètres.</div>`;
+  if(!subj(UI.f.sub))UI.f.sub=S.subjects[0].id;
+  const t3=UI.f.term==="A"?"T1":(UI.f.term||"T1");
+  const students=S.students.filter(s=>s.classId===c&&active(s)).sort((a,b)=>sName(a).localeCompare(sName(b)));
+  h+=`<div class="toolbar">${selClass("nb")}${termSel(false)}<select data-chg="uif" data-k="sub">${S.subjects.map(x=>`<option value="${x.id}"${x.id===UI.f.sub?" selected":""}>${esc(x.name)} (coef ${x.coef})</option>`).join("")}</select></div>
+  <div class="notice">Notes sur 20. Moyenne de la matière = (note de classe × ${S.settings.wClasse} + composition × ${S.settings.wCompo}) ÷ ${(+S.settings.wClasse)+(+S.settings.wCompo)}. Laissez vide si l'élève est absent.</div>
+  <div class="table-wrap"><table><thead><tr><th>N°</th><th>Élève</th><th>Note de classe</th><th>Composition</th><th>Moyenne</th><th>Rang</th></tr></thead><tbody id="gbody">${students.map((s,i)=>{const g=S.grades[t3]?.[s.id]?.[UI.f.sub]||{};return `<tr data-sid="${s.id}"><td>${i+1}</td><td><b>${esc(s.nom)}</b> ${esc(s.prenoms)}</td><td><input class="gin" type="number" min="0" max="20" step="0.25" value="${g.c??""}" data-chg="grade" data-f="c" data-sid="${s.id}"></td><td><input class="gin" type="number" min="0" max="20" step="0.25" value="${g.e??""}" data-chg="grade" data-f="e" data-sid="${s.id}"></td><td class="gavg"></td><td class="grk"></td></tr>`}).join("")||`<tr><td colspan="6" style="text-align:center;padding:30px;color:#71839d">Aucun élève dans cette classe.</td></tr>`}</tbody></table></div>`;
+  AFTER=refreshGrades;return h}
+ if(cur==="palmares"){
+  const {ranked,arr}=classStats(c,tm==="T1"&&UI.f.term==="A"?"A":(UI.f.term||"T1"));const tt=UI.f.term||"T1";
+  const notes=arr.filter(x=>x.m==null).length;
+  h+=`<div class="toolbar">${selClass("nb")}${termSel(true)}<button class="secondary" data-act="print">🖨 Imprimer</button></div>
+  <div class="table-wrap"><table><thead><tr><th>Rang</th><th>Élève</th><th>Moyenne /20</th><th>Mention</th></tr></thead><tbody>${ranked.map(x=>`<tr><td><b>${x.rang}</b>${x.rang===1?" 🥇":x.rang===2?" 🥈":x.rang===3?" 🥉":""}</td><td>${esc(sName(x.s))}</td><td><b>${f1(x.m)}</b></td><td>${badge(mention(x.m),x.m>=10?"ok":"bad")}</td></tr>`).join("")||`<tr><td colspan="4" style="text-align:center;padding:30px;color:#71839d">Aucune note saisie pour ${TERMS[tt]}.</td></tr>`}</tbody></table></div>
+  ${ranked.length?`<p class="muted" style="font-size:12px">Moyenne de la classe : <b>${f1(ranked.reduce((a,x)=>a+x.m,0)/ranked.length)}</b> · Admis (≥10) : <b>${ranked.filter(x=>x.m>=10).length}/${ranked.length}</b>${notes?` · Sans note : ${notes}`:""}</p>`:""}`;return h}
+ // bulletins
+ const students=S.students.filter(s=>s.classId===c&&active(s)).sort((a,b)=>sName(a).localeCompare(sName(b)));
+ h+=`<div class="toolbar">${selClass("nb")}${termSel(true)}<select data-chg="uif" data-k="bsid"><option value="">Toute la classe (${students.length})</option>${students.map(s=>`<option value="${s.id}"${s.id===UI.f.bsid?" selected":""}>${esc(sName(s))}</option>`).join("")}</select><button class="primary" data-act="bulletins">📄 Aperçu / Imprimer</button></div>
+ <div class="notice">Les bulletins affichent notes, moyennes, rang, mention et appréciation. « Annuel » fait la moyenne des trois trimestres.</div>`;return h}
+function refreshGrades(){
+ const t=UI.f.term==="A"?"T1":(UI.f.term||"T1"),sb=UI.f.sub;const rows=[...document.querySelectorAll("#gbody tr[data-sid]")];
+ const list=rows.map(r=>({r,a:subjAvg(r.dataset.sid,sb,t)}));const rk=list.filter(x=>x.a!=null).sort((a,b)=>b.a-a.a);
+ rk.forEach((x,i)=>x.rang=i>0&&Math.abs(rk[i-1].a-x.a)<1e-9?rk[i-1].rang:i+1);
+ list.forEach(x=>{x.r.querySelector(".gavg").innerHTML=x.a==null?"—":`<b>${f1(x.a)}</b>`;x.r.querySelector(".grk").textContent=x.rang?x.rang+(x.rang===1?"er":"ème"):"—"})}
+function bulletin(sid,term){
+ const s=stu(sid),c=cls(s.classId),{ranked,arr}=classStats(s.classId,term),me=ranked.find(x=>x.s.id===sid),g=genAvg(sid,term);
+ let tp=0,tc=0;
+ const rows=S.subjects.map(sb=>{const a=subjAvg(sid,sb.id,term),cf=+sb.coef||1;const gr=term!=="A"?S.grades[term]?.[sid]?.[sb.id]||{}:{};if(a!=null){tp+=a*cf;tc+=cf}
+  return `<tr><td>${esc(sb.name)}</td><td style="text-align:center">${cf}</td><td style="text-align:center">${term==="A"?"":f1(gr.c)}</td><td style="text-align:center">${term==="A"?"":f1(gr.e)}</td><td style="text-align:center"><b>${f1(a)}</b></td><td style="text-align:center">${a==null?"—":f1(a*cf)}</td><td>${apprec(a)}</td></tr>`}).join("");
+ const abs=Object.entries(S.attendance).filter(([k,v])=>v[sid]==="A").length;
+ const cm=ranked.length?ranked.reduce((a,x)=>a+x.m,0)/ranked.length:null;
+ return `<div class="bul">${s.photo?`<img class="ph" src="${s.photo}" alt="">`:""}${S.settings.logo?`<img class="logo" src="${S.settings.logo}" alt="">`:""}<h2>${esc(S.settings.nom)}</h2><div class="sub">${esc(S.settings.sousTitre)} — ${esc(S.settings.adresse)}</div><div class="sub"><i>${esc(S.settings.devise)}</i></div>
+ <div class="ttl">BULLETIN DE NOTES — ${TERMS[term].toUpperCase()} — ANNÉE SCOLAIRE ${esc(S.settings.annee)}</div>
+ <div class="info"><div><b>Nom et prénoms :</b> ${esc(sName(s))}</div><div><b>Matricule :</b> ${esc(s.matricule)}</div><div><b>Classe :</b> ${esc(c?.nom)}</div><div><b>Effectif :</b> ${arr.length}</div><div><b>Sexe :</b> ${esc(s.sexe||"—")}</div><div><b>Né(e) le :</b> ${fdate(s.naissance)}</div></div>
+ <table><thead><tr><th>Matière</th><th>Coef</th><th>Note classe</th><th>Compo</th><th>Moyenne</th><th>Moy × Coef</th><th>Appréciation</th></tr></thead><tbody>${rows}<tr><td colspan="5" style="text-align:right"><b>TOTAL</b></td><td style="text-align:center"><b>${f1(tp)}</b></td><td>/ ${tc*20}</td></tr></tbody></table>
+ <div class="info" style="margin-top:12px"><div><b>Moyenne générale :</b> ${f1(g)} / 20</div><div><b>Rang :</b> ${me?me.rang+" / "+ranked.length:"—"}</div><div><b>Mention :</b> ${mention(g)}</div><div><b>Moyenne de la classe :</b> ${f1(cm)}</div><div><b>Absences (année) :</b> ${abs} jour(s)</div><div><b>Titulaire :</b> ${esc(staffOf(c?.titulaire)?.nom||"—")}</div></div>
+ <div style="border:1px solid #9db4d4;padding:8px;margin-top:8px"><b>Appréciation du conseil :</b> ${conseil(g)}</div>
+ <div class="sign"><span>Le Parent</span><span>Le Titulaire</span><span style="text-align:center">Le Directeur${S.settings.directeur?"<br><small>"+esc(S.settings.directeur)+"</small>":""}${seals()}</span></div></div>`}
+A_bulletins=()=>{const t=UI.f.term||"T1",c=UI.f.nb;let ids=UI.f.bsid&&stu(UI.f.bsid)?.classId===c?[UI.f.bsid]:S.students.filter(s=>s.classId===c&&active(s)).sort((a,b)=>sName(a).localeCompare(sName(b))).map(s=>s.id);
+ if(!ids.length){toast("Aucun élève");return}showDoc(ids.map(id=>bulletin(id,t)).join(""))};
+
+/* --- Présences --- */
+const attKey=()=>`${UI.f.pdate}|${UI.f.pc}`;
+function pPres(){
+ if(!cls(UI.f.pc))UI.f.pc=S.classes[0]?.id||"";UI.f.pdate=UI.f.pdate||today();
+ if(!S.classes.length)return head("Présences")+noClass();
+ const stds=S.students.filter(s=>s.classId===UI.f.pc&&active(s)).sort((a,b)=>sName(a).localeCompare(sName(b)));const rec=S.attendance[attKey()]||{};
+ const cnt={P:0,A:0,R:0};stds.forEach(s=>{if(rec[s.id])cnt[rec[s.id]]++});
+ return head("Présences",`<button class="secondary" data-act="allP">✔ Tous présents</button>`)+`<div class="toolbar">${selClass("pc")}<input type="date" value="${UI.f.pdate}" data-chg="uif" data-k="pdate"><span>${badge("Présents "+cnt.P,"ok")} ${badge("Absents "+cnt.A,"bad")} ${badge("Retards "+cnt.R,"warn")}</span></div>
+ <div class="table-wrap"><table><thead><tr><th>N°</th><th>Élève</th><th>Pointage</th><th>Absences (année)</th></tr></thead><tbody>${stds.map((s,i)=>{const a=Object.values(S.attendance).filter(v=>v[s.id]==="A").length;return `<tr><td>${i+1}</td><td><b>${esc(s.nom)}</b> ${esc(s.prenoms)}</td><td><span class="mk">${["P","A","R"].map(k=>`<button class="${k}${rec[s.id]===k?" on":""}" data-act="mark" data-sid="${s.id}" data-v="${k}" title="${{P:"Présent",A:"Absent",R:"Retard"}[k]}">${k}</button>`).join("")}</span></td><td>${a?badge(a,a>=5?"bad":"warn"):"0"}</td></tr>`}).join("")||`<tr><td colspan="4" style="text-align:center;padding:30px;color:#71839d">Aucun élève dans cette classe.</td></tr>`}</tbody></table></div>`}
+
+/* --- Comptabilité --- */
+function pCompta(){
+ const t=totals(),cur=curTab("cp","pay");
+ let h=head("Comptabilité",cur==="dep"?`<button class="primary" data-act="new" data-k="expenses">＋ Dépense</button>`:`<button class="primary" data-act="pay">＋ Encaisser un paiement</button>`)+
+ `<section class="stats four"><div class="stat"><div class="stat-ico">💰</div><div><label>Recettes</label><strong>${short(t.rec)}</strong></div></div><div class="stat"><div class="stat-ico">💸</div><div><label>Dépenses</label><strong>${short(t.dep)}</strong></div></div><div class="stat"><div class="stat-ico">🏦</div><div><label>Solde de caisse</label><strong>${short(t.solde)}</strong></div></div><div class="stat"><div class="stat-ico">🧾</div><div><label>Impayés</label><strong>${short(t.imp)}</strong></div></div></section>`+
+ tabs("cp",[["pay","💳 Paiements"],["sol","🧾 Soldes & impayés"],["dep","💸 Dépenses"]],"pay");
+ if(cur==="pay"){const rows=[...S.payments].sort((a,b)=>(b.date||"").localeCompare(a.date||"")||b.recu.localeCompare(a.recu));
+  return h+`<div class="toolbar"><input class="search" data-srch placeholder="Rechercher (élève, reçu, motif)..."><button class="secondary" data-act="csvPay">⬇ Export CSV</button></div><div class="table-wrap"><table><thead><tr><th>Reçu</th><th>Date</th><th>Élève</th><th>Classe</th><th>Motif</th><th>Mode</th><th>Montant</th><th></th></tr></thead><tbody>${rows.map(p=>{const s=stu(p.studentId);return `<tr><td>${esc(p.recu)}</td><td>${fdate(p.date)}</td><td><b>${esc(sName(s))}</b></td><td>${esc(cls(s?.classId)?.nom||"—")}</td><td>${badge(p.motif,"info")}</td><td>${esc(p.mode||"")}</td><td><b>${money(p.montant)}</b></td><td style="white-space:nowrap"><button class="secondary sm" data-act="recu" data-id="${p.id}">🧾</button> <button class="secondary sm danger" data-act="delPay" data-id="${p.id}">🗑</button></td></tr>`}).join("")||`<tr><td colspan="8" style="text-align:center;padding:30px;color:#71839d">Aucun paiement enregistré.</td></tr>`}</tbody></table></div>`}
+ if(cur==="dep"){const rows=[...S.expenses].sort((a,b)=>(b.date||"").localeCompare(a.date||""));return h+`<div class="toolbar"><input class="search" data-srch placeholder="Rechercher..."></div>`+tableHTML("expenses",rows)}
+ // soldes
+ const c=UI.f.sc||"";let st=S.students.filter(active).filter(s=>!c||s.classId===c).map(s=>({s,d:due(s),p:paidScol(s)})).map(x=>({...x,r:Math.max(0,x.d-x.p)}));
+ if(UI.f.onlyDebt!=="0")st=st.filter(x=>x.r>0);st.sort((a,b)=>b.r-a.r);
+ return h+`<div class="toolbar">${selClass("sc",true)}<select data-chg="uif" data-k="onlyDebt"><option value="1"${UI.f.onlyDebt!=="0"?" selected":""}>Seulement les impayés</option><option value="0"${UI.f.onlyDebt==="0"?" selected":""}>Tous les élèves</option></select><button class="secondary" data-act="print">🖨 Imprimer</button><span class="muted" style="font-size:12px">Total restant : <b>${money(st.reduce((a,x)=>a+x.r,0))}</b></span></div>
+ <div class="table-wrap"><table><thead><tr><th>Élève</th><th>Classe</th><th>Dû</th><th>Payé</th><th>Reste</th><th>Avancement</th><th></th></tr></thead><tbody>${st.map(x=>{const pc=x.d?Math.min(100,x.p/x.d*100):0;const wa=waLink(x.s.tel,`Bonjour, concernant la scolarité de ${sName(x.s)} (${cls(x.s.classId)?.nom}) à ${S.settings.nom} : il reste ${money(x.r)} à régler. Merci.`);return `<tr><td><b>${esc(sName(x.s))}</b></td><td>${esc(cls(x.s.classId)?.nom||"—")}</td><td>${money(x.d)}</td><td>${money(x.p)}</td><td>${x.r?`<b class="danger">${money(x.r)}</b>`:badge("Soldé","ok")}</td><td><div class="pbar"><i style="width:${pc}%"></i></div></td><td style="white-space:nowrap"><button class="secondary sm" data-act="pay" data-sid="${x.s.id}" title="Encaisser">💳</button> <button class="secondary sm" data-act="facture" data-sid="${x.s.id}" title="Facture">📄</button>${wa&&x.r?` <a class="secondary sm" style="text-decoration:none;display:inline-block" href="${wa}" target="_blank" rel="noopener">💬</a>`:""}</td></tr>`}).join("")||`<tr><td colspan="7" style="text-align:center;padding:30px;color:#71839d">Aucun impayé 🎉</td></tr>`}</tbody></table></div>`}
+function soldeHint(sid){const s=stu(sid);if(!s)return"";const d=due(s),p=paidScol(s);return `Dû : ${money(d)} · Payé : ${money(p)} · <b>Reste : ${money(Math.max(0,d-p))}</b>`}
+A_pay=(d)=>{
+ if(!S.students.length){toast("Aucun élève enregistré");return}
+ const sid=d.sid||stu(UI.f.lastPay)?.id||S.students[0].id;
+ modal(`<h3>Encaisser un paiement</h3><div class="grid2">${fieldHTML({k:"studentId",l:"Élève",t:"select",o:stuOpts,full:1,req:1},sid)}<div class="full notice" id="hint" style="margin-top:0">${soldeHint(sid)}</div>
+ ${fieldHTML({k:"motif",l:"Motif",t:"select",o:["Scolarité","Inscription","Examen","Uniforme","Fournitures","Autre"]},"Scolarité")}${fieldHTML({k:"montant",l:"Montant (GNF)",t:"number",req:1},"")}${fieldHTML({k:"mode",l:"Mode",t:"select",o:["Espèces","Orange Money","Virement","Chèque"]},"Espèces")}${fieldHTML({k:"date",l:"Date",t:"date"},today())}${fieldHTML({k:"obs",l:"Observation",full:1},"")}</div>
+ <div class="modal-actions"><button class="secondary" data-act="closeModal">Annuler</button><button class="primary" data-act="savePay">Enregistrer & reçu</button></div>`,true);
+ $("#modal [name=studentId]").dataset.chg="payHint"};
+A_savePay=()=>{const f=form();const m=+f.montant;if(!stu(f.studentId)||!(m>0)){toast("Élève et montant obligatoires");return}
+ const id=uid();S.payments.push({id,recu:nextRecu(),studentId:f.studentId,date:f.date||today(),montant:m,motif:f.motif,mode:f.mode,obs:f.obs});UI.f.lastPay=f.studentId;
+ log("💳",`Paiement ${money(m)} — ${sName(stu(f.studentId))}`);save();closeModal();render();showRecu(id)};
+function showRecu(id){const p=S.payments.find(x=>x.id===id);if(!p)return;const s=stu(p.studentId);
+ const reste=s?Math.max(0,due(s)-paidScol(s)):0;
+ const one=(t)=>`<div class="recu">${S.settings.logo?`<img class="logo" src="${S.settings.logo}" alt="" style="float:left">`:""}<h2>${esc(S.settings.nom)}</h2><div class="sub" style="text-align:center;color:#456080;font-size:12px">${esc(S.settings.sousTitre)} — ${esc(S.settings.adresse)}${S.settings.tel?" — Tél : "+esc(S.settings.tel):""}</div><div class="ttl" style="text-align:center;font-weight:800;background:#082f70;color:#fff;padding:7px;margin:12px 0">REÇU DE PAIEMENT N° ${esc(p.recu)} ${t}</div>
+ <div class="row"><span>Date</span><b>${fdate(p.date)}</b></div><div class="row"><span>Reçu de</span><b>${esc(sName(s))}</b></div><div class="row"><span>Matricule / Classe</span><b>${esc(s?.matricule||"")} · ${esc(cls(s?.classId)?.nom||"")}</b></div><div class="row"><span>Motif</span><b>${esc(p.motif)}</b></div><div class="row"><span>Mode de paiement</span><b>${esc(p.mode||"")}</b></div>
+ <div class="big">${money(p.montant)}</div><div style="text-align:center;font-style:italic;margin-bottom:10px">Arrêté le présent reçu à la somme de « ${enLettres(p.montant)} francs guinéens ».</div>
+ ${MOTIFS_SCOL.includes(p.motif)?`<div class="row"><span>Reste à payer (scolarité)</span><b>${money(reste)}</b></div>`:""}
+ <div class="sign" style="display:flex;justify-content:space-between;margin-top:26px;font-weight:700"><span>Le Parent</span><span style="text-align:center">Le Caissier / Cachet${seals()}</span></div></div>`;
+ showDoc(one("— ORIGINAL")+`<div style="height:18px"></div>`+one("— DUPLICATA"))}
+
+function showFacture(sid){const s=stu(sid);if(!s)return;const c=cls(s.classId),pays=S.payments.filter(p=>p.studentId===sid).sort((a,b)=>(a.date||"").localeCompare(b.date||""));
+ const d=due(s),p=paidScol(s),reste=Math.max(0,d-p),no=`FAC-${s.matricule}-${today().replace(/-/g,"")}`;
+ showDoc(`<div class="recu" style="max-width:760px">${S.settings.logo?`<img class="logo" src="${S.settings.logo}" alt="" style="float:left">`:""}<h2>${esc(S.settings.nom)}</h2><div style="text-align:center;color:#456080;font-size:12px">${esc(S.settings.sousTitre)} — ${esc(S.settings.adresse)}${S.settings.tel?" — Tél : "+esc(S.settings.tel):""}</div>
+ <div style="text-align:center;font-weight:800;background:#082f70;color:#fff;padding:7px;margin:12px 0">FACTURE DE SCOLARITÉ N° ${esc(no)} — ANNÉE ${esc(S.settings.annee)}</div>
+ <div class="row"><span>Date</span><b>${fdate(today())}</b></div><div class="row"><span>Élève</span><b>${esc(sName(s))} (${esc(s.matricule)})</b></div><div class="row"><span>Classe</span><b>${esc(c?.nom||"—")}</b></div><div class="row"><span>Parent / Tuteur</span><b>${esc(s.parent||"—")}</b></div>
+ <table style="min-width:0;margin-top:14px;border:1px solid #082f70"><thead><tr><th>Désignation</th><th style="text-align:right">Montant</th></tr></thead><tbody><tr><td>Frais d'inscription</td><td style="text-align:right">${money(c?.inscription)}</td></tr><tr><td>Scolarité annuelle</td><td style="text-align:right">${money(c?.frais)}</td></tr><tr><td><b>TOTAL À PAYER</b></td><td style="text-align:right"><b>${money(d)}</b></td></tr></tbody></table>
+ <h4 style="margin:14px 0 6px">Règlements reçus</h4><table style="min-width:0;border:1px solid #9db4d4"><thead><tr><th>Date</th><th>Reçu</th><th>Motif</th><th style="text-align:right">Montant</th></tr></thead><tbody>${pays.map(x=>`<tr><td>${fdate(x.date)}</td><td>${esc(x.recu)}</td><td>${esc(x.motif)}</td><td style="text-align:right">${money(x.montant)}</td></tr>`).join("")||'<tr><td colspan="4" style="text-align:center">Aucun règlement</td></tr>'}</tbody></table>
+ <div class="row"><span>Total réglé (scolarité)</span><b>${money(p)}</b></div><div class="row"><span><b>RESTE À PAYER</b></span><b>${money(reste)}</b></div>
+ <div style="margin-top:10px;font-style:italic">Arrêtée la présente facture à la somme de « ${enLettres(d)} francs guinéens ».${reste?` Reste à régler : ${enLettres(reste)} francs guinéens.`:" Facture soldée."}</div>
+ <div style="display:flex;justify-content:space-between;margin-top:26px;font-weight:700"><span>Le Parent</span><span style="text-align:center">La Direction / Cachet${seals()}</span></div></div>`)}
+/* --- Emploi du temps --- */
+function pEDT(){
+ ensureClass("ec");if(!S.classes.length)return head("Emploi du temps")+noClass();
+ const c=UI.f.ec;
+ return head("Emploi du temps",`<button class="secondary" data-act="print">🖨 Imprimer</button>`)+`<div class="toolbar">${selClass("ec")}<span class="muted" style="font-size:12px">Cliquez sur une case pour l'affecter. Les conflits d'enseignant sont signalés.</span></div>
+ <div class="table-wrap"><table class="edt"><thead><tr><th>Horaire</th>${DAYS.map(d=>`<th>${d}</th>`).join("")}</tr></thead><tbody>${SLOTS.map((sl,si)=>`<tr><th>${sl}</th>${DAYS.map((d,di)=>{const e=S.schedule[`${c}|${di}|${si}`];return `<td><button class="cell${e?" f":""}" data-act="slot" data-di="${di}" data-si="${si}">${e?`<b>${esc(subj(e.subjectId)?.name||"?")}</b><br><span class="muted">${esc(staffOf(e.teacherId)?.nom||"")}</span>`:"＋"}</button></td>`}).join("")}</tr>`).join("")}</tbody></table></div>`}
+A_slot=(d)=>{const k=`${UI.f.ec}|${d.di}|${d.si}`,e=S.schedule[k]||{};
+ modal(`<h3>${DAYS[d.di]} · ${SLOTS[d.si]}</h3><p class="muted" style="margin-top:-8px">${esc(cls(UI.f.ec)?.nom)}</p>${fieldHTML({k:"subjectId",l:"Matière",t:"select",o:()=>[["","— Libre —"],...S.subjects.map(x=>[x.id,x.name])]},e.subjectId||"")}${fieldHTML({k:"teacherId",l:"Enseignant",t:"select",o:staffOpts},e.teacherId||"")}<div class="modal-actions"><button class="secondary" data-act="closeModal">Annuler</button><button class="primary" data-act="saveSlot" data-di="${d.di}" data-si="${d.si}">Enregistrer</button></div>`)};
+A_saveSlot=(d)=>{const f=form(),k=`${UI.f.ec}|${d.di}|${d.si}`;
+ if(!f.subjectId){delete S.schedule[k]}
+ else{if(f.teacherId){const conf=Object.entries(S.schedule).find(([kk,v])=>{const [c,di,si]=kk.split("|");return kk!==k&&di===String(d.di)&&si===String(d.si)&&v.teacherId===f.teacherId});if(conf&&!confirm(`${staffOf(f.teacherId).nom} est déjà affecté(e) à ${cls(conf[0].split("|")[0])?.nom} sur ce créneau. Enregistrer quand même ?`))return}
+  S.schedule[k]={subjectId:f.subjectId,teacherId:f.teacherId}}
+ save();closeModal();render()};
+
+/* --- Bibliothèque --- */
+function pBiblio(){const cur=curTab("bib","livres");
+ let h=head("Bibliothèque",cur==="livres"?`<button class="primary" data-act="new" data-k="books">＋ Livre</button>`:`<button class="primary" data-act="loan">＋ Nouveau prêt</button>`)+tabs("bib",[["livres","📚 Livres"],["prets","🔖 Prêts"]],"livres");
+ if(cur==="livres")return h+`<div class="toolbar"><input class="search" data-srch placeholder="Rechercher..."></div>`+tableHTML("books",[...S.books].sort(CFG.books.sort));
+ const rows=[...S.loans].sort((a,b)=>(!!a.retour)-(!!b.retour)||(b.date||"").localeCompare(a.date||""));
+ return h+`<div class="table-wrap"><table><thead><tr><th>Livre</th><th>Emprunteur</th><th>Date du prêt</th><th>Statut</th><th></th></tr></thead><tbody>${rows.map(l=>{const late=!l.retour&&(Date.now()-new Date(l.date))/864e5>14;return `<tr><td><b>${esc(S.books.find(b=>b.id===l.bookId)?.titre||"—")}</b></td><td>${esc(sName(stu(l.studentId)))}</td><td>${fdate(l.date)}</td><td>${l.retour?badge("Rendu le "+fdate(l.retour),"ok"):badge(late?"En retard (>14 j)":"En cours",late?"bad":"warn")}</td><td>${l.retour?"":`<button class="secondary sm" data-act="ret" data-id="${l.id}">↩ Rendu</button>`}</td></tr>`}).join("")||`<tr><td colspan="5" style="text-align:center;padding:30px;color:#71839d">Aucun prêt.</td></tr>`}</tbody></table></div>`}
+A_loan=()=>{const av=S.books.filter(b=>(+b.qte||0)-S.loans.filter(l=>l.bookId===b.id&&!l.retour).length>0);if(!av.length){toast("Aucun livre disponible");return}if(!S.students.length){toast("Aucun élève");return}
+ modal(`<h3>Nouveau prêt</h3>${fieldHTML({k:"bookId",l:"Livre",t:"select",o:()=>av.map(b=>[b.id,b.titre])},av[0].id)}${fieldHTML({k:"studentId",l:"Élève",t:"select",o:stuOpts},S.students[0].id)}${fieldHTML({k:"date",l:"Date",t:"date"},today())}<div class="modal-actions"><button class="secondary" data-act="closeModal">Annuler</button><button class="primary" data-act="saveLoan">Enregistrer</button></div>`)};
+A_saveLoan=()=>{const f=form();S.loans.push({id:uid(),bookId:f.bookId,studentId:f.studentId,date:f.date||today(),retour:""});log("📖",`Prêt : ${S.books.find(b=>b.id===f.bookId)?.titre}`);save();closeModal();render()};
+
+/* --- Rapports --- */
+function barRows(items,fmt=x=>x){const mx=Math.max(1,...items.map(i=>i[1]));return `<div class="cycles">${items.map(([l,v])=>`<div class="cycle wide"><b>${esc(l)}</b><div class="track"><div class="fill" style="width:${v/mx*100}%"></div></div><b>${fmt(v)}</b></div>`).join("")||'<p class="muted">Aucune donnée.</p>'}</div>`}
+function pRap(){
+ const st=S.students.filter(active),t=totals(),term=UI.f.rterm||"T1";
+ const M=["Jan","Fév","Mar","Avr","Mai","Juin","Juil","Août","Sep","Oct","Nov","Déc"];const per={};S.payments.forEach(p=>{const k=(p.date||"").slice(0,7);per[k]=(per[k]||0)+(+p.montant||0)});
+ const months=Object.keys(per).sort().map(k=>[M[+k.slice(5,7)-1]+" "+k.slice(2,4),per[k]]);
+ const rec=S.classes.map(c=>{const ss=st.filter(s=>s.classId===c.id);const d=ss.reduce((a,s)=>a+due(s),0),p=ss.reduce((a,s)=>a+Math.min(due(s),paidScol(s)),0);return[c.nom,d?Math.round(p/d*100):0]});
+ const absn=st.map(s=>[sName(s),Object.values(S.attendance).filter(v=>v[s.id]==="A").length]).filter(x=>x[1]>0).sort((a,b)=>b[1]-a[1]).slice(0,8);
+ const moy=S.classes.map(c=>{const r=classStats(c.id,term).ranked;return[c.nom,r.length?Math.round(r.reduce((a,x)=>a+x.m,0)/r.length*100)/100:0]}).filter(x=>x[1]>0);
+ const g=["M","F"].map(x=>[x==="M"?"Garçons":"Filles",st.filter(s=>s.sexe===x).length]);
+ const dep={};S.expenses.forEach(e=>dep[e.categorie||"Autre"]=(dep[e.categorie||"Autre"]||0)+(+e.montant||0));
+ return head("Rapports",`<button class="secondary" data-act="print">🖨 Imprimer</button>`)+
+ `<section class="stats four"><div class="stat"><div class="stat-ico">👥</div><div><label>Effectif total</label><strong>${st.length}</strong></div></div><div class="stat"><div class="stat-ico">📈</div><div><label>Recouvrement</label><strong>${t.du?Math.round((t.du-t.imp)/t.du*100):0}%</strong></div></div><div class="stat"><div class="stat-ico">💰</div><div><label>Recettes</label><strong>${short(t.rec)}</strong></div></div><div class="stat"><div class="stat-ico">🏦</div><div><label>Solde</label><strong>${short(t.solde)}</strong></div></div></section>
+ <section class="panels two">
+ <div class="panel"><h3>👥 Effectifs par classe</h3>${barRows(S.classes.map(c=>[c.nom,st.filter(s=>s.classId===c.id).length]))}</div>
+ <div class="panel"><h3>⚥ Répartition filles / garçons</h3>${barRows(g)}</div>
+ <div class="panel"><h3>💰 Recettes par mois</h3>${barRows(months,num)}</div>
+ <div class="panel"><h3>📈 Recouvrement par classe (%)</h3>${barRows(rec,v=>v+"%")}</div>
+ <div class="panel"><h3>🎓 Moyenne par classe <select data-chg="uif" data-k="rterm" style="float:right;font-size:12px">${["T1","T2","T3","A"].map(x=>`<option value="${x}"${x===term?" selected":""}>${TERMS[x]}</option>`).join("")}</select></h3>${barRows(moy,v=>f1(v))}</div>
+ <div class="panel"><h3>🚫 Élèves les plus absents</h3>${barRows(absn,v=>v+" j")}</div>
+ <div class="panel"><h3>💸 Dépenses par catégorie</h3>${barRows(Object.entries(dep).sort((a,b)=>b[1]-a[1]),num)}</div></section>`}
+
+/* --- Paramètres --- */
+function pParam(){const s=S.settings;
+ const F=(k,l,t="text")=>`<div><label>${l}</label><input data-chg="setting" data-k="${k}" type="${t}" value="${esc(s[k])}"></div>`;
+ return head("Paramètres")+
+ `<div class="panel" style="margin-bottom:14px"><h3>🏫 Établissement</h3><div style="display:flex;gap:14px;align-items:center;margin-bottom:14px">${s.logo?`<img class="logo" style="height:70px" src="${s.logo}">`:`<div class="crest" style="background:#eaf5ff">📚</div>`}<div><label>Logo de l'école (menu, bulletins, reçus)</label><div class="toolbar" style="margin:6px 0 0"><input type="file" accept="image/*" data-chg="logoPick">${s.logo?`<button class="secondary sm" data-act="logoClear">Retirer</button>`:""}</div></div></div><div class="grid2" style="display:grid">${F("nom","Nom de l'école")}${F("sousTitre","Dénomination complète")}${F("adresse","Adresse")}${F("devise","Devise")}${F("annee","Année scolaire")}${F("directeur","Nom du directeur (bulletins)")}${F("tel","Téléphone (reçus)","tel")}</div></div>
+ <div class="panel" style="margin-bottom:14px"><h3>🖋 Cachet numérique & signature</h3><p class="muted" style="font-size:13px;margin-top:0">Envoyez une image (idéalement PNG à fond transparent) du cachet et de la signature du directeur. Ils s'impriment automatiquement sur les reçus, factures et bulletins.</p><div class="grid2" style="display:grid">${[["cachet","Cachet de l'école"],["signature","Signature du directeur"]].map(([k,l])=>`<div><label>${l}</label><div style="display:flex;gap:12px;align-items:center;margin-top:6px">${s[k]?`<img src="${s[k]}" style="max-height:80px;max-width:140px;object-fit:contain;border:1px dashed #c4d8ee;padding:4px;border-radius:8px">`:'<span class="muted" style="font-size:12px">Aucun</span>'}<div><input type="file" accept="image/*" data-chg="sealPick" data-k="${k}" style="border:0;padding:0;margin:0 0 6px;width:auto">${s[k]?`<button class="secondary sm" data-act="sealClear" data-k="${k}">Retirer</button>`:""}</div></div></div>`).join("")}</div></div>
+ <div class="panel" style="margin-bottom:14px"><h3>🅰️ Notes & matières</h3><div class="toolbar" style="margin-top:0"><label>Poids note de classe <input class="gin" type="number" min="0" step="0.5" value="${s.wClasse}" data-chg="setting" data-k="wClasse"></label><label>Poids composition <input class="gin" type="number" min="0" step="0.5" value="${s.wCompo}" data-chg="setting" data-k="wCompo"></label></div>
+ <div class="table-wrap"><table style="min-width:0"><thead><tr><th>Matière</th><th>Coefficient</th><th></th></tr></thead><tbody>${S.subjects.map(x=>`<tr><td><input class="search" style="width:100%" value="${esc(x.name)}" data-chg="subjName" data-id="${x.id}"></td><td><input class="gin" type="number" min="1" value="${x.coef}" data-chg="subjCoef" data-id="${x.id}"></td><td><button class="secondary sm danger" data-act="delSubj" data-id="${x.id}">🗑</button></td></tr>`).join("")}</tbody></table></div><div class="toolbar"><button class="secondary" data-act="addSubj">＋ Ajouter une matière</button></div></div>
+ <div class="panel" style="margin-bottom:14px"><h3>👥 Comptes et autorisations</h3><p class="muted" style="font-size:13px">Le Fondateur crée les accès du Directeur, du Comptable, du Secrétariat et des Enseignants. Chaque compte possède son identifiant et son mot de passe.</p><div class="grid2"><div><label>Nom complet</label><input id="newAccName" placeholder="Nom et prénom"></div><div><label>Adresse e-mail</label><input id="newAccUser" type="email" placeholder="utilisateur@exemple.com"></div><div><label>Profil</label><select id="newAccRole"><option value="director">Directeur</option><option value="accountant">Comptable</option><option value="secretary">Secrétariat</option><option value="teacher">Enseignant</option></select></div><div><label>Mot de passe (8 caractères minimum)</label><input id="newAccPass" type="password" placeholder="Mot de passe initial"></div></div><div class="notice">Pour créer un accès réel, le Fondateur doit créer l'utilisateur dans Firebase Authentication, puis son profil dans Firestore (collection users, identifiant = UID, champs name, email, role, schoolId = gsp-divine-grace). La création directe depuis le navigateur est volontairement désactivée pour empêcher l'attribution frauduleuse du rôle Fondateur.</div><div class="table-wrap"><table style="min-width:0"><thead><tr><th>Utilisateur</th><th>E-mail</th><th>Profil</th><th></th></tr></thead><tbody>${(S.accounts||[]).map(a=>`<tr><td><b>${esc(a.name)}</b></td><td>${esc(a.username)}</td><td>${esc(ROLE_NAMES[a.role]||a.role)}</td><td>${a.role==="founder"?badge("Principal","ok"):`<button class="secondary sm danger" data-act="deleteAccount" data-id="${a.id}">Révoquer</button>`}</td></tr>`).join("")}</tbody></table></div></div>
+ <div class="panel" style="margin-bottom:14px"><h3>🔒 Verrouillage</h3><p class="muted" style="font-size:13px">Code d'accès local demandé à l'ouverture (laisser vide pour désactiver). C'est un verrouillage de confort sur cet appareil, pas une sécurité des données : la vraie sécurité viendra avec Firebase Auth.</p><div class="toolbar"><input class="search" id="pinIn" type="password" inputmode="numeric" placeholder="Nouveau code (4 chiffres min.)" value=""><button class="secondary" data-act="setPin">Enregistrer</button>${s.pin?badge("Activé","ok"):badge("Désactivé","warn")}</div></div>
+ <div class="panel" style="margin-bottom:14px"><h3>💾 Sauvegarde & données</h3><p class="muted" style="font-size:13px">Les données sont stockées dans ce navigateur. Faites une sauvegarde régulière : elle permet aussi de transférer les données vers un autre appareil.</p><div class="toolbar"><button class="primary" data-act="backup">⬇ Exporter la sauvegarde (JSON)</button><label class="secondary" style="padding:10px 14px;border-radius:10px;cursor:pointer">⬆ Importer une sauvegarde<input type="file" accept=".json,application/json" data-chg="restore" style="display:none"></label><button class="secondary" data-act="demo">🧪 Charger la démonstration</button><button class="secondary danger" data-act="reset">🗑 Tout effacer</button></div></div>
+ <div class="notice">☁️ <b>Synchronisation multi-appareils :</b> pas encore active. Elle demande de créer le projet Firebase de l'école (Auth + Firestore + règles de sécurité) et de fournir sa configuration.</div>`}
+
+
+/* ============ Documents imprimables GSP ============ */
+function docHeader(){
+ const logo='<img src="logo-gsp.jpg" class="doc-logo" alt="Logo GSP">';
+ return `<div class="school-doc-head">${logo}<div><h2>${esc(S.settings.nom||"Groupe Scolaire Divine Grâce de N’Zérékoré")}</h2><b class="doc-red">GSP DIVINE GRÂCE</b><p>${esc(S.settings.adresse||"Nakoyakpala – N’Zérékoré – Guinée")} · Tél : ${esc(S.settings.tel||"+224 627 54 19 25")}</p></div></div>`;
+}
+function docFrame(title,body,sub=""){
+ return `<article class="school-print">${docHeader()}<h1 class="doc-title">${title}</h1>${sub?`<div class="doc-subtitle">${sub}</div>`:""}${body}<footer class="doc-footer">GSP DIVINE GRÂCE · ${esc(S.settings.annee||"2026 - 2027")} <span>Propulsé par HABATECH</span></footer></article>`;
+}
+function pDocs(){
+ const items=[["inscription","Fiche d’inscription","Informations de l’élève et du parent"],["bulletin","Bulletin de notes","Résultats, moyennes et appréciations"],["recu","Reçu de scolarité","Paiements et montants en GNF"],["carte","Carte d’élève","Carte individuelle avec matricule"],["emploi","Emploi du temps","Planning hebdomadaire par classe"],["liste","Liste des élèves","Liste officielle par classe"],["certificat","Certificat de scolarité","Attestation d’inscription"],["convocation","Convocation","Courrier destiné aux parents"]];
+ const extra=[["reinscription","Demande de réinscription","Réinscription pour la nouvelle année"],["autorisation","Autorisation de sortie","Sortie d’un élève avec un tiers"],["medical","Fiche médicale","Santé, allergies, contact d’urgence"],["presence","Fiche de présence mensuelle","Appel journalier par classe"],["notes","Relevé de notes (enseignant)","Saisie des notes par matière"],["justificatif","Justificatif d’absence","Motif d’absence signé par le parent"],["discipline","Fiche disciplinaire","Faits, sanction, engagement"],["depense","Bon de dépense","Sortie de caisse justifiée"]];
+ return head("Documents à imprimer",`<button class="secondary" data-act="print">🖨️ Imprimer l’aperçu</button>`)+
+ `<div class="notice">Choisissez « Créer / Imprimer » pour remplir depuis les données de l'application, ou « Vierge » pour obtenir un formulaire vide à compléter à la main. Les documents reprennent automatiquement le logo et les coordonnées de l’établissement.</div>
+ <div class="doc-template-grid">${items.map(([k,t,d])=>`<div class="doc-template-card"><div class="doc-template-icon">📄</div><div><b>${t}</b><small>${d}</small></div><div class="doc-card-actions"><button class="primary sm" data-act="docOpen" data-k="${k}">Créer / Imprimer</button><button class="secondary sm" data-act="docBlank" data-k="${k}">Vierge</button></div></div>`).join("")}</div>
+ <h3 style="margin:22px 0 8px">Formulaires vierges supplémentaires</h3>
+ <div class="doc-template-grid">${extra.map(([k,t,d])=>`<div class="doc-template-card"><div class="doc-template-icon">📝</div><div><b>${t}</b><small>${d}</small></div><div class="doc-card-actions"><button class="primary sm" data-act="docBlank" data-k="${k}">Vierge</button></div></div>`).join("")}</div>`;
+}
+
+function docBlank(k){
+ const line=(label)=>`<p class="blank-line"><b>${label} :</b><span></span></p>`;
+ const blankRows=(n,cols)=>Array.from({length:n},(_,i)=>`<tr>${Array.from({length:cols},()=>"<td>&nbsp;</td>").join("")}</tr>`).join("");
+ let html="";
+ if(k==="inscription"){
+  html=docFrame("FICHE D’INSCRIPTION VIERGE",`<h3>Année scolaire : __________________________</h3><h4>Informations de l’élève</h4>${["Nom","Prénoms","Date de naissance","Lieu de naissance","Sexe","Nationalité","Classe demandée","Matricule"].map(line).join("")}<h4>Informations du parent / tuteur</h4>${["Nom et prénom","Profession","Téléphone principal","Téléphone secondaire","Adresse / Quartier","Personne à contacter en cas d’urgence"].map(line).join("")}<p>Pièces fournies : ☐ Extrait de naissance ☐ Photos ☐ Ancien bulletin ☐ Autre : __________________</p><p class="doc-date">Fait à N’Zérékoré, le ____ / ____ / ______</p><div class="doc-sign-row"><span>Signature du Parent / Tuteur</span><span>Visa du Directeur</span></div>`);
+ }else if(k==="bulletin"){
+  html=docFrame("BULLETIN DE NOTES VIERGE",`<p>Année scolaire : __________________ Trimestre : __________________</p>${["Nom et prénoms","Matricule","Classe","Effectif","Rang"].map(line).join("")}<table class="doc-table"><tr><th>N°</th><th>Matières</th><th>Coef.</th><th>Note /20</th><th>Total</th><th>Appréciation</th></tr>${blankRows(11,6)}</table><p>Moyenne générale : __________ / 20 &nbsp;&nbsp; Rang : __________</p>${line("Appréciation du conseil de classe")}<p style="height:32px">Décision : ______________________________________________________________</p><div class="doc-sign-row"><span>Professeur principal</span><span>Le Directeur</span></div>`);
+ }else if(k==="recu"){
+  html=docFrame("REÇU DE SCOLARITÉ VIERGE",`<h3>N° : REC-________________________</h3>${["Reçu de","Parent / Tuteur","Classe","Matricule","Désignation / Motif","Montant en chiffres (GNF)","Montant en lettres","Mode de paiement"].map(line).join("")}<p>☐ Espèces &nbsp; ☐ Orange Money &nbsp; ☐ Virement &nbsp; ☐ Chèque</p><p class="doc-date">Fait à N’Zérékoré, le ____ / ____ / ______</p><div class="doc-sign-row"><span>Le Comptable</span><span>Cachet et signature</span></div>`);
+ }else if(k==="carte"){
+  html=`<article class="student-card-print pvc-card"><div class="pvc-top"><img src="logo-gsp.jpg" alt="Logo GSP"><div class="pvc-school"><strong>${esc(S.settings.nom||"Groupe Scolaire Divine Grâce de N’Zérékoré")}</strong><b>GSP DIVINE GRÂCE</b><small>Enseignement – Discipline – Excellence</small></div><div class="pvc-school-photo"></div></div><div class="pvc-title">CARTE SCOLAIRE</div><div class="pvc-year">Année scolaire : __________________</div><div class="pvc-content"><div class="pvc-student-photo"><span>PHOTO</span></div><div class="pvc-details">${["Nom","Prénom(s)","Classe","Matricule","Date de naissance","Sexe"].map(x=>`<p><b>${x} :</b><strong>________________</strong></p>`).join("")}</div><div class="pvc-qr"><div class="qr-blank">QR</div><small>Code à générer</small></div></div><div class="pvc-barcode">________________</div><div class="pvc-seal">GS/D.G<small>N’ZÉRÉKORÉ</small></div><div class="pvc-bottom"><span>GSP DIVINE GRÂCE</span><span>${esc(S.settings.tel||"+224 627 54 19 25")}</span></div></article>`;
+ }else if(k==="emploi"){
+  html=docFrame("EMPLOI DU TEMPS VIERGE",`<p>Classe : __________________________ Année : __________________</p><table class="doc-table"><tr><th>Heure</th><th>Lundi</th><th>Mardi</th><th>Mercredi</th><th>Jeudi</th><th>Vendredi</th><th>Samedi</th></tr>${["07h30 – 08h30","08h30 – 09h30","09h30 – 10h30","10h30 – 11h00","11h00 – 12h00","12h00 – 13h00","14h00 – 15h00"].map(t=>`<tr><td>${t}</td>${Array.from({length:6},()=>"<td style='height:38px'>&nbsp;</td>").join("")}</tr>`).join("")}</table><div class="doc-sign-row"><span>Le Professeur principal</span><span>Le Directeur</span></div>`);
+ }else if(k==="liste"){
+  html=docFrame("LISTE DES ÉLÈVES VIERGE",`<p>Classe : __________________ Année scolaire : __________________ Enseignant : __________________</p><table class="doc-table"><tr><th>N°</th><th>Matricule</th><th>Nom et Prénoms</th><th>Sexe</th><th>Contact parent</th><th>Signature</th></tr>${blankRows(20,6)}</table><p>Effectif garçons : ________ &nbsp;&nbsp; Filles : ________ &nbsp;&nbsp; Total : ________</p>`);
+ }else if(k==="certificat"){
+  html=docFrame("CERTIFICAT DE SCOLARITÉ VIERGE",`<p style="text-align:center;margin:45px 0 25px">Le Directeur du ${esc(S.settings.nom)} certifie que :</p>${["Nom","Prénoms","Date et lieu de naissance","Matricule","Classe"].map(line).join("")}<p style="margin:28px 0">est régulièrement inscrit(e) dans notre établissement pour l’année scolaire __________________.</p><p>Le présent certificat est délivré à l’intéressé(e) pour servir et valoir ce que de droit.</p><p class="doc-date">Fait à N’Zérékoré, le ____ / ____ / ______</p><div class="doc-sign-row"><span>Le Secrétariat</span><span>Le Directeur</span></div>`);
+ }else if(k==="convocation"){
+  html=docFrame("CONVOCATION VIERGE",`${line("Madame / Monsieur")}${line("Parent / Tuteur de l’élève")}${line("Classe")}<p style="margin:32px 0">Vous êtes prié(e) de bien vouloir vous présenter à l’établissement le ____ / ____ / ______ à ______ heures, pour le motif suivant :</p><p style="height:65px;border-bottom:1px solid #8ca6c8"></p><p class="doc-date">Fait à N’Zérékoré, le ____ / ____ / ______</p><div class="doc-sign-row"><span>Le Secrétariat</span><span>Le Directeur</span></div>`);
+ }else if(k==="reinscription"){
+  html=docFrame("DEMANDE DE RÉINSCRIPTION",`<p>Année scolaire : __________________</p><h4>L’élève</h4>${["Nom et prénoms","Matricule","Classe actuelle","Classe demandée"].map(line).join("")}<h4>Parent / tuteur</h4>${["Nom et prénom","Téléphone","Adresse / Quartier"].map(line).join("")}<p>Situation : ☐ Admis(e) ☐ Redoublant(e) ☐ Frais d’inscription réglés ☐ Scolarité à jour</p>${line("Observations")}<p class="doc-date">Fait à N’Zérékoré, le ____ / ____ / ______</p><div class="doc-sign-row"><span>Signature du Parent / Tuteur</span><span>Visa du Directeur</span></div>`);
+ }else if(k==="autorisation"){
+  html=docFrame("AUTORISATION DE SORTIE",`<p style="margin:20px 0">Je soussigné(e), ______________________________________, parent / tuteur de l’élève ______________________________________, classe ______________, autorise :</p>${["Nom de la personne autorisée","Lien avec l’élève","Pièce d’identité n°","Téléphone"].map(line).join("")}<p style="margin:20px 0">à venir chercher l’élève le ____ / ____ / ______ à ______ h ______, pour le motif suivant :</p><p style="height:50px;border-bottom:1px solid #8ca6c8"></p><p>☐ Sortie ponctuelle ☐ Sortie permanente (jusqu’à nouvel ordre)</p><p class="doc-date">Fait à N’Zérékoré, le ____ / ____ / ______</p><div class="doc-sign-row"><span>Signature du Parent / Tuteur</span><span>Visa de l’établissement</span></div>`);
+ }else if(k==="medical"){
+  html=docFrame("FICHE MÉDICALE DE L’ÉLÈVE",`<h4>Élève</h4>${["Nom et prénoms","Date de naissance","Classe","Groupe sanguin"].map(line).join("")}<h4>Santé</h4>${["Allergies connues","Maladies chroniques / traitements en cours","Handicap ou besoin particulier","Vaccinations à jour (oui / non)","Médecin ou centre de santé habituel"].map(line).join("")}<h4>Personne à prévenir en cas d’urgence</h4>${["Nom et prénom","Lien avec l’élève","Téléphone 1","Téléphone 2"].map(line).join("")}<p>J’autorise l’établissement à faire administrer les premiers soins et à orienter mon enfant vers une structure de santé en cas d’urgence. ☐ Oui ☐ Non</p><p class="doc-date">Fait à N’Zérékoré, le ____ / ____ / ______</p><div class="doc-sign-row"><span>Signature du Parent / Tuteur</span><span>Visa de l’établissement</span></div>`);
+ }else if(k==="presence"){
+  html=docFrame("FICHE DE PRÉSENCE MENSUELLE",`<p>Classe : ______________ Mois : ______________ Année : ______________ Enseignant : ______________</p><table class="doc-table" style="font-size:9px"><tr><th>N°</th><th style="min-width:110px">Nom et prénoms</th>${Array.from({length:31},(_,i)=>`<th style="padding:3px">${i+1}</th>`).join("")}<th>Abs.</th></tr>${Array.from({length:18},(_,i)=>`<tr><td>${i+1}</td><td>&nbsp;</td>${Array.from({length:32},()=>"<td style='padding:3px'>&nbsp;</td>").join("")}</tr>`).join("")}</table><p>P = présent · A = absent · R = retard · J = absence justifiée</p><div class="doc-sign-row"><span>L’Enseignant</span><span>Le Directeur</span></div>`);
+ }else if(k==="notes"){
+  html=docFrame("RELEVÉ DE NOTES — ENSEIGNANT",`<p>Classe : ______________ Matière : ______________ Trimestre : ______________ Année : ______________</p><table class="doc-table"><tr><th>N°</th><th>Matricule</th><th>Nom et prénoms</th><th>Note 1</th><th>Note 2</th><th>Note 3</th><th>Moy. classe</th><th>Compo.</th><th>Moy.</th></tr>${blankRows(20,9)}</table><div class="doc-sign-row"><span>L’Enseignant</span><span>Le Directeur des études</span></div>`);
+ }else if(k==="justificatif"){
+  html=docFrame("JUSTIFICATIF D’ABSENCE",`${["Nom et prénoms de l’élève","Classe"].map(line).join("")}<p style="margin:20px 0">Mon enfant a été absent(e) du ____ / ____ / ______ au ____ / ____ / ______ (soit ______ jour(s)).</p>${line("Motif")}<p style="height:40px;border-bottom:1px solid #8ca6c8"></p><p>☐ Maladie (certificat joint) ☐ Raison familiale ☐ Autre : __________________</p><p class="doc-date">Fait à N’Zérékoré, le ____ / ____ / ______</p><div class="doc-sign-row"><span>Signature du Parent / Tuteur</span><span>Visa de la Surveillance</span></div>`);
+ }else if(k==="discipline"){
+  html=docFrame("FICHE DISCIPLINAIRE",`${["Nom et prénoms de l’élève","Classe","Date des faits","Signalé par"].map(line).join("")}<h4>Nature des faits</h4><p>☐ Retard ☐ Absence injustifiée ☐ Insolence ☐ Violence ☐ Fraude ☐ Dégradation ☐ Autre : ____________</p><p style="height:60px;border-bottom:1px solid #8ca6c8"></p><h4>Sanction / mesure prise</h4><p>☐ Avertissement ☐ Blâme ☐ Retenue ☐ Convocation des parents ☐ Exclusion temporaire (____ jours)</p><p style="height:40px;border-bottom:1px solid #8ca6c8"></p>${line("Engagement de l’élève")}<p class="doc-date">Fait à N’Zérékoré, le ____ / ____ / ______</p><div class="doc-sign-row"><span>L’Élève / le Parent</span><span>La Surveillance</span><span>Le Directeur</span></div>`);
+ }else if(k==="depense"){
+  html=docFrame("BON DE DÉPENSE",`<h3>N° : DEP-________________________</h3>${["Date","Bénéficiaire","Motif / Désignation","Catégorie (fournitures, salaires, entretien…)","Montant en chiffres (GNF)","Montant en lettres","Mode de paiement"].map(line).join("")}<p>☐ Espèces ☐ Orange Money ☐ Virement ☐ Chèque &nbsp; · &nbsp; Pièce justificative jointe : ☐ Oui ☐ Non</p><div class="doc-sign-row"><span>Le Demandeur</span><span>Le Comptable</span><span>Le Directeur</span></div>`);
+ }
+ showDoc(html);
+}
+
+function docOpen(k){
+ const classes=S.classes.map(c=>[c.id,c.nom]), students=S.students.filter(active).map(s=>[s.id,sName(s)]);
+ if(k==="inscription"||k==="convocation"){
+  const title=k==="inscription"?"FICHE D’INSCRIPTION":"CONVOCATION";
+  modal(`<h3>${title}</h3><div class="grid2">${fieldHTML({k:"studentId",l:"Élève",t:"select",o:stuOpts,req:1},S.students[0]?.id||"")}${fieldHTML({k:"classId",l:"Classe",t:"select",o:clsOpts},S.classes[0]?.id||"")}${fieldHTML({k:"parent",l:"Parent / Tuteur"},"")}${fieldHTML({k:"tel",l:"Téléphone",t:"tel"},"")}${fieldHTML({k:"date",l:"Date",t:"date"},today())}${fieldHTML({k:"objet",l:k==="inscription"?"Année scolaire":"Motif / Objet"} ,S.settings.annee||"2026 - 2027")}</div><div class="modal-actions"><button class="secondary" data-act="closeModal">Annuler</button><button class="primary" data-act="docBuild" data-k="${k}">Générer</button></div>`,true);return;
+ }
+ if(k==="liste"||k==="emploi"||k==="bulletin"){
+  modal(`<h3>${({liste:"Liste des élèves",emploi:"Emploi du temps",bulletin:"Bulletin de notes"})[k]}</h3>${fieldHTML({k:"classId",l:"Classe",t:"select",o:clsOpts,req:1},S.classes[0]?.id||"")}${k==="bulletin"?fieldHTML({k:"term",l:"Trimestre",t:"select",o:[["T1","1er trimestre"],["T2","2e trimestre"],["T3","3e trimestre"],["A","Annuel"]]},"T1"):""}${k==="bulletin"?fieldHTML({k:"studentId",l:"Élève (facultatif)",t:"select",o:[["","Toute la classe"],...stuOpts]},""):""}<div class="modal-actions"><button class="secondary" data-act="closeModal">Annuler</button><button class="primary" data-act="docBuild" data-k="${k}">Générer</button></div>`,true);return;
+ }
+ if(k==="recu"){
+  modal(`<h3>Reçu de scolarité</h3><div class="grid2">${fieldHTML({k:"studentId",l:"Élève",t:"select",o:stuOpts,req:1},S.students[0]?.id||"")}${fieldHTML({k:"montant",l:"Montant reçu (GNF)",t:"number",req:1},"")}${fieldHTML({k:"motif",l:"Désignation"},"Frais de scolarité")}${fieldHTML({k:"mode",l:"Mode de paiement",t:"select",o:["Espèces","Orange Money","Virement","Chèque"]},"Espèces")}${fieldHTML({k:"date",l:"Date",t:"date"},today())}</div><div class="modal-actions"><button class="secondary" data-act="closeModal">Annuler</button><button class="primary" data-act="docBuild" data-k="recu">Générer</button></div>`,true);return;
+ }
+ if(k==="carte"||k==="certificat"){
+  modal(`<h3>${k==="carte"?"Carte d’élève":"Certificat de scolarité"}</h3>${fieldHTML({k:"studentId",l:"Élève",t:"select",o:stuOpts,req:1},S.students[0]?.id||"")}<div class="modal-actions"><button class="secondary" data-act="closeModal">Annuler</button><button class="primary" data-act="docBuild" data-k="${k}">Générer</button></div>`,true);return;
+ }
+}
+function docBuild(k){
+ const f=form(),s=stu(f.studentId),c=cls(f.classId||s?.classId),date=f.date||today(),logo='';
+ const sign=S.settings.signature?`<img class="doc-sign" src="${S.settings.signature}">`:"";
+ const seal=S.settings.cachet?`<img class="doc-seal" src="${S.settings.cachet}">`:'<div class="doc-stamp">GS/D.G</div>';
+ let html="";
+ if(k==="inscription"){
+  html=docFrame("FICHE D’INSCRIPTION",`<h3>Année scolaire : ${esc(f.objet||S.settings.annee)}</h3><h4>Informations de l’élève</h4><div class="doc-fields">${["Nom","Prénoms","Date de naissance","Lieu de naissance","Sexe","Classe demandée","Matricule"].map(x=>`<p><b>${x} :</b> __________________________________________</p>`).join("")}</div><h4>Informations du parent / tuteur</h4><p>Nom et prénom : __________________________________________</p><p>Contact : _________________________________________________</p><p>Adresse : _________________________________________________</p><p class="doc-date">Fait à N’Zérékoré, le ${fdate(date)}</p><div class="doc-sign-row"><span>Le Parent / Tuteur</span><span>Le Directeur</span></div>`);
+ }else if(k==="convocation"){
+  html=docFrame("CONVOCATION",`<p>Madame / Monsieur : <b>${esc(f.parent||"________________________________")}</b></p><p>Parent de l’élève : <b>${esc(s?sName(s):"____________________________")}</b></p><p>Classe : <b>${esc(c?.nom||"________________")}</b></p><p style="margin:35px 0">Vous êtes prié(e) de bien vouloir vous présenter à l’établissement le __________ à ______ heures, pour : ${esc(f.objet||"un entretien")}.</p><p class="doc-date">Fait à N’Zérékoré, le ${fdate(date)}</p><div class="doc-sign-row"><span>Le Secrétariat</span><span>Le Directeur ${sign}</span></div>${seal}`);
+ }else if(k==="recu"){
+  html=docFrame("REÇU DE SCOLARITÉ",`<h3>N° : REC-${date.replace(/-/g,"")}-${String(Date.now()).slice(-5)}</h3><p>Reçu de : <b>${esc(s?sName(s):"")}</b></p><p>Parent / Tuteur : <b>${esc(s?.parent||"")}</b></p><p>Classe : <b>${esc(c?.nom||"")}</b></p><table class="doc-table"><tr><th>Désignation</th><th>Montant (GNF)</th></tr><tr><td>${esc(f.motif||"Frais de scolarité")}</td><td>${num(+f.montant||0)}</td></tr><tr><th>Total payé</th><th>${num(+f.montant||0)} GNF</th></tr></table><p>Mode de paiement : ${esc(f.mode||"Espèces")}</p><p class="doc-date">Fait à N’Zérékoré, le ${fdate(date)}</p><div class="doc-sign-row"><span>Le Comptable ${sign}</span><span>${seal}</span></div>`);
+ }else if(k==="carte"){
+  const qrPayload=JSON.stringify({etablissement:S.settings.nom||"GSP Divine Grâce",matricule:s?.matricule||"",nom:s?.nom||"",prenoms:s?.prenoms||"",classe:c?.nom||"",annee:S.settings.annee||""});
+  html=`<article class="student-card-print pvc-card"><div class="pvc-top"><img src="logo-gsp.jpg" alt="Logo GSP"><div class="pvc-school"><strong>Groupe Scolaire Divine Grâce de N’Zérékoré</strong><b>GSP DIVINE GRÂCE</b><small>Enseignement – Discipline – Excellence</small></div><div class="pvc-school-photo"></div></div><div class="pvc-title">CARTE SCOLAIRE</div><div class="pvc-year">Année scolaire : ${esc(S.settings.annee||"2026 - 2027")}</div><div class="pvc-content"><div class="pvc-student-photo">${s?.photo?`<img src="${s.photo}" alt="Photo de ${esc(sName(s))}">`:"<span>PHOTO</span>"}</div><div class="pvc-details"><p><b>Nom :</b><strong>${esc(s?.nom||"")}</strong></p><p><b>Prénom(s) :</b><strong>${esc(s?.prenoms||"")}</strong></p><p><b>Classe :</b><strong>${esc(c?.nom||"")}</strong></p><p><b>Matricule :</b><strong>${esc(s?.matricule||"")}</strong></p><p><b>Date de naissance :</b><strong>${esc(s?.naissance||"")}</strong></p><p><b>Sexe :</b><strong>${esc(s?.sexe==="F"?"Féminin":s?.sexe==="M"?"Masculin":"—")}</strong></p></div><div class="pvc-qr"><div id="studentQr"></div><small>Scanner pour vérifier</small></div></div><div class="pvc-barcode" aria-label="Code matricule">${esc(s?.matricule||"")}</div><div class="pvc-seal">${S.settings.cachet?`<img src="${S.settings.cachet}" alt="Cachet">`:"GS/D.G"}<small>N’ZÉRÉKORÉ</small></div><div class="pvc-bottom"><span>GSP DIVINE GRÂCE</span><span>${esc(S.settings.tel||"+224 627 54 19 25")}</span></div><script type="application/json" id="studentQrData">${qrPayload.replace(/</g,"\\u003c")}<\/script></article>`;
+ }else if(k==="certificat"){
+  html=docFrame("CERTIFICAT DE SCOLARITÉ",`<p style="text-align:center;margin:45px 0 25px">Le Directeur du ${esc(S.settings.nom)} certifie que :</p><p>Nom : <b>${esc(s?.nom||"")}</b></p><p>Prénom(s) : <b>${esc(s?.prenoms||"")}</b></p><p>Né(e) le : <b>${esc(s?.naissance||"")}</b> à : <b>${esc(s?.lieuNaissance||"N’Zérékoré")}</b></p><p>est régulièrement inscrit(e) dans notre établissement en classe de : <b>${esc(c?.nom||"")}</b> pour l’année scolaire ${esc(S.settings.annee)}.</p><p class="doc-date">Fait à N’Zérékoré, le ${fdate(date)}</p><div class="doc-sign-row"><span>${seal}</span><span>Le Directeur ${sign}</span></div>`);
+ }else if(k==="liste"){
+  const rows=S.students.filter(x=>active(x)&&x.classId===f.classId).sort((a,b)=>sName(a).localeCompare(sName(b)));
+  html=docFrame("LISTE DES ÉLÈVES",`<p>Classe : <b>${esc(c?.nom||"")}</b> · Année : ${esc(S.settings.annee)}</p><table class="doc-table"><tr><th>N°</th><th>Matricule</th><th>Nom et Prénom(s)</th><th>Sexe</th></tr>${rows.map((x,i)=>`<tr><td>${i+1}</td><td>${esc(x.matricule||"")}</td><td>${esc(sName(x))}</td><td>${esc(x.sexe||"")}</td></tr>`).join("")}</table><p class="doc-date">Effectif total : ${rows.length}</p>`);
+ }else if(k==="emploi"){
+  html=docFrame("EMPLOI DU TEMPS",`<p>Classe : <b>${esc(c?.nom||"")}</b> · Année : ${esc(S.settings.annee)}</p><table class="doc-table"><tr><th>Heure</th><th>Lundi</th><th>Mardi</th><th>Mercredi</th><th>Jeudi</th><th>Vendredi</th></tr>${["07h30 – 08h30","08h30 – 09h30","09h30 – 10h00","10h00 – 11h00","11h00 – 12h00","12h00 – 13h00"].map(t=>`<tr><td>${t}</td>${["Lundi","Mardi","Mercredi","Jeudi","Vendredi"].map(()=>"<td>________________</td>").join("")}</tr>`).join("")}</table>`);
+ }else if(k==="bulletin"){
+  const term=f.term||"T1", students=S.students.filter(x=>active(x)&&x.classId===f.classId&&( !f.studentId||x.id===f.studentId));
+  const one=x=>{const stats=classStats(f.classId,term).ranked.find(r=>r.s.id===x.id);const av=stats?.m;return docFrame("BULLETIN DE NOTES",`<p>Trimestre : <b>${esc(TERMS[term]||term)}</b></p><p>Élève : <b>${esc(sName(x))}</b> · Matricule : ${esc(x.matricule||"")}</p><p>Classe : <b>${esc(c?.nom||"")}</b></p><table class="doc-table"><tr><th>Matières</th><th>Coef.</th><th>Note /20</th><th>Total</th><th>Appréciation</th></tr>${S.subjects.map(sub=>{const g=S.grades[term]?.[x.id]?.[sub.id]||{},v=(g.c!=null&&g.e!=null)?(+g.c*(+S.settings.wClasse)+ +g.e*(+S.settings.wCompo))/(+S.settings.wClasse + +S.settings.wCompo):null;return `<tr><td>${esc(sub.name)}</td><td>${sub.coef}</td><td>${v==null?"—":v.toFixed(2)}</td><td>${v==null?"—":(v*sub.coef).toFixed(2)}</td><td>${v==null?"":v>=16?"Très bien":v>=14?"Bien":v>=12?"Assez bien":v>=10?"Passable":"Insuffisant"}</td></tr>`}).join("")}</table><h3>Moyenne générale : ${av==null?"—":av.toFixed(2)+" / 20"}</h3><p>Appréciation générale : __________________________________________</p><div class="doc-sign-row"><span>Le Professeur Principal</span><span>Le Directeur ${sign}</span></div>${seal}`)};
+  html=students.map(one).join('<div class="page-break"></div>');
+ }
+ closeModal();showDoc(html);
+ if(k==="carte"){
+  const q=$("#studentQr"),data=$("#studentQrData")?.textContent||"";
+  if(q&&window.QRCode){new QRCode(q,{text:data,width:104,height:104,colorDark:"#071b45",colorLight:"#ffffff",correctLevel:QRCode.CorrectLevel.M});}
+  else if(q){q.innerHTML='<span class="qr-fallback">QR indisponible<br>Connexion Internet requise</span>';}
+ }
+}
+
+const PAGES={dashboard:pDash,"Élèves":()=>pCrud("students"),"Personnel":()=>pCrud("staff"),"Classes & Niveaux":()=>pCrud("classes"),"Inscriptions":pInscr,"Notes & Bulletins":pNotes,"Présences":pPres,"Comptabilité":pCompta,"Emploi du temps":pEDT,"Discipline":()=>pCrud("discipline"),"Bibliothèque":pBiblio,"Rapports":pRap,"Documents à imprimer":pDocs,"Paramètres":pParam};
+let activeUser=null,authMode="login";
+const ROLE_PAGES={
+ founder:Object.keys({dashboard:1,"Élèves":1,"Personnel":1,"Classes & Niveaux":1,"Inscriptions":1,"Notes & Bulletins":1,"Présences":1,"Comptabilité":1,"Emploi du temps":1,"Discipline":1,"Bibliothèque":1,"Rapports":1,"Documents à imprimer":1,"Paramètres":1}),
+ director:["dashboard","Élèves","Personnel","Classes & Niveaux","Inscriptions","Notes & Bulletins","Présences","Emploi du temps","Discipline","Bibliothèque","Rapports","Documents à imprimer"],
+ accountant:["dashboard","Comptabilité","Rapports","Documents à imprimer"],
+ secretary:["dashboard","Élèves","Classes & Niveaux","Inscriptions","Présences","Rapports","Documents à imprimer"],
+ teacher:["dashboard","Notes & Bulletins","Présences","Emploi du temps"]
+};
+const ROLE_NAMES={founder:"Fondateur / Administrateur",director:"Directeur",accountant:"Comptable",secretary:"Secrétariat",teacher:"Enseignant"};
+function allowed(page){return !!activeUser&&(ROLE_PAGES[activeUser.role]||[]).includes(page)}
+function authShow(mode){authMode=mode;$("#auth").style.display="grid";$("#authTitle").textContent="GSP DIVINE GRÂCE";$("#authInfo").textContent="Connectez-vous avec votre adresse e-mail et votre mot de passe.";$("#authFields").innerHTML=`<label for="authUser">Adresse e-mail</label><input id="authUser" type="email" autocomplete="username" placeholder="exemple@ecole.com"><label for="authPass">Mot de passe</label><div class="auth-password"><input id="authPass" type="password" autocomplete="current-password" placeholder="Votre mot de passe"><button type="button" id="toggleAuthPass" aria-label="Afficher le mot de passe">◉</button></div>`;$("#authBtn").innerHTML='Se connecter <span>→</span>';$("#authError").textContent="";const t=$("#toggleAuthPass");if(t)t.onclick=()=>{const p=$("#authPass");p.type=p.type==="password"?"text":"password";t.textContent=p.type==="password"?"◉":"◎"};}
+async function authSubmit(){
+ const email=$("#authUser").value.trim().toLowerCase(),pw=$("#authPass").value;
+ if(!email||!pw){$("#authError").textContent="Renseignez l'adresse e-mail et le mot de passe.";return}
+ try{
+  if(!fbAuth||!fbDb)throw new Error("Firebase indisponible. Vérifiez Internet et la configuration.");
+  const cred=await fbAuth.signInWithEmailAndPassword(email,pw);
+  const p=await fbDb.collection("users").doc(cred.user.uid).get();
+  if(!p.exists||p.data().schoolId!=="gsp-divine-grace"){await fbAuth.signOut();throw new Error("Profil scolaire absent. L'administrateur doit créer votre profil dans Firebase Console.");}
+  activeUser={id:cred.user.uid,name:p.data().name||email,username:email,email,role:p.data().role||"teacher"};
+  await cloudPull();authDone();
+ }catch(e){$("#authError").textContent=e.code==="auth/invalid-credential"?"E-mail ou mot de passe incorrect.":e.message;console.error(e)}
+}
+function authDone(){$("#auth").style.display="none";$(".profile").innerHTML=`<div class="avatar">${esc((activeUser.name||"U").slice(0,2).toUpperCase())}</div><span>${esc(activeUser.name)}<br><small style="color:#71839d;font-weight:500">${esc(ROLE_NAMES[activeUser.role]||"")}</small></span> <button class="secondary sm" data-act="logout">Quitter</button>`;document.querySelectorAll("#nav .nav").forEach(b=>b.style.display=allowed(b.dataset.page)?"flex":"none");if(!allowed(cur))cur="dashboard";render()}
+function logout(){if(fbAuth)fbAuth.signOut().catch(()=>{});if(cloudUnsub){cloudUnsub();cloudUnsub=null}activeUser=null;$(".profile").innerHTML='<div class="avatar">GSP</div><span>Déconnecté</span>';authShow("login")}
+let cur="dashboard",AFTER=null;
+function render(){if(activeUser&&!allowed(cur))cur="dashboard";AFTER=null;const y=window.scrollY;$("#view").innerHTML=PAGES[cur]();AFTER&&AFTER();window.scrollTo(0,y);
+ $("#sbName").textContent=S.settings.nom;document.querySelector(".crest").innerHTML=S.settings.logo?`<img src="${S.settings.logo}" alt="">`:"📚";$("#sbLoc").innerHTML="📍 "+esc(S.settings.adresse).replace(" · ","<br>🇬🇳 ");$("#sbFoot").innerHTML="✨ "+esc(S.settings.devise)+"<br>Année scolaire "+esc(S.settings.annee)+"<br>";$("#topYear").textContent="Année scolaire : "+S.settings.annee;document.title=S.settings.nom+" — Gestion scolaire"}
+function go(p){if(!allowed(p)){toast("Accès non autorisé pour ce profil");return}if(!PAGES[p])p="dashboard";cur=p;$("#sidebar").classList.remove("open");document.querySelectorAll(".nav").forEach(b=>b.classList.toggle("active",b.dataset.page===p));history.replaceState(null,"",p==="dashboard"?location.pathname+location.search:"#"+encodeURIComponent(p));render();window.scrollTo(0,0)}
+
+/* ============ Actions ============ */
+const A={
+ logout:()=>logout(),
+ addAccount:()=>toast("Créez les utilisateurs dans Firebase Console selon le guide fourni."),
+ deleteAccount:d=>{if(activeUser?.role!=="founder"){toast("Réservé au Fondateur");return}const a=S.accounts.find(x=>x.id===d.id);if(a&&a.role!=="founder"&&confirm("Révoquer définitivement cet accès ?")){S.accounts=S.accounts.filter(x=>x.id!==d.id);saveNow();render()}},
+ tab:d=>{UI.tab[d.k]=d.v;render()},
+ docOpen:d=>docOpen(d.k),docBuild:d=>docBuild(d.k),docBlank:d=>docBlank(d.k),
+ print:()=>window.print(),closeDoc:()=>$("#printDoc").style.display="none",closeModal,
+ new:d=>openForm(d.k),edit:d=>openForm(d.k,d.id),
+ del:d=>delRec(d.k,d.id),
+ saveForm:d=>saveForm(),
+ csv:d=>csv(d.k),
+ enrol:d=>A_enrol(d),saveEnrol:d=>A_saveEnrol(d),bulletins:()=>A_bulletins(),
+ mark:d=>{const k=attKey();S.attendance[k]=S.attendance[k]||{};if(S.attendance[k][d.sid]===d.v)delete S.attendance[k][d.sid];else S.attendance[k][d.sid]=d.v;save();render()},
+ allP:()=>{const k=attKey();S.attendance[k]=S.attendance[k]||{};S.students.filter(s=>s.classId===UI.f.pc&&active(s)).forEach(s=>{if(!S.attendance[k][s.id])S.attendance[k][s.id]="P"});log("☑️",`Présences enregistrées : ${cls(UI.f.pc)?.nom}`);save();render()},
+ facture:d=>showFacture(d.sid),sealClear:d=>{delete S.settings[d.k];save();render()},
+ pay:d=>A_pay(d),savePay:()=>A_savePay(),recu:d=>showRecu(d.id),
+ delPay:d=>{if(confirm("Supprimer ce paiement ?")){S.payments=S.payments.filter(p=>p.id!==d.id);save();render()}},
+ csvPay:()=>dl("paiements.csv",toCSV([["Reçu","Date","Élève","Classe","Motif","Mode","Montant"],...S.payments.map(p=>[p.recu,p.date,sName(stu(p.studentId)),cls(stu(p.studentId)?.classId)?.nom||"",p.motif,p.mode,p.montant])])),
+ slot:d=>A_slot(d),saveSlot:d=>A_saveSlot(d),
+ loan:()=>A_loan(),saveLoan:()=>A_saveLoan(),
+ ret:d=>{const l=S.loans.find(x=>x.id===d.id);if(l){l.retour=today();save();render()}},
+ addSubj:()=>{S.subjects.push({id:uid(),name:"Nouvelle matière",coef:1});save();render()},
+ delSubj:d=>{if(confirm("Supprimer cette matière ? Les notes associées seront ignorées.")){S.subjects=S.subjects.filter(x=>x.id!==d.id);save();render()}},
+ photoClear:()=>{$("#modal [name=photo]").value="";const p=$("#phPrev");p.removeAttribute("src");p.style.visibility="hidden"},
+ logoClear:()=>{delete S.settings.logo;save();render()},
+ setPin:()=>{const v=$("#pinIn").value.trim();if(v&&v.length<4){toast("4 caractères minimum");return}S.settings.pin=v?hash(v):"";saveNow();toast(v?"Code enregistré":"Verrouillage désactivé");render()},
+ lock:()=>{if(!S.settings.pin){toast("Définissez d'abord un code dans Paramètres");return}sessionStorage.removeItem("gsp-ok");showLock()},
+ backup:()=>dl(`sauvegarde-gsp-divine-grace-${today()}.json`,JSON.stringify(S),"application/json"),
+ demo:()=>{if((S.students.length||S.classes.length)&&!confirm("Cela remplace toutes les données actuelles par des données de démonstration. Continuer ?"))return;S=demoData();saveNow();toast("Données de démonstration chargées");go("dashboard")},
+ reset:()=>{if(confirm("Effacer TOUTES les données de l'application ? Cette action est irréversible.")&&confirm("Dernière confirmation : tout supprimer ?")){const p=S.settings;S=fresh();S.settings=p;saveNow();toast("Données effacées");go("dashboard")}}
+};
+const C={
+ uif:(v,d)=>{UI.f[d.k]=v;render()},
+ setting:(v,d)=>{S.settings[d.k]=["wClasse","wCompo"].includes(d.k)?Math.max(0,+v||0):v;save();toast("Enregistré");if(!["wClasse","wCompo"].includes(d.k))render()},
+ subjName:(v,d)=>{const x=subj(d.id);if(x){x.name=v.trim()||x.name;save()}},
+ subjCoef:(v,d)=>{const x=subj(d.id);if(x){x.coef=Math.max(1,+v||1);save()}},
+ grade:(v,d,el)=>{const t=UI.f.term==="A"?"T1":(UI.f.term||"T1");let n=v===""?undefined:+String(v).replace(",",".");
+  if(n!==undefined&&(isNaN(n)||n<0||n>20)){toast("Note invalide (0 à 20)");el.value="";n=undefined}
+  S.grades[t]=S.grades[t]||{};const g=(S.grades[t][d.sid]=S.grades[t][d.sid]||{})[UI.f.sub]=(S.grades[t][d.sid][UI.f.sub]||{});
+  if(n===undefined)delete g[d.f];else g[d.f]=n;save();refreshGrades()},
+ photoPick:(v,d,el)=>{const f=el.files[0];if(!f)return;resizeImg(f,260,false,u=>{$("#modal [name=photo]").value=u;const p=$("#phPrev");p.src=u;p.style.visibility="visible"})},
+ sealPick:(v,d,el)=>{const f=el.files[0];if(!f)return;resizeImg(f,d.k==='cachet'?400:500,true,u=>{S.settings[d.k]=u;saveNow();toast('Enregistré');render()})},
+ logoPick:(v,d,el)=>{const f=el.files[0];if(!f)return;resizeImg(f,320,true,u=>{S.settings.logo=u;saveNow();toast("Logo enregistré");render()})},
+ payHint:(v)=>{const h=$("#hint");if(h)h.innerHTML=soldeHint(v)},
+ restore:(v,d,el)=>{const f=el.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const x=JSON.parse(r.result);if(!x||typeof x!=="object"||!Array.isArray(x.students)||!Array.isArray(x.classes))throw 0;if(!confirm("Remplacer toutes les données actuelles par cette sauvegarde ?"))return;S=Object.assign(fresh(),x);S.settings=Object.assign(structuredClone(DEF.settings),x.settings||{});saveNow();toast("Sauvegarde restaurée");go("dashboard")}catch(e){toast("Fichier de sauvegarde invalide")}};r.readAsText(f)}
+};
+/* CRUD générique */
+let FORM=null;
+function openForm(k,id){const c=CFG[k];if(k==="students"&&!S.classes.length){toast("Créez d'abord une classe (ou utilisez Inscriptions)");return}
+ if((k==="discipline")&&!S.students.length){toast("Aucun élève enregistré");return}
+ const r=id?S[c.coll].find(x=>x.id===id):{};FORM={k,id};
+ const defs={};if(!id){c.fields.forEach(f=>{if(f.t==="select"&&!r[f.k]){const o=optPairs(f);if(o.length)defs[f.k]=o[0][0]}});if(c.filter&&UI.f["crud_"+k])defs[c.filter]=UI.f["crud_"+k]}
+ if(k==="discipline"||k==="expenses")defs.date=today();
+ modal(`<h3>${id?"Modifier":"Ajouter"} — ${c.label}</h3><div class="grid2">${c.fields.map(f=>fieldHTML(f,r[f.k]??defs[f.k]??"")).join("")}</div><div class="modal-actions"><button class="secondary" data-act="closeModal">Annuler</button><button class="primary" data-act="saveForm">Enregistrer</button></div>`,true)}
+function saveForm(){const {k,id}=FORM,c=CFG[k],f=form();
+ for(const fl of c.fields)if(fl.req&&!String(f[fl.k]||"").trim()){toast(`« ${fl.l} » est obligatoire`);return}
+ const rec=id?S[c.coll].find(x=>x.id===id):{id:uid()};
+ c.fields.forEach(fl=>{let v=f[fl.k];if(fl.t==="number")v=v===""?"":+v;else if(typeof v==="string")v=v.trim();rec[fl.k]=v});
+ if(k==="students")rec.nom=rec.nom.toUpperCase();
+ if(!id){c.init&&c.init(rec);S[c.coll].push(rec)}
+ const lbl=rec.nom||rec.titre||rec.libelle||"";log({students:"👤",staff:"👨‍🏫",classes:"🎓",discipline:"🛡️",books:"📖",expenses:"💸"}[k],`${id?"Modification":"Ajout"} (${c.label}) : ${lbl||sName(stu(rec.studentId))}`);
+ save();closeModal();render()}
+function delRec(k,id){const c=CFG[k];
+ if(k==="classes"&&S.students.some(s=>s.classId===id)){toast("Cette classe contient des élèves : déplacez-les d'abord");return}
+ if(k==="staff"&&S.classes.some(x=>x.titulaire===id)){toast("Cet enseignant est titulaire d'une classe");return}
+ if(!confirm("Supprimer cet enregistrement ?"))return;
+ if(k==="students"){const n=S.payments.filter(p=>p.studentId===id).length;if(n&&!confirm(`Cet élève a ${n} paiement(s). Les supprimer aussi ? (Annuler = ne rien supprimer)`))return;
+  S.payments=S.payments.filter(p=>p.studentId!==id);S.discipline=S.discipline.filter(x=>x.studentId!==id);S.loans=S.loans.filter(x=>x.studentId!==id);S.enrol=S.enrol.filter(x=>x.studentId!==id);
+  Object.values(S.grades).forEach(t=>delete t[id]);Object.values(S.attendance).forEach(a=>delete a[id])}
+ if(k==="staff"){Object.values(S.schedule).forEach(v=>{if(v.teacherId===id)v.teacherId=""})}
+ if(k==="classes"){Object.keys(S.schedule).forEach(x=>{if(x.startsWith(id+"|"))delete S.schedule[x]})}
+ if(k==="books"){S.loans=S.loans.filter(l=>l.bookId!==id)}
+ S[c.coll]=S[c.coll].filter(x=>x.id!==id);save();render()}
+/* Export */
+function toCSV(rows){return "﻿"+rows.map(r=>r.map(v=>`"${String(v??"").replace(/"/g,'""')}"`).join(";")).join("\r\n")}
+function dl(name,txt,type="text/csv"){const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([txt],{type:type+";charset=utf-8"}));a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500)}
+function csv(k){const c=CFG[k];let rows=S[c.coll];if(c.filter&&UI.f["crud_"+k])rows=rows.filter(r=>r[c.filter]===UI.f["crud_"+k]);if(c.sort)rows=[...rows].sort(c.sort);
+ const fl=(k==="students"?[{k:"matricule",l:"Matricule"},...c.fields]:c.fields).filter(f=>f.t!=="photo");dl(`${c.page.toLowerCase().replace(/\W+/g,"-")}.csv`,toCSV([fl.map(f=>f.l),...rows.map(r=>fl.map(f=>fieldVal(f,r)))]))}
+/* Verrouillage */
+function hash(s){let h=5381;for(const ch of s)h=((h<<5)+h+ch.charCodeAt(0))>>>0;return "h"+h.toString(36)}
+function showLock(){$("#lock").style.display="grid";$("#lockIn").value="";$("#lockErr").textContent="";setTimeout(()=>$("#lockIn").focus(),50)}
+function tryUnlock(){if(hash($("#lockIn").value)===S.settings.pin){sessionStorage.setItem("gsp-ok","1");$("#lock").style.display="none"}else{$("#lockErr").textContent="Code incorrect";$("#lockIn").value=""}}
+/* Données de démonstration */
+function demoData(){
+ let a=11;const r=()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+ const pick=x=>x[Math.floor(r()*x.length)],D=fresh();D.settings=Object.assign(D.settings,S.settings);
+ const SU=D.subjects;
+ const tn=["Mamadou Kolié","Fatoumata Camara","Jean Zogbélémou","Marie Loua","Ibrahima Sylla","Sarah Haba","Paul Guilavogui","Aïssatou Bah"];
+ const tm=["Français","Mathématiques","Anglais","Histoire-Géographie","Sciences Physiques","SVT","Éducation civique","EPS"];
+ tn.forEach((n,i)=>D.staff.push({id:uid(),nom:n,fonction:"Enseignant",matieres:tm[i],tel:"62"+pad(Math.floor(r()*1e7),7),salaire:[1800000,2200000,2000000][i%3],embauche:"2022-10-03",statut:"Actif"}));
+ D.staff.push({id:uid(),nom:"Daniel Tolno",fonction:"Directeur",matieres:"",tel:"622000001",salaire:3500000,embauche:"2019-10-01",statut:"Actif"},{id:uid(),nom:"Mariam Soumah",fonction:"Comptable",matieres:"",tel:"622000002",salaire:2200000,embauche:"2021-10-01",statut:"Actif"},{id:uid(),nom:"Lucien Mansaré",fonction:"Surveillant",matieres:"",tel:"622000003",salaire:1500000,embauche:"2023-10-01",statut:"Actif"});
+ const ens=D.staff.filter(x=>x.fonction==="Enseignant");
+ const CL=[["Maternelle 2","Préscolaire",300000,100000,5],["1ère Année A","Primaire",600000,100000,7],["3ème Année A","Primaire",650000,100000,9],["6ème Année A","Primaire",700000,100000,12],["7ème Année A","Collège",900000,120000,13],["10ème Année A","Collège",1000000,120000,16],["11ème Sciences","Lycée",1300000,150000,17],["Terminale SS","Lycée",1500000,150000,19]];
+ const N=["KOLIÉ","CAMARA","ZOGBÉLÉMOU","LOUA","GUILAVOGUI","HABA","TOLNO","MANSARÉ","SYLLA","BAH","DIALLO","ZOUMANIGUI","LAMAH","KPOGHOMOU","TOURÉ","SOUMAH","BEAVOGUI","DORÉ"];
+ const PM=["Moïse","Daniel","Samuel","Joseph","Emmanuel","Alain","Patrice","Christian","Michel","Mohamed"],PF=["Marie","Sarah","Esther","Fanta","Mariama","Aminata","Hawa","Grâce","Rebecca","Ruth","Fatoumata","Naomi"];
+ CL.forEach(([nom,cy,f,i,age],ci)=>{const c={id:uid(),nom,cycle:cy,titulaire:ens[ci%ens.length].id,capacite:40,inscription:i,frais:f};D.classes.push(c);
+  const n=7+Math.floor(r()*4);for(let k=0;k<n;k++){const m=r()<.5,y=2026-age-Math.floor(r()*2);const s={id:uid(),matricule:`GSP-26-${pad(++D.seq.mat)}`,nom:pick(N),prenoms:pick(m?PM:PF),sexe:m?"M":"F",naissance:`${y}-${pad(1+Math.floor(r()*12),2)}-${pad(1+Math.floor(r()*28),2)}`,parent:"Parent de "+pick(N),tel:"6"+pad(Math.floor(r()*1e8),8),adresse:pick(["Nakoyakpala","Dorota","Gbangbadou","Wéssoua","Centre-ville"]),classId:c.id,statut:"Actif"};D.students.push(s);
+   const base=7+r()*8;if(cy!=="Préscolaire"){D.grades.T1=D.grades.T1||{};D.grades.T1[s.id]={};SU.forEach(sb=>{const cl=v=>Math.max(2,Math.min(20,Math.round((base+(r()-.5)*6)*4)/4));D.grades.T1[s.id][sb.id]={c:cl(),e:cl()}})}
+   const ins=true,fr=pick([0,.33,.5,.5,.66,1,1]);let d0=1+Math.floor(r()*40);const dt=x=>new Date(Date.UTC(2026,8,15+x)).toISOString().slice(0,10);
+   D.payments.push({id:uid(),recu:`REC-2026-${pad(++D.seq.recu)}`,studentId:s.id,date:dt(d0%10),montant:i,motif:"Inscription",mode:"Espèces",obs:""});
+   if(fr>0)D.payments.push({id:uid(),recu:`REC-2026-${pad(++D.seq.recu)}`,studentId:s.id,date:dt(d0+10),montant:Math.round(f*fr/1000)*1000,motif:"Scolarité",mode:pick(["Espèces","Orange Money"]),obs:""});
+   D.enrol.push({id:uid(),studentId:s.id,classId:c.id,date:dt(d0%10),type:"new",montant:i})}
+  for(let dd=0;dd<5;dd++){const date=new Date(Date.UTC(2026,11,7-dd)).toISOString().slice(0,10);if([0,6].includes(new Date(date).getUTCDay()))continue;const rec={};D.students.filter(s=>s.classId===c.id).forEach(s=>{const x=r();rec[s.id]=x<.88?"P":x<.95?"A":"R"});D.attendance[date+"|"+c.id]=rec}
+  const used={};for(let di=0;di<6;di++)for(let si=0;si<SLOTS.length;si++){if(di===5&&si>3)continue;const sbi=(di*3+si+ci)%SU.length,t=ens.find(x=>x.matieres===SU[sbi].name);const key=di+"|"+si;const free=t&&!D.schedule[""]&&!Object.entries(D.schedule).some(([k,v])=>{const p=k.split("|");return p[1]==di&&p[2]==si&&v.teacherId===t.id});D.schedule[`${c.id}|${di}|${si}`]={subjectId:SU[sbi].id,teacherId:free?t.id:""}}});
+ [["Salaires","Salaires du mois de novembre",14500000],["Électricité / Eau","Facture EDG",850000],["Fournitures","Craies, registres, cahiers",1200000],["Entretien","Réparation des bancs",640000],["Transport","Carburant groupe électrogène",900000]].forEach(([c,l,m],i)=>D.expenses.push({id:uid(),date:`2026-1${i<3?1:2}-0${i+2}`,categorie:c,libelle:l,montant:m,obs:""}));
+ [["Le Petit Prince","Saint-Exupéry","Roman",5],["Dictionnaire Larousse","Larousse","Dictionnaire",3],["Mathématiques 6ème","CEDA","Manuel scolaire",12],["Histoire de la Guinée","Djibril Tamsir Niane","Histoire",4],["Les Soleils des indépendances","Ahmadou Kourouma","Roman",4],["Sciences de la vie","EDICEF","Manuel scolaire",8]].forEach(([t,a,c,q])=>D.books.push({id:uid(),titre:t,auteur:a,categorie:c,qte:q}));
+ D.loans.push({id:uid(),bookId:D.books[0].id,studentId:D.students[3].id,date:"2026-11-20",retour:""},{id:uid(),bookId:D.books[2].id,studentId:D.students[20].id,date:"2026-12-01",retour:""});
+ [[8,"Retard","Arrivé à 8h15","Avertissement oral"],[30,"Indiscipline","Bavardages répétés en classe","Retenue d'une heure"],[45,"Tenue non conforme","Sans uniforme","Convocation du parent"]].forEach(([i,t,d,s],k)=>D.discipline.push({id:uid(),studentId:D.students[i].id,date:`2026-12-0${k+2}`,type:t,description:d,sanction:s}));
+ D.log=[{ic:"💳",txt:"Paiement enregistré",at:new Date().toISOString()},{ic:"🎓",txt:"Notes du 1er trimestre saisies",at:new Date().toISOString()},{ic:"☑️",txt:"Présences enregistrées",at:new Date().toISOString()}];
+ return D}
+
+/* ============ Démarrage ============ */
+document.addEventListener("click",e=>{
+ const g=e.target.closest("[data-go]");if(g){go(g.dataset.go);return}
+ const n=e.target.closest(".nav");if(n){go(n.dataset.page);return}
+ const t=e.target.closest("[data-act]");if(t&&A[t.dataset.act]){e.preventDefault();if(!activeUser){authShow("login");return}if(cur==="Paramètres"&&activeUser.role!=="founder"){toast("Paramètres réservés au Fondateur");return}if(!allowed(cur)&&!(["logout"].includes(t.dataset.act))){toast("Accès non autorisé");return}A[t.dataset.act](t.dataset,t)}});
+document.addEventListener("change",e=>{const t=e.target.closest("[data-chg]");if(t&&C[t.dataset.chg])C[t.dataset.chg](t.value,t.dataset,t)});
+document.addEventListener("input",e=>{if(e.target.dataset.srch!==undefined){const q=e.target.value.toLowerCase();document.querySelectorAll("#view tbody tr").forEach(tr=>tr.style.display=tr.innerText.toLowerCase().includes(q)?"":"none")}});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"){closeModal();$("#printDoc").style.display="none"}if(e.key==="Enter"&&e.target.id==="lockIn")tryUnlock();if(e.key==="Enter"&&["authUser","authPass","authName"].includes(e.target.id))authSubmit()});
+$("#modalBg").addEventListener("click",e=>{if(e.target.id==="modalBg")closeModal()});
+$("#lockBtn").onclick=tryUnlock;$("#authBtn").onclick=authSubmit;
+$("#menuBtn").onclick=()=>$("#sidebar").classList.toggle("open");
+authShow("login");
+{const p=decodeURIComponent(location.hash.slice(1));cur=PAGES[p]?p:"dashboard";document.querySelectorAll(".nav").forEach(b=>b.classList.toggle("active",b.dataset.page===cur));render()}
+if("serviceWorker" in navigator&&location.protocol.startsWith("http")){navigator.serviceWorker.register("./sw.js").catch(()=>{})}
+window.addEventListener("beforeunload",saveNow);window.addEventListener("pagehide",saveNow);document.addEventListener("visibilitychange",()=>{if(document.hidden)saveNow()});
+</script>
+</body></html>

@@ -1,0 +1,85 @@
+rules_version = '2';
+service cloud.firestore {
+ match /databases/{database}/documents {
+  function me(){return get(/databases/$(database)/documents/users/$(request.auth.uid)).data;}
+  function has(roles){return request.auth != null
+    && exists(/databases/$(database)/documents/users/$(request.auth.uid))
+    && me().schoolId == "gsp-divine-grace" && me().role in roles;}
+  match /users/{uid} {
+    allow read: if request.auth != null && (request.auth.uid == uid || has(["founder"]));
+    allow write: if false;
+  }
+  match /schools/gsp-divine-grace {
+    allow read: if has(["founder"]); // ancien document V14, conservé en secours
+    match /meta/{id} {
+      allow read: if has(["founder","director","accountant","secretary","teacher"]);
+      allow write: if has(["founder"]);
+    }
+    match /classes/{id} {
+      allow read: if has(["founder", "director", "accountant", "secretary", "teacher"]);
+      allow write: if has(["founder", "director", "secretary"]);
+    }
+    match /students/{id} {
+      allow read: if has(["founder", "director", "accountant", "secretary", "teacher"]);
+      allow write: if has(["founder", "director", "secretary"]);
+    }
+    match /staff/{id} {
+      allow read: if has(["founder", "director", "accountant", "secretary", "teacher"]);
+      allow write: if has(["founder", "director"]);
+    }
+    match /subjects/{id} {
+      allow read: if has(["founder", "director", "accountant", "secretary", "teacher"]);
+      allow write: if has(["founder", "director"]);
+    }
+    match /payments/{id} {
+      allow read: if has(["founder", "director", "accountant"]);
+      allow create: if has(["founder", "accountant", "secretary"]);
+      allow update, delete: if has(["founder","accountant"]);
+    }
+    match /expenses/{id} {
+      allow read: if has(["founder", "director", "accountant"]);
+      allow write: if has(["founder", "accountant"]);
+    }
+    match /discipline/{id} {
+      allow read: if has(["founder", "director"]);
+      allow write: if has(["founder", "director"]);
+    }
+    match /books/{id} {
+      allow read: if has(["founder", "director"]);
+      allow write: if has(["founder", "director"]);
+    }
+    match /loans/{id} {
+      allow read: if has(["founder", "director"]);
+      allow write: if has(["founder", "director"]);
+    }
+    match /enrol/{id} {
+      allow read: if has(["founder", "director", "secretary"]);
+      allow write: if has(["founder", "director", "secretary"]);
+    }
+    match /log/{id} {
+      allow read: if has(["founder", "director", "accountant", "secretary", "teacher"]);
+      allow write: if has(["founder", "director", "accountant", "secretary", "teacher"]);
+    }
+    match /grades/{id} {
+      allow read: if has(["founder", "director", "teacher"]);
+      allow write: if has(["founder", "director", "teacher"]);
+    }
+    match /attendance/{id} {
+      allow read: if has(["founder", "director", "accountant", "secretary", "teacher"]);
+      allow write: if has(["founder", "director", "secretary", "teacher"]);
+    }
+    match /schedule/{id} {
+      allow read: if has(["founder", "director", "teacher"]);
+      allow write: if has(["founder", "director"]);
+    }
+    match /photos/{id} {
+      allow read: if has(["founder", "director", "accountant", "secretary", "teacher"]);
+      allow write: if has(["founder", "director", "secretary"]);
+    }
+    match /config/{id} {
+      allow read: if has(["founder", "director", "accountant", "secretary", "teacher"]);
+      allow write: if has(["founder"]) || (id == "seq" && has(["director","accountant","secretary"]));
+    }
+  }
+ }
+}
