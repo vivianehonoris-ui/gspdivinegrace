@@ -68,6 +68,7 @@ main{min-width:0}.topbar{height:66px;background:#fff;border-bottom:1px solid var
 .recu{max-width:640px;margin:0 auto;border:2px solid #082f70;padding:22px}.recu h2{margin:0;color:#082f70;text-align:center}.recu .row{display:flex;justify-content:space-between;gap:12px;border-bottom:1px dotted #9db4d4;padding:7px 0}.recu .big{font-size:20px;font-weight:800;color:#082f70;text-align:center;margin:14px 0}
 #toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:#082f70;color:#fff;padding:11px 18px;border-radius:12px;z-index:50;display:none;box-shadow:0 8px 24px #0004;font-weight:600}
 #lock{position:fixed;inset:0;background:linear-gradient(160deg,#06347c,#061f52);z-index:60;display:none;place-items:center;padding:20px}#lock .box{background:#fff;border-radius:20px;padding:28px;width:min(360px,100%);text-align:center}#lock input{width:100%;padding:12px;border:1px solid var(--line);border-radius:10px;margin:14px 0;text-align:center;font-size:20px;letter-spacing:6px}
+.av[src],#phPrev[src]{cursor:zoom-in}.av[src]:hover{box-shadow:0 0 0 3px #9cc8ff}#lightbox{position:fixed;inset:0;background:#061a38d9;display:none;place-items:center;z-index:50;padding:20px;cursor:zoom-out}#lightbox figure{margin:0;text-align:center;color:#fff}#lightbox img{max-width:min(92vw,560px);max-height:78vh;border-radius:16px;border:3px solid #fff;object-fit:contain;background:#fff;box-shadow:0 20px 60px #0008}#lightbox figcaption{margin-top:12px;font-weight:700;font-size:16px}#lightbox small{display:block;font-weight:500;opacity:.8;margin-top:3px}
 .ph{width:76px;height:76px;border-radius:50%;object-fit:cover;background:#eaf5ff;border:2px solid var(--line)}.av{width:34px;height:34px;border-radius:50%;object-fit:cover;vertical-align:middle;margin-right:9px;background:#d9eaff;display:inline-grid;place-items:center;font-weight:800;color:#0753a9;font-size:12px}.crest img{width:100%;height:100%;object-fit:contain;border-radius:16px}.bul .ph,.bul .logo{float:right}.logo{height:60px;object-fit:contain}
 .seals{display:flex;gap:6px;justify-content:center;align-items:center;margin-top:6px;min-height:10px}.seals img{max-height:90px;max-width:140px;object-fit:contain}
 .panels.two{grid-template-columns:1fr 1fr}.grid2 input{width:100%;padding:11px;border:1px solid var(--line);border-radius:10px;margin:6px 0 13px}.grid2 label{display:block}.panel div{min-width:0}input[type=file]{max-width:100%;width:100%;min-width:0;font-size:12px}
@@ -266,6 +267,7 @@ main{min-width:0}.topbar{height:66px;background:#fff;border-bottom:1px solid var
   <button class="nav" data-page="Bibliothèque"><span class="ico">📖</span> Bibliothèque</button>
   <button class="nav" data-page="Rapports"><span class="ico">📊</span> Rapports</button>
   <button class="nav" data-page="Documents à imprimer"><span class="ico">🖨️</span> Documents à imprimer</button>
+  <button class="nav" data-page="Traçabilité"><span class="ico">🔍</span> Traçabilité</button>
   <button class="nav" data-page="Paramètres"><span class="ico">⚙️</span> Paramètres</button>
  </nav>
  <div class="sidebar-foot" id="sbFoot"></div>
@@ -276,6 +278,7 @@ main{min-width:0}.topbar{height:66px;background:#fff;border-bottom:1px solid var
 </main>
 </div>
 <div class="modal-bg" id="modalBg"><div class="modal" id="modal"></div></div>
+<div id="lightbox"><figure><img alt=""><figcaption></figcaption></figure></div>
 <div id="printDoc"></div>
 <div id="toast"></div>
 <script src="qrcode.js"></script>
@@ -298,7 +301,7 @@ const ACL={classes:[ALL,"founder director secretary"],students:[ALL,"founder dir
  staff:[ALL,"founder director"],subjects:[ALL,"founder director"],
  payments:["founder director accountant","founder accountant secretary"],expenses:["founder director accountant","founder accountant"],
  discipline:["founder director","founder director"],books:["founder director","founder director"],loans:["founder director","founder director"],
- enrol:["founder director secretary","founder director secretary"],log:[ALL,ALL],comm:["founder director accountant secretary","founder director accountant secretary"],paie:["founder accountant","founder accountant"],
+ enrol:["founder director secretary","founder director secretary"],log:["founder director",ALL],comm:["founder director accountant secretary","founder director accountant secretary"],paie:["founder accountant","founder accountant"],
  grades:["founder director teacher","founder director teacher"],attendance:[ALL,"founder director secretary teacher"],
  schedule:["founder director teacher","founder director"],photos:[ALL,"founder director secretary"],config:[ALL,"founder director accountant secretary"]};
 const can=(c,i)=>!!activeUser&&ACL[c][i].split(" ").includes(activeUser.role);
@@ -319,7 +322,7 @@ function fromFlat(F){const d=copy(DEF),ph={};
   else if(c==="attendance")d.attendance[k]=v;
   else if(c==="schedule")for(const f in v)d.schedule[k+"|"+f]=v[f];
   else if(c==="config")Object.assign(d[id],v)}
- d.log.sort((a,b)=>b.at.localeCompare(a.at));d.log=d.log.slice(0,200);d.comm.sort((a,b)=>b.at.localeCompare(a.at));d.comm=d.comm.slice(0,500);return d}
+ d.log.sort((a,b)=>b.at.localeCompare(a.at));d.log=d.log.slice(0,LOGMAX);d.comm.sort((a,b)=>b.at.localeCompare(a.at));d.comm=d.comm.slice(0,500);return d}
 const BKEY="gsp-divine-base-v15";
 let base={};try{base=JSON.parse(localStorage.getItem(BKEY)||"{}")}catch(e){}
 function slim(){const o={};for(const k in S)o[k]=S[k];for(const c of LISTS)if(Array.isArray(S[c]))o[c]=S[c].map(it=>{const b=base[`photos/${c}_${enc(it.id||it.at)}`];return it.photo&&b&&b.p===it.photo?(({photo,...r})=>r)(it):it});return JSON.stringify(o)}
@@ -420,7 +423,11 @@ function load(){const d=fresh();try{const x=JSON.parse(localStorage.getItem(KEY)
 let saveT;function save(){clearTimeout(saveT);saveT=setTimeout(()=>{if(!activeUser)return;try{localStorage.setItem(KEY,slim())}catch(e){toast("⚠ Stockage plein ou indisponible")}cloudPush()},150)}
 function saveNow(){if(!activeUser)return;try{localStorage.setItem(KEY,slim())}catch(e){}cloudPush()}
 function toast(m){const t=$("#toast");t.textContent=m;t.style.display="block";clearTimeout(toast.t);toast.t=setTimeout(()=>t.style.display="none",2600)}
-function log(ic,txt){S.log.unshift({ic,txt,at:new Date().toISOString()});S.log=S.log.slice(0,200)}
+const LOGMAX=3000;
+function log(ic,txt,det){const e={id:Date.now().toString(36)+Math.random().toString(36).slice(2,7),ic,txt,at:new Date().toISOString()};
+ if(activeUser){e.by=activeUser.name;e.role=activeUser.role;e.uid=activeUser.id}
+ if(det)e.det=String(det).slice(0,700);
+ S.log.unshift(e);S.log=S.log.slice(0,LOGMAX)}
 const cls=id=>S.classes.find(c=>c.id===id);
 const stu=id=>S.students.find(s=>s.id===id);
 const sName=s=>s?`${s.nom} ${s.prenoms}`.trim():"—";
@@ -564,7 +571,7 @@ function pDash(){
   <div class="panel"><h3>📈 Effectifs par classe</h3><div class="cycles">${byClass.map(([n,v])=>`<div class="cycle wide"><b>${esc(n)}</b><div class="track"><div class="fill" style="width:${v/max*100}%"></div></div><b>${v}</b></div>`).join("")||'<p class="muted">Aucune classe.</p>'}</div></div>
   <div class="panel"><h3>🎯 Répartition par cycle</h3><div class="cycles">${cyc.map(([n,v])=>`<div class="cycle"><b>${n}</b><div class="track"><div class="fill" style="width:${v/tot*100}%"></div></div><b>${Math.round(v/tot*100)}%</b></div>`).join("")}</div>
    ${fin?`<p class="muted" style="font-size:12px;margin-top:14px">Recouvrement scolarité : <b>${t.du?Math.round((t.du-t.imp)/t.du*100):0}%</b> · Solde de caisse : <b>${money(t.solde)}</b></p>`:""}</div>
-  <div class="panel"><h3>🔔 Activités récentes</h3><div class="activity">${S.log.slice(0,6).map(l=>`<div class="activity-row"><div class="activity-ico">${l.ic||"🔔"}</div><div><b>${esc(l.txt)}</b><small>${new Date(l.at).toLocaleString("fr-FR",{dateStyle:"short",timeStyle:"short"})}</small></div></div>`).join("")||'<p class="muted">Aucune activité pour le moment.</p>'}</div></div>
+  ${can("log",0)?`<div class="panel"><h3>🔔 Activités récentes</h3><div class="activity">${S.log.slice(0,6).map(l=>`<div class="activity-row"><div class="activity-ico">${l.ic||"🔔"}</div><div><b>${esc(l.txt)}</b><small>${new Date(l.at).toLocaleString("fr-FR",{dateStyle:"short",timeStyle:"short"})}</small></div></div>`).join("")||'<p class="muted">Aucune activité pour le moment.</p>'}</div></div>`:""}
  </section>
  ${dashInsights()}
  <section class="panel quick"><h3>⚡ Accès rapide aux modules</h3><div class="quick-grid">
@@ -790,7 +797,7 @@ function pParam(){const s=S.settings;AFTER=loadUsers;
  <div class="grid2"><div><label>Nom complet</label><input class="search" style="width:100%" id="newAccName" placeholder="Nom et prénom" autocomplete="off"></div><div><label>Adresse e-mail</label><input class="search" style="width:100%" id="newAccUser" type="email" autocomplete="off" placeholder="utilisateur@exemple.com"></div>
  <div><label>Profil</label><select class="search" style="width:100%" id="newAccRole" data-chg="accRoleSel"><option value="director">Directeur</option><option value="accountant">Comptable</option><option value="secretary">Secrétariat</option><option value="teacher">Enseignant</option><option value="founder">Fondateur (tous les droits)</option></select></div><div><label>Mot de passe initial (8 caractères min.)</label><input class="search" style="width:100%" id="newAccPass" autocomplete="off" placeholder="À communiquer à l'utilisateur"></div>
  <div class="full" id="newAccStaffBox" style="display:none"><label>Fiche Personnel liée (enseignant)</label><select class="search" style="width:100%" id="newAccStaff">${staffOpts().map(([a,b])=>`<option value="${esc(a)}">${esc(b)}</option>`).join("")}</select></div></div>
- <div class="toolbar"><button class="primary" data-act="accCreate">＋ Créer le compte</button></div>
+ <label style="display:flex;gap:8px;align-items:center;margin:4px 0 10px;font-size:13px"><input type="checkbox" id="newAccMail" checked style="width:auto;margin:0"> Envoyer un e-mail d'invitation (lien pour choisir son mot de passe)</label><div class="toolbar"><button class="primary" data-act="accCreate">＋ Créer le compte</button></div>
  <div class="table-wrap" id="acctBox"><p class="muted" style="padding:14px">Chargement des comptes…</p></div>
  <h4 style="margin:16px 0 8px">Autorisations par profil</h4>${roleMatrix()}</div>
  <div class="panel" style="margin-bottom:14px"><h3>🔒 Verrouillage</h3><p class="muted" style="font-size:13px">Code d'accès local demandé à l'ouverture (laisser vide pour désactiver). C'est un verrouillage de confort sur cet appareil, pas une sécurité des données : la vraie sécurité viendra avec Firebase Auth.</p><div class="toolbar"><input class="search" id="pinIn" type="password" inputmode="numeric" placeholder="Nouveau code (4 chiffres min.)" value=""><button class="secondary" data-act="setPin">Enregistrer</button>${s.pin?badge("Activé","ok"):badge("Désactivé","warn")}</div></div>
@@ -901,11 +908,18 @@ function docBuild(k){
  closeModal();showDoc(k==="recu"?twin(html,"ORIGINAL","DUPLICATA"):html);
 }
 
-const PAGES={dashboard:pDash,"Élèves":()=>pCrud("students"),"Personnel":()=>pCrud("staff"),"Classes & Niveaux":()=>pCrud("classes"),"Inscriptions":pInscr,"Notes & Bulletins":pNotes,"Présences":pPres,"Comptabilité":pCompta,"Emploi du temps":pEDT,"Discipline":()=>pCrud("discipline"),"Bibliothèque":pBiblio,"Rapports":pRap,"Documents à imprimer":pDocs,"Paramètres":pParam};
+const lday=at=>new Date(at).toLocaleDateString("sv-SE");
+function traceRows(){const f=UI.f;return S.log.filter(l=>(!f.tu||l.by===f.tu)&&(!f.td1||lday(l.at)>=f.td1)&&(!f.td2||lday(l.at)<=f.td2))}
+function pTrace(){const L=S.log,f=UI.f,users=[...new Set(L.map(l=>l.by).filter(Boolean))].sort(),rows=traceRows(),shown=rows.slice(0,500);
+ return head("Traçabilité",`<button class="secondary" data-act="csvTrace">⬇ Export CSV</button> <button class="secondary" data-act="print">🖨 Imprimer</button>`)+
+ `<div class="notice">Journal en lecture seule : chaque action (connexion, ajout, modification, suppression, note, paiement…) est enregistrée avec son auteur, la date et l'heure. Les ${LOGMAX} dernières actions sont conservées.</div>
+ <div class="toolbar"><input class="search" data-srch placeholder="Rechercher (action, détail, utilisateur)..."><select data-chg="uif" data-k="tu"><option value="">Tous les utilisateurs</option>${users.map(u=>`<option value="${esc(u)}"${f.tu===u?" selected":""}>${esc(u)}</option>`).join("")}</select><label class="muted" style="font-size:12px">Du <input type="date" value="${esc(f.td1||"")}" data-chg="uif" data-k="td1"></label><label class="muted" style="font-size:12px">au <input type="date" value="${esc(f.td2||"")}" data-chg="uif" data-k="td2"></label><span class="muted" style="font-size:12px">${rows.length} action(s)${rows.length>shown.length?" · "+shown.length+" affichées (exportez en CSV pour tout voir)":""}</span></div>
+ <div class="table-wrap"><table><thead><tr><th>Date et heure</th><th>Utilisateur</th><th>Action</th><th>Détail</th></tr></thead><tbody>${shown.map(l=>`<tr><td style="white-space:nowrap">${new Date(l.at).toLocaleString("fr-FR",{dateStyle:"short",timeStyle:"medium"})}</td><td>${l.by?`<b>${esc(l.by)}</b><br><small class="muted">${esc(ROLE_NAMES[l.role]||"")}</small>`:'<span class="muted">—</span>'}</td><td>${esc(l.ic||"🔔")} ${esc(l.txt)}</td><td style="font-size:12px;white-space:pre-wrap;max-width:420px">${esc(l.det||"")}</td></tr>`).join("")||`<tr><td colspan="4" style="text-align:center;padding:30px;color:#71839d">Aucune action enregistrée.</td></tr>`}</tbody></table></div>`}
+const PAGES={dashboard:pDash,"Élèves":()=>pCrud("students"),"Personnel":()=>pCrud("staff"),"Classes & Niveaux":()=>pCrud("classes"),"Inscriptions":pInscr,"Notes & Bulletins":pNotes,"Présences":pPres,"Comptabilité":pCompta,"Emploi du temps":pEDT,"Discipline":()=>pCrud("discipline"),"Bibliothèque":pBiblio,"Rapports":pRap,"Documents à imprimer":pDocs,"Traçabilité":pTrace,"Paramètres":pParam};
 let activeUser=null,authMode="login";
 const ROLE_PAGES={
- founder:Object.keys({dashboard:1,"Élèves":1,"Personnel":1,"Classes & Niveaux":1,"Inscriptions":1,"Notes & Bulletins":1,"Présences":1,"Comptabilité":1,"Paie":1,"Communication":1,"Emploi du temps":1,"Discipline":1,"Bibliothèque":1,"Rapports":1,"Documents à imprimer":1,"Paramètres":1}),
- director:["dashboard","Élèves","Personnel","Classes & Niveaux","Inscriptions","Notes & Bulletins","Présences","Communication","Emploi du temps","Discipline","Bibliothèque","Rapports","Documents à imprimer"],
+ founder:Object.keys({dashboard:1,"Élèves":1,"Personnel":1,"Classes & Niveaux":1,"Inscriptions":1,"Notes & Bulletins":1,"Présences":1,"Comptabilité":1,"Paie":1,"Communication":1,"Emploi du temps":1,"Discipline":1,"Bibliothèque":1,"Rapports":1,"Documents à imprimer":1,"Traçabilité":1,"Paramètres":1}),
+ director:["dashboard","Élèves","Personnel","Classes & Niveaux","Inscriptions","Notes & Bulletins","Présences","Communication","Emploi du temps","Discipline","Bibliothèque","Rapports","Documents à imprimer","Traçabilité"],
  accountant:["dashboard","Comptabilité","Paie","Communication","Rapports","Documents à imprimer"],
  secretary:["dashboard","Élèves","Classes & Niveaux","Inscriptions","Présences","Communication","Rapports","Documents à imprimer"],
  teacher:["dashboard","Notes & Bulletins","Présences","Emploi du temps"]
@@ -923,7 +937,7 @@ async function authSubmit(){
   if(!p.exists||p.data().schoolId!=="gsp-divine-grace"){const _u=cred.user.uid;await fbAuth.signOut();throw new Error(p.exists?"Profil trouvé mais le champ schoolId doit valoir exactement : gsp-divine-grace":"Profil scolaire absent. Dans Firestore, créez users/"+_u+" (ID du document = cet UID exact, à copier-coller) avec name, email, role, schoolId.");}
   if(p.data().disabled){await fbAuth.signOut();throw new Error("Compte suspendu. Contactez le Fondateur.")}
   activeUser={id:cred.user.uid,name:p.data().name||email,username:email,email,role:p.data().role||"teacher",staffId:p.data().staffId||""};
-  await cloudPull();authDone();
+  await cloudPull();log("🔑","Connexion");authDone();flush();
  }catch(e){$("#authError").textContent=e.code==="auth/invalid-credential"?"E-mail ou mot de passe incorrect.":e.message;console.error(e)}
 }
 function authDone(){$("#auth").style.display="none";$(".profile").innerHTML=`<div class="avatar">${esc((activeUser.name||"U").slice(0,2).toUpperCase())}</div><span>${esc(activeUser.name)}<br><small style="color:#71839d;font-weight:500">${esc(ROLE_NAMES[activeUser.role]||"")}</small></span> <button class="secondary sm" data-act="logout">Quitter</button>`;document.querySelectorAll("#nav .nav").forEach(b=>b.style.display=allowed(b.dataset.page)?"flex":"none");if(!allowed(cur))cur="dashboard";render()}
@@ -935,7 +949,8 @@ function go(p){if(!allowed(p)){toast("Accès non autorisé pour ce profil");retu
 
 /* ============ Actions ============ */
 const A={
- logout:()=>{if(pendCount()>0&&!confirm("Des saisies ne sont pas encore envoyées au serveur : si vous quittez maintenant, elles seront perdues. Quitter quand même ?"))return;logout()},
+ logout:()=>{if(pendCount()>0&&!confirm("Des saisies ne sont pas encore envoyées au serveur : si vous quittez maintenant, elles seront perdues. Quitter quand même ?"))return;
+  try{log("🚪","Déconnexion");flush();Promise.race([fbDb.waitForPendingWrites(),new Promise(r=>setTimeout(r,3000))]).catch(()=>{}).finally(logout)}catch(e){logout()}},
  addAccount:()=>toast("Créez les utilisateurs dans Firebase Console selon le guide fourni."),
  deleteAccount:d=>{if(activeUser?.role!=="founder"){toast("Réservé au Fondateur");return}const a=S.accounts.find(x=>x.id===d.id);if(a&&a.role!=="founder"&&confirm("Révoquer définitivement cet accès ?")){S.accounts=S.accounts.filter(x=>x.id!==d.id);saveNow();render()}},
  tab:d=>{UI.tab[d.k]=d.v;render()},
@@ -969,7 +984,7 @@ const A={
 };
 const C={
  uif:(v,d)=>{UI.f[d.k]=v;render()},
- setting:(v,d)=>{S.settings[d.k]=["wClasse","wCompo"].includes(d.k)?Math.max(0,+v||0):v;save();toast("Enregistré");if(!["wClasse","wCompo"].includes(d.k))render()},
+ setting:(v,d)=>{if(S.settings[d.k]!==v&&!["pin"].includes(d.k))log("⚙️",`Paramètre modifié : ${d.k}`,`« ${S.settings[d.k]??"—"} » → « ${v||"—"} »`);S.settings[d.k]=["wClasse","wCompo"].includes(d.k)?Math.max(0,+v||0):v;save();toast("Enregistré");if(!["wClasse","wCompo"].includes(d.k))render()},
  subjName:(v,d)=>{const x=subj(d.id);if(x){x.name=v.trim()||x.name;save()}},
  subjCoef:(v,d)=>{const x=subj(d.id);if(x){x.coef=Math.max(1,+v||1);save()}},
  grade:(v,d,el)=>{if(!canGrade(UI.f.nb,UI.f.sub)){toast("Vous ne pouvez saisir que les notes de vos classes et matières");render();return}
@@ -977,8 +992,9 @@ const C={
   const t=UI.f.term==="A"?"T1":(UI.f.term||"T1");let n=v===""?undefined:+String(v).replace(",",".");
   if(n!==undefined&&(isNaN(n)||n<0||n>20)){toast("Note invalide (0 à 20)");el.value="";n=undefined}
   S.grades[t]=S.grades[t]||{};const g=(S.grades[t][d.sid]=S.grades[t][d.sid]||{})[UI.f.sub]=(S.grades[t][d.sid][UI.f.sub]||{});
+  const oldN=g[d.f];if(oldN!==n){const _s=stu(d.sid),_m=S.subjects.find(x=>x.id===UI.f.sub);log("🅰️",`Note ${oldN===undefined?"saisie":"modifiée"} : ${_s?sName(_s):d.sid} · ${_m?_m.name:"matière"} (${t})`,`${d.f} : ${oldN===undefined?"—":oldN} → ${n===undefined?"—":n}`)}
   if(n===undefined)delete g[d.f];else g[d.f]=n;save();refreshGrades()},
- photoPick:(v,d,el)=>{const f=el.files[0];if(!f)return;resizeImg(f,260,false,u=>{$("#modal [name=photo]").value=u;const p=$("#phPrev");p.src=u;p.style.visibility="visible"})},
+ photoPick:(v,d,el)=>{const f=el.files[0];if(!f)return;resizeImg(f,480,false,u=>{$("#modal [name=photo]").value=u;const p=$("#phPrev");p.src=u;p.style.visibility="visible"})},
  sealPick:(v,d,el)=>{const f=el.files[0];if(!f)return;resizeImg(f,d.k==='cachet'?400:500,true,u=>{S.settings[d.k]=u;saveNow();toast('Enregistré');render()})},
  logoPick:(v,d,el)=>{const f=el.files[0];if(!f)return;resizeImg(f,320,true,u=>{S.settings.logo=u;saveNow();toast("Logo enregistré");render()})},
  payHint:(v)=>{const h=$("#hint");if(h)h.innerHTML=soldeHint(v)},
@@ -995,10 +1011,13 @@ function openForm(k,id){const c=CFG[k];if(k==="students"&&!S.classes.length){toa
 function saveForm(){const {k,id}=FORM,c=CFG[k],f=form();
  for(const fl of c.fields)if(fl.req&&!String(f[fl.k]||"").trim()){toast(`« ${fl.l} » est obligatoire`);return}
  const rec=id?S[c.coll].find(x=>x.id===id):{id:uid()};
+ const oldRec=id?{...rec}:null;
  c.fields.forEach(fl=>{let v=f[fl.k];if(fl.t==="number")v=v===""?"":+v;else if(typeof v==="string")v=v.trim();rec[fl.k]=v});
  if(k==="students")rec.nom=rec.nom.toUpperCase();
  if(!id){c.init&&c.init(rec);if(k==="expenses")rec.annee=S.settings.annee;S[c.coll].push(rec)}
- const lbl=rec.nom||rec.titre||rec.libelle||"";log({students:"👤",staff:"👨‍🏫",classes:"🎓",discipline:"🛡️",books:"📖",expenses:"💸"}[k],`${id?"Modification":"Ajout"} (${c.label}) : ${lbl||sName(stu(rec.studentId))}`);
+ const lbl=rec.nom||rec.titre||rec.libelle||"";
+ const det=c.fields.filter(fl=>fl.t!=="photo"?true:(oldRec?(oldRec.photo||"")!==(rec.photo||""):false)).map(fl=>{if(fl.t==="photo")return"Photo modifiée";const nv=String(fieldVal(fl,rec)??""),ov=oldRec?String(fieldVal(fl,oldRec)??""):"";if(oldRec)return ov===nv?null:`${fl.l||fl.k} : « ${ov||"—"} » → « ${nv||"—"} »`;return nv?`${fl.l||fl.k} : ${nv}`:null}).filter(Boolean).join("\n");
+ if(!id||det)log({students:"👤",staff:"👨‍🏫",classes:"🎓",discipline:"🛡️",books:"📖",expenses:"💸"}[k],`${id?"Modification":"Ajout"} (${c.label}) : ${lbl||sName(stu(rec.studentId))}`,det);
  save();closeModal();render()}
 function delRec(k,id){const c=CFG[k];
  if(k==="classes"&&S.students.some(s=>s.classId===id)){toast("Cette classe contient des élèves : déplacez-les d'abord");return}
@@ -1010,7 +1029,7 @@ function delRec(k,id){const c=CFG[k];
  if(k==="staff"){Object.values(S.schedule).forEach(v=>{if(v.teacherId===id)v.teacherId=""})}
  if(k==="classes"){Object.keys(S.schedule).forEach(x=>{if(x.startsWith(id+"|"))delete S.schedule[x]})}
  if(k==="books"){S.loans=S.loans.filter(l=>l.bookId!==id)}
- {const g=S[c.coll].find(x=>x.id===id);log("🗑",`Suppression (${c.label}) : ${g?(g.nom||g.titre||g.libelle||sName(stu(g.studentId))):id}`)}S[c.coll]=S[c.coll].filter(x=>x.id!==id);save();render()}
+ {const g=S[c.coll].find(x=>x.id===id);log("🗑",`Suppression (${c.label}) : ${g?(g.nom||g.titre||g.libelle||sName(stu(g.studentId))):id}`,g?c.fields.filter(f=>f.t!=="photo").map(f=>{const v=String(fieldVal(f,g)??"");return v?`${f.l||f.k} : ${v}`:null}).filter(Boolean).join("\n"):"")}S[c.coll]=S[c.coll].filter(x=>x.id!==id);save();render()}
 /* Export */
 function toCSV(rows){return "﻿"+rows.map(r=>r.map(v=>`"${String(v??"").replace(/"/g,'""')}"`).join(";")).join("\r\n")}
 function dl(name,txt,type="text/csv"){const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([txt],{type:type+";charset=utf-8"}));a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500)}
@@ -1158,11 +1177,19 @@ Object.assign(A,{
   try{sec=firebase.apps.find(a=>a.name==="sec")||firebase.initializeApp(firebaseConfig,"sec");
    const cred=await sec.auth().createUserWithEmailAndPassword(email,pw);
    try{await fbDb.collection("users").doc(cred.user.uid).set({name,email,role,staffId,schoolId:SCHOOL,disabled:false})}catch(e){await cred.user.delete().catch(()=>{});throw e}
+   let sent=false;
+   if($("#newAccMail")?.checked){try{sec.auth().languageCode="fr";await sec.auth().sendPasswordResetEmail(email);sent=true}catch(_){}}
    await sec.auth().signOut();log("👥",`Compte créé : ${name} (${ROLE_NAMES[role]})`);save();
-   ["newAccName","newAccUser","newAccPass"].forEach(i=>$("#"+i).value="");toast("Compte créé : communiquez-lui son e-mail et son mot de passe initial");loadUsers()}
+   ["newAccName","newAccUser","newAccPass"].forEach(i=>$("#"+i).value="");
+   const link=location.href.split("#")[0].split("?")[0];
+   const msg=`Bonjour ${name}, votre accès à ${S.settings.nom||"l'application"} est créé.\nLien : ${link}\nE-mail : ${email}\nMot de passe initial : ${pw}\nProfil : ${ROLE_NAMES[role]}\nChangez ce mot de passe à la première connexion${sent?" (un e-mail vous a aussi été envoyé pour le choisir, vérifiez les courriers indésirables)":""}.`;
+   toast(sent?"Compte créé · e-mail d'invitation envoyé":"Compte créé");loadUsers();
+   modal(`<h3>✅ Compte créé</h3><p class="muted" style="font-size:13px;margin-top:-6px">${sent?"Un e-mail avec un lien pour choisir son mot de passe a été envoyé à <b>"+esc(email)+"</b>.":"Aucun e-mail envoyé."} Vous pouvez aussi lui transmettre ce message :</p><textarea id="invMsg" readonly style="width:100%;height:170px;padding:10px;border:1px solid var(--line);border-radius:10px">${esc(msg)}</textarea><div class="modal-actions"><a class="secondary" style="text-decoration:none;padding:10px 14px;border-radius:10px" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(msg)}">💬 WhatsApp</a><button class="secondary" data-act="invCopy">📋 Copier</button><button class="primary" data-act="closeModal">Fermer</button></div>`)}
   catch(e){try{await sec?.auth().signOut()}catch(_){}toast(e.code==="auth/email-already-in-use"?"Cette adresse e-mail a déjà un compte":"Échec : "+(e.code||e.message))}},
+ invCopy:()=>{const t=$("#invMsg");t.select();try{navigator.clipboard.writeText(t.value)}catch(_){document.execCommand("copy")}toast("Message copié")},
+ csvTrace:()=>{dl("tracabilite.csv",toCSV([["Date","Heure","Utilisateur","Profil","Action","Détail"],...traceRows().map(l=>{const d=new Date(l.at);return[d.toLocaleDateString("fr-FR"),d.toLocaleTimeString("fr-FR"),l.by||"",ROLE_NAMES[l.role]||"",l.txt,l.det||""]})]))},
  accToggle:d=>{const u=USERS.find(x=>x.id===d.id);if(!u||u.id===activeUser.id)return;const dis=!u.disabled;if(confirm(`${dis?"Suspendre":"Réactiver"} le compte de ${u.name} ?`))userUpd(u.id,{disabled:dis},`${dis?"Compte suspendu":"Compte réactivé"} : ${u.name}`)},
- accReset:async d=>{const u=USERS.find(x=>x.id===d.id);if(!u?.email)return;try{await fbAuth.sendPasswordResetEmail(u.email);toast("E-mail de réinitialisation envoyé à "+u.email)}catch(e){toast("Échec : "+(e.code||e.message))}},
+ accReset:async d=>{const u=USERS.find(x=>x.id===d.id);if(!u?.email)return;try{await (fbAuth.languageCode="fr",fbAuth.sendPasswordResetEmail(u.email));toast("E-mail de réinitialisation envoyé à "+u.email)}catch(e){toast("Échec : "+(e.code||e.message))}},
  accDel:async d=>{const u=USERS.find(x=>x.id===d.id);if(!u||u.id===activeUser.id)return;if(!confirm(`Retirer l'accès de ${u.name} ? Il ne pourra plus se connecter.`))return;
   try{await fbDb.collection("users").doc(u.id).delete();log("👥",`Accès retiré : ${u.name}`);save();toast("Accès retiré");loadUsers()}catch(e){toast("Échec : "+(e.code||e.message))}}
 });
@@ -1265,13 +1292,20 @@ function dashInsights(){
    const row=(x,ic)=>`<div class="activity-row"><div class="activity-ico">${ic}</div><div><b>${esc(sName(x.s))}</b><small>${esc(cls(x.s.classId)?.nom||"")} · ${f1(x.m)} / 20</small></div></div>`;
    out.push(`<div class="panel"><h3>🏆 Résultats — ${TERMS[t]}</h3><p class="muted" style="font-size:12px;margin:0 0 8px">Moyenne de l'école : <b>${f1(r.reduce((a,x)=>a+x.m,0)/r.length)}</b> · Admis (≥10) : <b>${r.filter(x=>x.m>=10).length}/${r.length}</b></p>${barRows(cm.sort((x,y)=>y[1]-x[1]).slice(0,6),v=>f1(v),20)}<p class="muted" style="font-size:12px;margin:12px 0 4px">Meilleurs élèves</p>${r.slice(0,3).map(x=>row(x,"🥇")).join("")}<p class="muted" style="font-size:12px;margin:12px 0 4px">En difficulté</p>${r.slice(-3).reverse().map(x=>row(x,"📉")).join("")}</div>`)}}
  return out.length?`<h3 style="margin:22px 0 10px">📊 Pilotage</h3><section class="panels">${out.join("")}</section>`:""}
+document.addEventListener("click",e=>{const lb=$("#lightbox");if(lb.style.display==="grid"){lb.style.display="none";return}
+ const im=e.target.closest("img.av[src],#phPrev[src]");if(!im||!im.getAttribute("src"))return;e.stopPropagation();
+ let cap="",sub="";const tr=im.closest("tr");
+ if(tr){const c=tr.querySelectorAll("td");cap=(c[1]||c[0]).textContent.trim();sub=[c[0].textContent.trim(),c[2]?.textContent.trim()].filter(Boolean).join(" · ")}
+ else{const f=$("#modal");cap=[f.querySelector("[name=nom]")?.value,f.querySelector("[name=prenoms]")?.value].filter(Boolean).join(" ")}
+ lb.querySelector("img").src=im.src;const fc=lb.querySelector("figcaption");fc.textContent=cap;if(sub){const sm=document.createElement("small");sm.textContent=sub;fc.appendChild(sm)}
+ lb.style.display="grid"},true);
 document.addEventListener("click",e=>{
  const g=e.target.closest("[data-go]");if(g){go(g.dataset.go);return}
  const n=e.target.closest(".nav");if(n){go(n.dataset.page);return}
  const t=e.target.closest("[data-act]");if(t&&A[t.dataset.act]){e.preventDefault();if(!activeUser){authShow("login");return}if(cur==="Paramètres"&&activeUser.role!=="founder"){toast("Paramètres réservés au Fondateur");return}if(!allowed(cur)&&!(["logout"].includes(t.dataset.act))){toast("Accès non autorisé");return}A[t.dataset.act](t.dataset,t)}});
 document.addEventListener("change",e=>{const t=e.target.closest("[data-chg]");if(t&&C[t.dataset.chg])C[t.dataset.chg](t.value,t.dataset,t)});
 document.addEventListener("input",e=>{if(e.target.dataset.srch!==undefined){const q=e.target.value.toLowerCase();document.querySelectorAll("#view tbody tr").forEach(tr=>tr.style.display=tr.innerText.toLowerCase().includes(q)?"":"none")}});
-document.addEventListener("keydown",e=>{if(e.key==="Escape"){closeModal();$("#printDoc").style.display="none"}if(e.key==="Enter"&&e.target.id==="lockIn")tryUnlock();if(e.key==="Enter"&&["authUser","authPass","authName"].includes(e.target.id))authSubmit()});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"){if($("#lightbox").style.display==="grid"){$("#lightbox").style.display="none";return}closeModal();$("#printDoc").style.display="none"}if(e.key==="Enter"&&e.target.id==="lockIn")tryUnlock();if(e.key==="Enter"&&["authUser","authPass","authName"].includes(e.target.id))authSubmit()});
 $("#modalBg").addEventListener("click",e=>{if(e.target.id==="modalBg")closeModal()});
 $("#lockBtn").onclick=tryUnlock;$("#authBtn").onclick=authSubmit;
 $("#menuBtn").onclick=()=>$("#sidebar").classList.toggle("open");

@@ -69,8 +69,13 @@ service cloud.firestore {
       allow read, write: if has(["founder", "accountant"]);
     }
     match /log/{id} {
-      allow read, create: if has(["founder", "director", "accountant", "secretary", "teacher"]);
-      allow update, delete: if has(["founder"]); // journal non modifiable par les autres profils
+      // traçabilité : lecture Fondateur / Directeur ; chacun ne peut écrire que sous sa propre identité ; aucune modification possible
+      allow read: if has(["founder", "director"]);
+      allow create: if has(["founder", "director", "accountant", "secretary", "teacher"])
+        && (request.resource.data.get("uid", "") == request.auth.uid
+            || (!("uid" in request.resource.data) && has(["founder"])));
+      allow update: if false;
+      allow delete: if has(["founder"]); // uniquement pour la rotation des anciennes entrées
     }
     // Trimestre clôturé (config/settings.clos) : seul le Fondateur peut encore écrire. Id de fiche = "T1%7C<élève>"
     match /grades/{id} {

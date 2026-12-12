@@ -1,3 +1,19 @@
+V15.17 — TRAÇABILITÉ
+- Nouvelle page « Traçabilité » (Fondateur et Directeur) : date/heure, utilisateur, profil, action, détail. Filtres par utilisateur et par période, recherche, export CSV, impression.
+- Chaque action est signée : connexion/déconnexion, ajout/modification/suppression de fiches (avec l'ancienne et la nouvelle valeur de chaque champ), notes, paiements, paie, présences, comptes, paramètres.
+- Journal protégé : aucune entrée modifiable, chacun ne peut écrire que sous sa propre identité. Les 3000 dernières actions sont conservées.
+- Le bloc « Activités récentes » du tableau de bord n'est plus visible que pour le Fondateur et le Directeur.
+- À FAIRE : republier firestore.rules (Firebase Console > Firestore > Règles > Publier). Sans cela, les entrées signées sont refusées par le serveur.
+
+V15.16 — APERÇU DES PHOTOS ÉLÈVES
+- Clic sur la photo d'un élève (liste Élèves, ou aperçu dans la fiche) : agrandissement avec nom, matricule et classe. Clic ou Échap pour fermer.
+- Les nouvelles photos sont enregistrées en meilleure qualité (480 px au lieu de 260). Les anciennes photos restent en 260 px : les rechoisir pour les améliorer.
+
+V15.15 — INVITATION À LA CRÉATION D'UN COMPTE
+- Paramètres > Comptes : case « Envoyer un e-mail d'invitation » (cochée par défaut) : l'utilisateur reçoit un lien Firebase pour choisir son mot de passe.
+- Après création : message prêt à envoyer (lien de l'application, e-mail, mot de passe initial) avec boutons WhatsApp et Copier.
+- E-mails Firebase en français. Pensez à vérifier les courriers indésirables ; modèle modifiable dans Firebase Console > Authentication > Modèles.
+
 V15.14 — DEUX EXEMPLAIRES + COMPTES DANS PARAMÈTRES (republier firestore.rules !)
 - Reçus, fiches de paie, factures et reçus des « Documents à imprimer » : ORIGINAL + DUPLICATA.
 - Paramètres > Comptes et autorisations (Fondateur) : créer un accès (nom, e-mail, profil, mot de passe initial, fiche Personnel liée pour un enseignant), changer le profil, suspendre/réactiver, envoyer un e-mail de réinitialisation du mot de passe, retirer l'accès. Tableau des autorisations par profil.
