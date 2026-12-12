@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#083b82"><title>GSP Divine Grâce — Gestion scolaire</title>
-<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-192.png"><link rel="icon" href="icon.svg" type="image/svg+xml">
 <style>
 :root{--navy:#082f70;--blue:#0878e8;--sky:#eaf5ff;--gold:#e7b83f;--ink:#102b59;--muted:#6d7f9d;--line:#dce9f7;--shadow:0 8px 24px #123d7115}
 *{box-sizing:border-box}body{margin:0;background:#f3f8ff;color:var(--ink);font:15px Inter,Segoe UI,Arial,sans-serif}
@@ -152,43 +152,38 @@ main{min-width:0}.topbar{height:66px;background:#fff;border-bottom:1px solid var
 .doc-sign,.doc-seal{max-width:110px;max-height:70px;object-fit:contain}
 .student-card-print{max-width:540px;min-height:340px;padding:22px;border:3px solid #073da8;border-radius:16px}.student-card-print h2{text-align:center;background:#073da8;color:#fff;padding:10px}.card-info{display:flex;gap:18px;margin:20px 0}.student-photo{width:105px;height:130px;border:1px solid #9cb4d5;display:grid;place-items:center;color:#8094af}.card-bottom{background:#073da8;color:#fff;padding:9px;text-align:center}
 @media(max-width:700px){.doc-template-card{flex-wrap:wrap}.doc-template-card button{width:100%}.school-print{padding:20px;min-height:0}.school-doc-head h2{font-size:15px}.doc-logo{width:65px;height:65px}.doc-fields{grid-template-columns:1fr}}
-@media print{
- body *{visibility:hidden!important}#printDoc,#printDoc *{visibility:visible!important}
- #printDoc{display:block!important;position:absolute;inset:0;background:#fff;padding:0;overflow:visible}
- .doc-actions{display:none!important}.school-print,.student-card-print{box-shadow:none;border:0;margin:0 auto;max-width:none;min-height:0;padding:12mm 13mm;page-break-after:always}
- .school-print:last-child{page-break-after:auto}.page-break{page-break-before:always}
- @page{size:A4;margin:0}
-}
 
 
-/* Carte scolaire PVC officielle — 85,6 × 54 mm */
-.student-card-print.pvc-card{width:85.6mm;height:54mm;min-height:54mm;max-width:85.6mm;margin:18px auto;padding:2.1mm 2.3mm;box-sizing:border-box;overflow:hidden;border:0;border-radius:3mm;background:linear-gradient(145deg,#fff 0%,#f3f8ff 65%,#e8f2ff 100%);box-shadow:0 8px 26px #001b4c25;position:relative;font-family:Arial,sans-serif}
-.pvc-card:before{content:"";position:absolute;left:0;right:0;top:0;height:13mm;background:linear-gradient(110deg,#061e78,#0876e8);clip-path:polygon(0 0,100% 0,100% 68%,72% 100%,0 76%)}
-.pvc-top{height:12mm;position:relative;z-index:1;display:flex;align-items:center;gap:2mm;color:white}
-.pvc-top>img{width:12mm;height:12mm;object-fit:contain;background:#fff;border:1px solid #fff;border-radius:1.5mm}
-.pvc-school{flex:1;text-align:center;line-height:1.08;text-shadow:0 1px 2px #001b4c}
-.pvc-school strong{display:block;font-size:7pt;font-weight:900}
-.pvc-school b{display:inline-block;background:#e51b23;border:1px solid #fff;border-radius:8mm;padding:.5mm 3mm;font-size:7pt;margin-top:.6mm}
-.pvc-school small{display:block;color:#fff;font-size:5.3pt;margin-top:.5mm}
-.pvc-school-photo{width:13mm;height:11mm;border-radius:1.5mm;background:url("ecole-guinee-bg.jpg") center/cover;border:1px solid #fff}
-.pvc-title{position:relative;margin:1.4mm auto .6mm;width:65%;text-align:center;background:#073da8;color:#fff;border-radius:8mm;padding:1mm;font-size:10pt;font-weight:900;letter-spacing:.4pt}
-.pvc-year{text-align:center;color:#fff;background:#e51b23;border-radius:8mm;width:53%;margin:0 auto 1.5mm;padding:.6mm;font-size:6pt;font-weight:900;position:relative}
-.pvc-content{display:grid;grid-template-columns:21mm 1fr 15mm;gap:1.8mm;align-items:center;position:relative;z-index:1}
-.pvc-student-photo{height:26mm;width:21mm;border:1px solid #0752bd;border-radius:2mm;background:#eaf3ff;display:grid;place-items:center;overflow:hidden;color:#51719a;font-size:6pt}
+/* Carte scolaire PVC — 85,6 × 54 mm. Budget vertical : 2 + 11 + 1 + 4,4 + 0,5 + 3 + 1,3 + 26 = 49,2 mm ; bandeau bas 3 mm */
+.student-card-print.pvc-card{width:85.6mm;height:54mm;min-height:54mm;max-width:85.6mm;margin:18px auto;padding:2mm 2.3mm 0;box-sizing:border-box;overflow:hidden;border:0;border-radius:3mm;background:linear-gradient(145deg,#fff 0%,#f3f8ff 65%,#e8f2ff 100%);box-shadow:0 8px 26px #001b4c25;position:relative;font-family:Arial,Helvetica,sans-serif;line-height:1.1}
+.pvc-card:before{content:"";position:absolute;left:0;right:0;top:0;height:13.2mm;background:linear-gradient(110deg,#061e78,#0876e8);clip-path:polygon(0 0,100% 0,100% 72%,70% 100%,0 80%)}
+.pvc-top{height:11mm;position:relative;z-index:1;display:flex;align-items:center;gap:2mm;color:#fff}
+.pvc-top>img{width:11mm;height:11mm;flex:none;object-fit:contain;background:#fff;border:1px solid #fff;border-radius:1.5mm}
+.pvc-school{flex:1;min-width:0;text-align:center;line-height:1.1;text-shadow:0 1px 2px #001b4c}
+.pvc-school strong{display:block;font-size:6.4pt;font-weight:900}
+.pvc-school b{display:inline-block;background:#e51b23;border:1px solid #fff;border-radius:8mm;padding:.3mm 3mm;font-size:6.6pt;margin-top:.6mm}
+.pvc-school-photo{width:12mm;height:10mm;flex:none;border-radius:1.5mm;background:url("ecole-guinee-bg.jpg") center/cover;border:1px solid #fff}
+.pvc-title{position:relative;z-index:1;margin:1mm auto .5mm;width:62%;height:4.4mm;line-height:4.4mm;text-align:center;background:#073da8;color:#fff;border-radius:8mm;font-size:9pt;font-weight:900;letter-spacing:.4pt}
+.pvc-year{position:relative;z-index:1;text-align:center;color:#fff;background:#e51b23;border-radius:8mm;width:52%;height:3mm;line-height:3mm;margin:0 auto 1.3mm;font-size:5.8pt;font-weight:900}
+.pvc-content{display:grid;grid-template-columns:20mm 1fr 16.5mm;gap:1.8mm;height:26mm;align-items:stretch;position:relative;z-index:1}
+.pvc-student-photo{height:26mm;width:20mm;border:1px solid #0752bd;border-radius:2mm;background:#eaf3ff;display:grid;place-items:center;overflow:hidden;color:#51719a;font-size:6pt}
 .pvc-student-photo img{width:100%;height:100%;object-fit:cover}
-.pvc-details p{display:flex;gap:1mm;align-items:baseline;margin:0;padding:.8mm 0;border-bottom:.25mm solid #b9cce5;font-size:6.1pt;line-height:1.1;white-space:nowrap}
-.pvc-details p b{color:#092e80;min-width:17mm}.pvc-details p strong{color:#101827;font-size:6.5pt}
-.pvc-qr{border:1px solid #0752bd;border-radius:1.5mm;background:#fff;padding:.8mm;text-align:center}
-.pvc-qr canvas,.pvc-qr img{width:13mm!important;height:13mm!important;display:block;margin:auto}.pvc-qr small{font-size:4pt;color:#123d83}
-.pvc-barcode{position:absolute;left:27mm;bottom:4mm;font-family:monospace;font-size:5pt;letter-spacing:1.1pt;color:#111;border-left:1px solid #111;border-right:1px solid #111;padding:1mm 2mm;background:repeating-linear-gradient(90deg,#111 0 .35mm,transparent .35mm .75mm,#111 .75mm 1mm,transparent 1mm 1.5mm)}
-.pvc-seal{position:absolute;right:3mm;bottom:2.7mm;width:10mm;height:10mm;border:1px solid #dc1d24;color:#c51c25;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:5pt;font-weight:900;background:#fff;text-align:center}
-.pvc-seal img{max-width:8mm;max-height:7mm;object-fit:contain}.pvc-seal small{font-size:3.4pt}
-.pvc-bottom{position:absolute;bottom:0;left:0;right:0;height:2mm;background:linear-gradient(90deg,#06247e,#0879e8);color:#fff;display:flex;justify-content:space-between;padding:0 2mm;font-size:4.2pt;align-items:center}
+.pvc-details{display:flex;flex-direction:column;height:26mm;min-width:0;overflow:hidden}
+.pvc-details p{flex:1;display:flex;gap:1mm;align-items:center;margin:0;padding:0;border-bottom:.25mm solid #b9cce5;font-size:6pt;line-height:1;white-space:nowrap;min-width:0}
+.pvc-details p b{color:#092e80;flex:none;min-width:13.5mm}.pvc-details p strong{color:#101827;font-size:6.4pt;overflow:hidden;text-overflow:ellipsis}
+.pvc-qr{border:1px solid #0752bd;border-radius:1.5mm;background:#fff;padding:.8mm;text-align:center;height:26mm;box-sizing:border-box;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.6mm}
+.pvc-qr svg{width:14.5mm;height:14.5mm;display:block;shape-rendering:crispEdges}
+.pvc-qr small{display:block;font-size:3.8pt;line-height:1.15;color:#123d83;font-weight:700}
+.qr-blank{width:14.5mm;height:14.5mm;border:1px dashed #0752bd;display:grid;place-items:center;font-size:7pt;color:#0752bd}
+.pvc-seal{position:absolute;z-index:2;right:20.6mm;bottom:4.2mm;width:8.5mm;height:8.5mm;border:1px solid #dc1d24;color:#c51c25;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:4.6pt;font-weight:900;background:#fff;text-align:center;overflow:hidden}
+.pvc-seal img{max-width:7mm;max-height:6mm;object-fit:contain}.pvc-seal small{font-size:3pt}
+.pvc-bottom{position:absolute;bottom:0;left:0;right:0;height:3mm;background:linear-gradient(90deg,#06247e,#0879e8);color:#fff;display:flex;justify-content:space-between;padding:0 2.3mm;font-size:4.4pt;align-items:center}
 .qr-fallback{font-size:5pt;color:#b42318}
 @media print{
- #printDoc .student-card-print.pvc-card{width:85.6mm!important;height:54mm!important;min-height:54mm!important;max-width:85.6mm!important;margin:0!important;padding:2.1mm 2.3mm!important;border-radius:3mm!important;box-shadow:none!important;page-break-after:always}
- @page{size:85.6mm 54mm;margin:0}
+ #printDoc .student-card-print.pvc-card{width:85.6mm!important;height:54mm!important;min-height:54mm!important;max-width:85.6mm!important;margin:0!important;padding:2mm 2.3mm 0!important;border-radius:3mm!important;box-shadow:none!important;page-break-after:always;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ .pvc-card{page:card}
 }
+@page card{size:85.6mm 54mm;margin:0}
 
 
 .doc-card-actions{display:flex;flex-direction:column;gap:5px;margin-left:auto}
@@ -206,6 +201,42 @@ main{min-width:0}.topbar{height:66px;background:#fff;border-bottom:1px solid var
 .netBadge.off{background:#fff1e0;color:#a85a00;border-color:#f3d2a4}.netBadge.sync{background:#eaf5ff;color:#0759b5;border-color:#b9d5f5}
 .netBadge i{width:8px;height:8px;border-radius:50%;background:currentColor;display:inline-block}
 @media(max-width:600px){.netBadge .t{display:none}}
+
+.panels .cycle.wide{grid-template-columns:minmax(70px,115px) minmax(40px,1fr) 64px}.panels .cycle.wide b:first-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+/* ===== Impression : A4, marges, couleurs, sauts de page (V15.10) ===== */
+@page{size:A4;margin:12mm 11mm 13mm}
+@media print{
+ *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ html,body{background:#fff!important;height:auto!important;overflow:visible!important}
+ body>*:not(#printDoc){display:none!important}
+ #printDoc{display:block!important;position:static!important;inset:auto!important;background:#fff!important;padding:0!important;margin:0!important;overflow:visible!important}
+ .doc-actions,.toast{display:none!important}
+ /* documents officiels (.school-print) */
+ .school-print{box-shadow:none!important;border:0!important;margin:0 auto!important;max-width:none!important;min-height:0!important;padding:0!important;font-size:12px;break-after:page}
+ .school-print:last-of-type{break-after:auto}
+ .school-print .doc-title{margin:10px 0 6px;font-size:17px;padding:8px}
+ .school-doc-head{margin-bottom:12px;padding-bottom:9px}.doc-logo{width:70px;height:70px}
+ .school-print h4{break-after:avoid;margin:14px 0 8px}
+ .school-print .doc-sign-row,.doc-sign-row,.bul .sign,.seals{break-inside:avoid}
+ .doc-footer{position:static!important;margin-top:12mm;break-inside:avoid}
+ .doc-table{margin:10px 0}.doc-table thead{display:table-header-group}.doc-table tr,.bul tr{break-inside:avoid}
+ .blank-line{break-inside:avoid}
+ /* bulletins : un élève = une page */
+ .bul{border:1px solid #082f70!important;margin:0!important;padding:8mm!important;max-width:none!important;break-after:page;break-inside:avoid;font-size:12px}
+ .bul:last-child{break-after:auto}.bul{font-size:13.5px}.bul h2{font-size:22px}.bul th,.bul td{padding:7px 8px;font-size:13px}.bul .info{gap:7px 18px;margin-bottom:14px}.bul .sign{margin-top:46px}
+ /* reçus, factures, fiches de paie */
+ .recu{max-width:none!important;margin:0 auto 10mm!important;break-inside:avoid;border-width:1.5px}
+ /* listes imprimées depuis l'application */
+ .list-print .stats{display:flex;gap:6px;margin:8px 0}.list-print .stat{box-shadow:none!important;border:1px solid #9fb7d8!important;padding:6px 10px;flex:1;break-inside:avoid}.list-print .stat-ico{display:none}
+ .list-print .table-wrap{border:0!important;box-shadow:none!important;overflow:visible!important;border-radius:0}
+ .list-print table{width:100%!important;min-width:0!important;border-collapse:collapse;font-size:11px}
+ .list-print th{background:#073da8!important;color:#fff!important;text-align:left}
+ .list-print td,.list-print th{border:1px solid #9fb7d8;padding:5px 7px}
+ .list-print thead{display:table-header-group}.list-print tr{break-inside:avoid}.list-print tbody tr:nth-child(even){background:#f1f6ff}
+ .list-print .panel{box-shadow:none!important;border:1px solid #9fb7d8!important;margin:0 0 8px;break-inside:avoid}
+ .list-print .pbar{height:6px}.list-print h3{break-after:avoid}
+ .page-break{break-before:page}
+}
 </style>
 </head>
 <body>
@@ -227,6 +258,8 @@ main{min-width:0}.topbar{height:66px;background:#fff;border-bottom:1px solid var
   <button class="nav" data-page="Notes & Bulletins"><span class="ico">🅰️</span> Notes & Bulletins</button>
   <button class="nav" data-page="Présences"><span class="ico">📅</span> Présences</button>
   <button class="nav" data-page="Comptabilité"><span class="ico">💰</span> Comptabilité</button>
+  <button class="nav" data-page="Paie"><span class="ico">💵</span> Paie du personnel</button>
+  <button class="nav" data-page="Communication"><span class="ico">💬</span> Communication</button>
   <button class="nav" data-page="Emploi du temps"><span class="ico">🗓️</span> Emploi du temps</button>
   <button class="nav" data-page="Discipline"><span class="ico">🛡️</span> Discipline</button>
   <button class="nav" data-page="Bibliothèque"><span class="ico">📖</span> Bibliothèque</button>
@@ -244,7 +277,7 @@ main{min-width:0}.topbar{height:66px;background:#fff;border-bottom:1px solid var
 <div class="modal-bg" id="modalBg"><div class="modal" id="modal"></div></div>
 <div id="printDoc"></div>
 <div id="toast"></div>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script src="qrcode.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
@@ -256,7 +289,7 @@ try{fbApp=firebase.initializeApp(firebaseConfig);fbAuth=firebase.auth();fbDb=fir
 function cloudStatus(msg){const el=document.getElementById("cloudStatus");if(el)el.textContent=msg}
 /* ===== Synchronisation V15 : un document par fiche, droits par rôle ===== */
 const SCHOOL="gsp-divine-grace";
-const LISTS=["classes","students","staff","subjects","payments","expenses","discipline","books","loans","enrol","log"];
+const LISTS=["classes","students","staff","subjects","payments","expenses","discipline","books","loans","enrol","log","comm","paie"];
 const COLLS=[...LISTS,"grades","attendance","schedule","photos","config"];
 const ALL="founder director accountant secretary teacher";
 // [lecture, écriture] — doit rester identique à firestore.rules
@@ -264,7 +297,7 @@ const ACL={classes:[ALL,"founder director secretary"],students:[ALL,"founder dir
  staff:[ALL,"founder director"],subjects:[ALL,"founder director"],
  payments:["founder director accountant","founder accountant secretary"],expenses:["founder director accountant","founder accountant"],
  discipline:["founder director","founder director"],books:["founder director","founder director"],loans:["founder director","founder director"],
- enrol:["founder director secretary","founder director secretary"],log:[ALL,ALL],
+ enrol:["founder director secretary","founder director secretary"],log:[ALL,ALL],comm:["founder director accountant secretary","founder director accountant secretary"],paie:["founder accountant","founder accountant"],
  grades:["founder director teacher","founder director teacher"],attendance:[ALL,"founder director secretary teacher"],
  schedule:["founder director teacher","founder director"],photos:[ALL,"founder director secretary"],config:[ALL,"founder director accountant secretary"]};
 const can=(c,i)=>!!activeUser&&ACL[c][i].split(" ").includes(activeUser.role);
@@ -285,27 +318,38 @@ function fromFlat(F){const d=copy(DEF),ph={};
   else if(c==="attendance")d.attendance[k]=v;
   else if(c==="schedule")for(const f in v)d.schedule[k+"|"+f]=v[f];
   else if(c==="config")Object.assign(d[id],v)}
- d.log.sort((a,b)=>b.at.localeCompare(a.at));d.log=d.log.slice(0,40);return d}
+ d.log.sort((a,b)=>b.at.localeCompare(a.at));d.log=d.log.slice(0,200);d.comm.sort((a,b)=>b.at.localeCompare(a.at));d.comm=d.comm.slice(0,500);return d}
 const BKEY="gsp-divine-base-v15";
 let base={};try{base=JSON.parse(localStorage.getItem(BKEY)||"{}")}catch(e){}
-function persist(){try{localStorage.setItem(KEY,JSON.stringify(S));localStorage.setItem(BKEY,JSON.stringify(base))}catch(e){toast("⚠ Stockage plein ou indisponible")}}
+function slim(){const o={};for(const k in S)o[k]=S[k];for(const c of LISTS)if(Array.isArray(S[c]))o[c]=S[c].map(it=>{const b=base[`photos/${c}_${enc(it.id||it.at)}`];return it.photo&&b&&b.p===it.photo?(({photo,...r})=>r)(it):it});return JSON.stringify(o)}
+function slimBase(){const o={};for(const p in base)if(!p.startsWith("photos/"))o[p]=base[p];return JSON.stringify(o)}
+function persist(){try{localStorage.setItem(KEY,slim());localStorage.setItem(BKEY,slimBase())}catch(e){toast("⚠ Stockage plein ou indisponible")}}
 let PEND=0;const schoolRef=()=>fbDb.collection("schools").doc(SCHOOL);
 let cloudReady=false;
 function diffOps(F){const ops=[];
- for(const p of new Set([...Object.keys(F),...Object.keys(base)])){const [c,id]=p.split("/");if(!can(c,1))continue;
+ for(const p of new Set([...Object.keys(F),...Object.keys(base)])){const [c,id]=p.split("/");if(!can(c,1)||DENY.has(p))continue;if(c==="config"&&id!=="seq"&&activeUser.role!=="founder")continue;if(c==="payments"&&activeUser.role==="secretary"&&(base[p]||!F[p]))continue;if(c==="log"&&!F[p]&&activeUser.role!=="founder")continue;
   const n=F[p],o=base[p];if(same(n,o))continue;
   if(!n)ops.push({p,c,id,del:true});
   else if(!o)ops.push({p,c,id,data:n});
   else{const keys=[...new Set([...Object.keys(n),...Object.keys(o)])].filter(k=>!same(n[k],o[k]));if(keys.length)ops.push({p,c,id,data:n,keys})}}
  return ops}
+const DENY=new Set();
+function opApply(b,x){const ref=schoolRef().collection(x.c).doc(x.id);
+ if(x.del)b.delete(ref);
+ else if(x.keys){const d={},FP=firebase.firestore.FieldPath;for(const k of x.keys)d[k]=k in x.data?x.data[k]:firebase.firestore.FieldValue.delete();b.set(ref,d,{mergeFields:x.keys.map(k=>new FP(k))})}
+ else b.set(ref,x.data,{merge:true})}
 function flush(){if(!cloudReady||!fbAuth?.currentUser)return;
  const ops=diffOps(toFlat(S));
- while(ops.length){const part=ops.splice(0,20),b=fbDb.batch(),before={};
-  for(const x of part){const ref=schoolRef().collection(x.c).doc(x.id);before[x.p]=base[x.p];
-   if(x.del){b.delete(ref);delete base[x.p]}
-   else{if(x.keys){const d={},FP=firebase.firestore.FieldPath;for(const k of x.keys)d[k]=k in x.data?x.data[k]:firebase.firestore.FieldValue.delete();b.set(ref,d,{mergeFields:x.keys.map(k=>new FP(k))})}
-    else b.set(ref,x.data,{merge:true});base[x.p]=x.data}}
-  PEND+=part.length;b.commit().then(()=>cloudStatus("Enregistré sur Firebase")).catch(e=>{for(const p in before){if(before[p])base[p]=before[p];else delete base[p]}persist();cloudStatus("Échec cloud : "+e.message);toast("⚠ Modification non enregistrée en ligne : "+e.code)}).finally(()=>{PEND=Math.max(0,PEND-part.length);pendUi()})}
+ while(ops.length){const part=ops.splice(0,20),before={};
+  for(const x of part){before[x.p]=base[x.p];if(x.del)delete base[x.p];else base[x.p]=x.data}
+  const undo=xs=>{for(const x of xs){if(before[x.p])base[x.p]=before[x.p];else delete base[x.p]}persist()};
+  const run=xs=>{const b=fbDb.batch();xs.forEach(x=>opApply(b,x));return b.commit()};
+  PEND+=part.length;
+  run(part).then(()=>cloudStatus("Enregistré sur Firebase")).catch(async e=>{
+   if(e.code==="permission-denied"&&part.length>1){ // un refus ne doit pas bloquer les autres fiches du lot
+    for(const x of part){try{await run([x])}catch(e2){if(e2.code==="permission-denied")DENY.add(x.p);undo([x]);toast("⚠ Refusé par le serveur : "+x.c)}}}
+   else{undo(part);cloudStatus("Échec cloud : "+e.message);toast("⚠ Modification non enregistrée en ligne : "+e.code)}
+  }).finally(()=>{PEND=Math.max(0,PEND-part.length);pendUi()})}
  persist()}
 function receive(c,snap){const F=toFlat(S);let changed=false;
  const changes=[...snap.docChanges()];
@@ -340,7 +384,7 @@ async function cloudPull(){
  base=kb;S=fromFlat(kept);
  const subs=[];cloudUnsub=()=>{subs.forEach(u=>u());cloudReady=false};
  await Promise.all(COLLS.filter(c=>can(c,0)).map(c=>new Promise((ok,ko)=>subs.push(schoolRef().collection(c).onSnapshot(s=>{receive(c,s);ok()},e=>{cloudStatus("Erreur cloud : "+e.message);ko(e)})))));
- cloudReady=true;flush();cloudStatus("Connecté · données actualisées en direct");
+ cloudReady=true;if(activeUser.role==="founder"){let n=0;for(const c of["payments","expenses"])S[c].forEach(x=>{if(!x.annee){x.annee=S.settings.annee;n++}});if(n)save()}flush();cloudStatus("Connecté · données actualisées en direct");
 }
 let cloudSaveT;
 function cloudPush(){clearTimeout(cloudSaveT);cloudSaveT=setTimeout(flush,700)}
@@ -350,6 +394,8 @@ let A_enrol,A_saveEnrol,A_bulletins,A_pay,A_savePay,A_slot,A_saveSlot,A_loan,A_s
 const KEY="gsp-divine-data-v2";
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const isrc=v=>/^data:image\/(png|jpe?g|gif|webp);base64,[A-Za-z0-9+\/=]+$/.test(String(v||""))?v:"";
+const qrSvg=s=>{try{const q=qrcode(0,"M");q.addData(String(s),"Byte");q.make();return q.createSvgTag({cellSize:1,margin:2,scalable:true})}catch(e){return '<span class="qr-fallback">QR indisponible</span>'}};
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
 const money=n=>(Math.round(+n||0)).toLocaleString("fr-FR").replace(/[  ]/g," ")+" GNF";
 const num=n=>(Math.round(+n||0)).toLocaleString("fr-FR").replace(/[  ]/g," ");
@@ -360,18 +406,20 @@ const f1=n=>n==null?"—":(Math.round(n*100)/100).toFixed(2).replace(".",",");
 const pad=(n,l=4)=>String(n).padStart(l,"0");
 const DAYS=["Lundi","Mardi","Mercredi","Jeudi","Vendredi","Samedi"];
 const SLOTS=["07:30-08:30","08:30-09:30","09:30-10:30","10:45-11:45","11:45-12:45","14:00-15:00","15:00-16:00"];
+const termClosed=t=>!!(S.settings.clos&&S.settings.clos[t]);
+const gradeLocked=t=>termClosed(t)&&activeUser?.role!=="founder";
 const TERMS={T1:"1er Trimestre",T2:"2ème Trimestre",T3:"3ème Trimestre",A:"Annuel"};
 const CYCLES=["Préscolaire","Primaire","Collège","Lycée"];
 const DEF={settings:{nom:"GSP DIVINE GRÂCE",sousTitre:"Groupe Scolaire Privé Divine Grâce",adresse:"Quartier Nakoyakpala · N'Zérékoré — Guinée",devise:"L'excellence au service de l'éducation",annee:"2026–2027",wClasse:1,wCompo:2,pin:"",directeur:"",tel:""},
- accounts:[],classes:[],students:[],staff:[],subjects:[],grades:{},attendance:{},payments:[],expenses:[],schedule:{},discipline:[],books:[],loans:[],enrol:[],log:[],seq:{mat:0,recu:0}};
+ accounts:[],classes:[],students:[],staff:[],subjects:[],grades:{},attendance:{},payments:[],expenses:[],schedule:{},discipline:[],books:[],loans:[],enrol:[],log:[],comm:[],paie:[],seq:{mat:0,recu:0}};
 const DEF_SUBJ=[["Français",3],["Mathématiques",3],["Anglais",2],["Histoire-Géographie",2],["Sciences Physiques",2],["SVT",2],["Éducation civique",1],["EPS",1]];
 let S=load();
 function fresh(){const d=structuredClone(DEF);d.subjects=DEF_SUBJ.map(([name,coef])=>({id:uid(),name,coef}));return d}
 function load(){const d=fresh();try{const x=JSON.parse(localStorage.getItem(KEY)||"null");if(x&&typeof x==="object"){for(const k in x)d[k]=(k==="settings"||k==="seq")?Object.assign(d[k],x[k]):x[k]}}catch(e){}return d}
-let saveT;function save(){clearTimeout(saveT);saveT=setTimeout(()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){toast("⚠ Stockage plein ou indisponible")}cloudPush()},150)}
-function saveNow(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}cloudPush()}
+let saveT;function save(){clearTimeout(saveT);saveT=setTimeout(()=>{if(!activeUser)return;try{localStorage.setItem(KEY,slim())}catch(e){toast("⚠ Stockage plein ou indisponible")}cloudPush()},150)}
+function saveNow(){if(!activeUser)return;try{localStorage.setItem(KEY,slim())}catch(e){}cloudPush()}
 function toast(m){const t=$("#toast");t.textContent=m;t.style.display="block";clearTimeout(toast.t);toast.t=setTimeout(()=>t.style.display="none",2600)}
-function log(ic,txt){S.log.unshift({ic,txt,at:new Date().toISOString()});S.log=S.log.slice(0,40)}
+function log(ic,txt){S.log.unshift({ic,txt,at:new Date().toISOString()});S.log=S.log.slice(0,200)}
 const cls=id=>S.classes.find(c=>c.id===id);
 const stu=id=>S.students.find(s=>s.id===id);
 const sName=s=>s?`${s.nom} ${s.prenoms}`.trim():"—";
@@ -380,18 +428,26 @@ const staffOf=id=>S.staff.find(x=>x.id===id);
 const active=s=>(s.statut||"Actif")==="Actif";
 const UI={tab:{},f:{}};
 function ini(r){return ((r.prenoms?r.nom[0]+r.prenoms[0]:(r.nom||"?").split(/\s+/).slice(0,2).map(x=>x[0]).join(""))||"?").toUpperCase()}
-const av=r=>r.photo?`<img class="av" src="${r.photo}" alt="">`:`<span class="av">${esc(ini(r))}</span>`;
+const av=r=>r.photo?`<img class="av" src="${isrc(r.photo)}" alt="">`:`<span class="av">${esc(ini(r))}</span>`;
 function resizeImg(file,max,png,cb){const rd=new FileReader();rd.onload=()=>{const im=new Image();im.onload=()=>{const k=Math.min(1,max/Math.max(im.width,im.height)),c=document.createElement("canvas");c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);const x=c.getContext("2d");if(!png){x.fillStyle="#fff";x.fillRect(0,0,c.width,c.height)}x.drawImage(im,0,0,c.width,c.height);cb(png?c.toDataURL("image/png"):c.toDataURL("image/jpeg",.82))};im.onerror=()=>toast("Image illisible");im.src=rd.result};rd.readAsDataURL(file)}
-const seals=()=>(S.settings.cachet||S.settings.signature)?`<div class="seals">${S.settings.cachet?`<img src="${S.settings.cachet}" alt="">`:""}${S.settings.signature?`<img src="${S.settings.signature}" alt="" style="max-height:55px">`:""}</div>`:"";
+const seals=()=>(S.settings.cachet||S.settings.signature)?`<div class="seals">${S.settings.cachet?`<img src="${isrc(S.settings.cachet)}" alt="">`:""}${S.settings.signature?`<img src="${isrc(S.settings.signature)}" alt="" style="max-height:55px">`:""}</div>`:"";
 function badge(t,k){return `<span class="badge b-${k}">${esc(t)}</span>`}
 function waLink(tel,msg){let d=String(tel||"").replace(/\D/g,"");if(!d)return"";if(d.length===9)d="224"+d;return `https://wa.me/${d}?text=${encodeURIComponent(msg)}`}
 
 /* ============ Calculs ============ */
+/* Échéancier : inscription due d'emblée, frais de scolarité répartis en tranches (Paramètres) */
+function echSchedule(s){const c=cls(s.classId);if(!c)return[];const it=[],ins=+c.inscription||0,fr=+c.frais||0;
+ if(ins)it.push({nom:"Inscription",date:"",amt:ins});
+ const E=(S.settings.ech||[]).filter(e=>e.nom&&+e.pct>0);
+ if(fr){if(E.length){const tot=E.reduce((a,e)=>a+(+e.pct),0);let acc=0;E.forEach((e,i)=>{const a=(tot===100&&i===E.length-1)?fr-acc:Math.round(fr*e.pct/100);acc+=a;it.push({nom:e.nom,date:e.date||"",amt:a})})}else it.push({nom:"Scolarité",date:"",amt:fr})}
+ let p=paidScol(s);it.forEach(x=>{const y=Math.min(Math.max(p,0),x.amt);x.paid=y;x.rest=x.amt-y;p-=y;x.late=x.rest>0&&(!x.date||x.date<=today())});return it}
+const retardOf=s=>echSchedule(s).filter(x=>x.late).reduce((a,x)=>a+x.rest,0);
 const MOTIFS_SCOL=["Inscription","Scolarité"];
+const inYear=p=>(p.annee||S.settings.annee)===S.settings.annee;
 const due=s=>{const c=cls(s.classId);return (+c?.inscription||0)+(+c?.frais||0)};
-const paidScol=s=>S.payments.filter(p=>p.studentId===s.id&&MOTIFS_SCOL.includes(p.motif)).reduce((a,p)=>a+(+p.montant||0),0);
-const paidAll=s=>S.payments.filter(p=>p.studentId===s.id).reduce((a,p)=>a+(+p.montant||0),0);
-function totals(){const rec=S.payments.reduce((a,p)=>a+(+p.montant||0),0);const dep=S.expenses.reduce((a,p)=>a+(+p.montant||0),0);let imp=0,du=0;S.students.filter(active).forEach(s=>{const d=due(s);du+=d;imp+=Math.max(0,d-paidScol(s))});return{rec,dep,imp,du,solde:rec-dep}}
+const paidScol=s=>S.payments.filter(p=>inYear(p)&&p.studentId===s.id&&MOTIFS_SCOL.includes(p.motif)).reduce((a,p)=>a+(+p.montant||0),0);
+const paidAll=s=>S.payments.filter(p=>inYear(p)&&p.studentId===s.id).reduce((a,p)=>a+(+p.montant||0),0);
+function totals(){const rec=S.payments.filter(inYear).reduce((a,p)=>a+(+p.montant||0),0);const dep=S.expenses.filter(inYear).reduce((a,p)=>a+(+p.montant||0),0);let imp=0,du=0;S.students.filter(active).forEach(s=>{const d=due(s);du+=d;imp+=Math.max(0,d-paidScol(s))});return{rec,dep,imp,du,solde:rec-dep}}
 function subjAvg(sid,sub,term){
  if(term==="A"){const v=["T1","T2","T3"].map(t=>subjAvg(sid,sub,t)).filter(x=>x!=null);return v.length?v.reduce((a,b)=>a+b,0)/v.length:null}
  const g=S.grades[term]?.[sid]?.[sub];if(!g)return null;const c=g.c,e=g.e,wc=+S.settings.wClasse||1,we=+S.settings.wCompo||2;
@@ -458,7 +514,7 @@ function fieldVal(f,r){const v=r[f.k];if(f.t==="select"){const p=optPairs(f).fin
 function fieldHTML(f,v){
  const nm=`name="${f.k}"`,ph=f.ph?` placeholder="${esc(f.ph)}"`:"";
  let inner;
- if(f.t==="photo")return `<div class="full"><label>Photo</label><div style="display:flex;gap:14px;align-items:center;margin:6px 0 13px">${v?`<img id="phPrev" class="ph" src="${v}">`:`<img id="phPrev" class="ph" alt="" style="visibility:hidden">`}<div><input type="file" accept="image/*" data-chg="photoPick" style="border:0;padding:0;margin:0 0 8px"><button type="button" class="secondary sm" data-act="photoClear">Retirer la photo</button></div></div><input type="hidden" name="photo" value="${esc(v)}"></div>`;
+ if(f.t==="photo")return `<div class="full"><label>Photo</label><div style="display:flex;gap:14px;align-items:center;margin:6px 0 13px">${v?`<img id="phPrev" class="ph" src="${isrc(v)}">`:`<img id="phPrev" class="ph" alt="" style="visibility:hidden">`}<div><input type="file" accept="image/*" data-chg="photoPick" style="border:0;padding:0;margin:0 0 8px"><button type="button" class="secondary sm" data-act="photoClear">Retirer la photo</button></div></div><input type="hidden" name="photo" value="${esc(v)}"></div>`;
  if(f.t==="select")inner=`<select ${nm}>${optPairs(f).map(([a,b])=>`<option value="${esc(a)}"${a===v?" selected":""}>${esc(b)}</option>`).join("")}</select>`;
  else if(f.t==="textarea")inner=`<textarea ${nm}${ph}>${esc(v)}</textarea>`;
  else inner=`<input ${nm} type="${f.t==="number"?"number":f.t==="date"?"date":f.t==="tel"?"tel":"text"}" value="${esc(v)}"${ph}${f.t==="number"?' min="0" step="any"':""}>`;
@@ -472,12 +528,22 @@ function showDoc(html){$("#printDoc").innerHTML=`<div class="doc-actions"><butto
 const head=(t,right="")=>`<div class="page-title"><div><h2>${t}</h2><p class="muted" style="margin:5px 0">${esc(S.settings.nom)} · Année scolaire ${esc(S.settings.annee)}</p></div><div>${right}</div></div>`;
 const tabs=(key,list,def)=>{const cur=UI.tab[key]||def;return `<div class="tabs">${list.map(([k,l])=>`<button class="tab${cur===k?" on":""}" data-act="tab" data-k="${key}" data-v="${k}">${l}</button>`).join("")}</div>`};
 const curTab=(key,def)=>UI.tab[key]||def;
-const selClass=(key,all)=>{const v=UI.f[key]||"";return `<select data-chg="uif" data-k="${key}">${all?'<option value="">Toutes les classes</option>':""}${S.classes.map(c=>`<option value="${c.id}"${c.id===v?" selected":""}>${esc(c.nom)}</option>`).join("")}</select>`};
-function ensureClass(key){if(!cls(UI.f[key]))UI.f[key]=S.classes[0]?.id||""}
-const noClass=()=>`<div class="notice">Aucune classe n'existe encore. Créez d'abord vos classes dans <b>Classes & Niveaux</b> (ou chargez les données de démonstration dans <b>Paramètres</b>).</div>`;
+/* --- Portée d'un enseignant : seulement ses classes / matières (titulaire ou emploi du temps) --- */
+function myStaff(){if(activeUser?.role!=="teacher")return null;const n=x=>String(x||"").trim().toLowerCase();return S.staff.find(x=>x.id===activeUser.staffId)||S.staff.find(x=>n(x.nom)&&n(x.nom)===n(activeUser.name))||null}
+function teachScope(){if(activeUser?.role!=="teacher")return null;const sc={pairs:new Set(),classes:new Set()},st=myStaff();
+ if(st){S.classes.forEach(c=>{if(c.titulaire===st.id){sc.classes.add(c.id);S.subjects.forEach(sb=>sc.pairs.add(c.id+"|"+sb.id))}});
+  for(const k in S.schedule){const e=S.schedule[k];if(e.teacherId===st.id){const c=k.split("|")[0];sc.classes.add(c);if(e.subjectId)sc.pairs.add(c+"|"+e.subjectId)}}}
+ return sc}
+const visClasses=()=>{const sc=teachScope();return sc?S.classes.filter(c=>sc.classes.has(c.id)):S.classes};
+const canGrade=(cid,sb)=>{const sc=teachScope();return !sc||sc.pairs.has(cid+"|"+sb)};
+const canAtt=cid=>{const sc=teachScope();return !sc||sc.classes.has(cid)};
+const teachNotice=()=>`<div class="notice">Aucune classe ni matière ne vous est affectée. Demandez au Fondateur de vous désigner <b>titulaire</b> d'une classe (Classes & Niveaux) ou de vous placer dans l'<b>Emploi du temps</b> ; votre nom de compte doit être identique à votre fiche Personnel.</div>`;
+const selClass=(key,all)=>{const v=UI.f[key]||"";return `<select data-chg="uif" data-k="${key}">${all?'<option value="">Toutes les classes</option>':""}${visClasses().map(c=>`<option value="${c.id}"${c.id===v?" selected":""}>${esc(c.nom)}</option>`).join("")}</select>`};
+function ensureClass(key){if(!visClasses().some(c=>c.id===UI.f[key]))UI.f[key]=visClasses()[0]?.id||""}
+const noClass=()=>teachScope()&&S.classes.length?teachNotice():`<div class="notice">Aucune classe n'existe encore. Créez d'abord vos classes dans <b>Classes & Niveaux</b> (ou chargez les données de démonstration dans <b>Paramètres</b>).</div>`;
 
 function pDash(){
- const t=totals(),st=S.students.filter(active),ens=S.staff.filter(x=>x.fonction==="Enseignant"&&(x.statut||"Actif")==="Actif").length;
+ const fin=can("payments",0),t=totals(),st=S.students.filter(active),ens=S.staff.filter(x=>x.fonction==="Enseignant"&&(x.statut||"Actif")==="Actif").length;
  const byClass=S.classes.map(c=>[c.nom,st.filter(s=>s.classId===c.id).length]),max=Math.max(1,...byClass.map(x=>x[1]));
  const cyc=CYCLES.map(cy=>[cy,st.filter(s=>cls(s.classId)?.cycle===cy).length]);const tot=st.length||1;
  const ic={eleve:"👤",paiement:"💳",note:"🎓",presence:"☑️",autre:"🔔"};
@@ -488,15 +554,16 @@ function pDash(){
   <div class="stat"><div class="stat-ico">👥</div><div><label>Élèves</label><strong>${num(st.length)}</strong></div></div>
   <div class="stat"><div class="stat-ico">👨‍🏫</div><div><label>Enseignants</label><strong>${ens}</strong></div></div>
   <div class="stat"><div class="stat-ico">🎓</div><div><label>Classes</label><strong>${S.classes.length}</strong></div></div>
-  <div class="stat"><div class="stat-ico">💰</div><div><label>Recettes (GNF)</label><strong>${short(t.rec)}</strong></div></div>
-  <div class="stat"><div class="stat-ico">🧾</div><div><label>Impayés (GNF)</label><strong>${short(t.imp)}</strong></div></div>
+  <div class="stat"><div class="stat-ico">💰</div><div><label>Recettes (GNF)</label><strong>${fin?short(t.rec):"—"}</strong></div></div>
+  <div class="stat"><div class="stat-ico">🧾</div><div><label>Impayés (GNF)</label><strong>${fin?short(t.imp):"—"}</strong></div></div>
  </section>
  <section class="panels">
   <div class="panel"><h3>📈 Effectifs par classe</h3><div class="cycles">${byClass.map(([n,v])=>`<div class="cycle wide"><b>${esc(n)}</b><div class="track"><div class="fill" style="width:${v/max*100}%"></div></div><b>${v}</b></div>`).join("")||'<p class="muted">Aucune classe.</p>'}</div></div>
   <div class="panel"><h3>🎯 Répartition par cycle</h3><div class="cycles">${cyc.map(([n,v])=>`<div class="cycle"><b>${n}</b><div class="track"><div class="fill" style="width:${v/tot*100}%"></div></div><b>${Math.round(v/tot*100)}%</b></div>`).join("")}</div>
-   <p class="muted" style="font-size:12px;margin-top:14px">Recouvrement scolarité : <b>${t.du?Math.round((t.du-t.imp)/t.du*100):0}%</b> · Solde de caisse : <b>${money(t.solde)}</b></p></div>
+   ${fin?`<p class="muted" style="font-size:12px;margin-top:14px">Recouvrement scolarité : <b>${t.du?Math.round((t.du-t.imp)/t.du*100):0}%</b> · Solde de caisse : <b>${money(t.solde)}</b></p>`:""}</div>
   <div class="panel"><h3>🔔 Activités récentes</h3><div class="activity">${S.log.slice(0,6).map(l=>`<div class="activity-row"><div class="activity-ico">${l.ic||"🔔"}</div><div><b>${esc(l.txt)}</b><small>${new Date(l.at).toLocaleString("fr-FR",{dateStyle:"short",timeStyle:"short"})}</small></div></div>`).join("")||'<p class="muted">Aucune activité pour le moment.</p>'}</div></div>
  </section>
+ ${dashInsights()}
  <section class="panel quick"><h3>⚡ Accès rapide aux modules</h3><div class="quick-grid">
   ${[["Inscriptions","📝","Inscriptions"],["Notes & Bulletins","🅰️","Notes"],["Présences","📅","Présences"],["Comptabilité","💰","Comptabilité"],["Emploi du temps","🗓️","Emploi du temps"],["Classes & Niveaux","🎓","Classes"],["Personnel","👨‍🏫","Personnel"],["Bibliothèque","📖","Bibliothèque"],["Discipline","🛡️","Discipline"],["Rapports","📊","Rapports"]].map(([p,i,l])=>`<button data-go="${p}"><span>${i}</span>${l}</button>`).join("")}
  </div></section>
@@ -539,25 +606,26 @@ A_saveEnrol=(d)=>{
  if(re){s.classId=f.classId;s.statut="Actif"}
  else{s={id:uid(),matricule:nextMat(),nom:f.nom.trim().toUpperCase(),prenoms:f.prenoms.trim(),sexe:f.sexe,naissance:f.naissance,parent:f.parent,tel:f.tel,adresse:f.adresse,classId:f.classId,statut:"Actif"};S.students.push(s)}
  const m=+f.montant||0;S.enrol.push({id:uid(),studentId:s.id,classId:f.classId,date:f.date||today(),type:d.m,montant:m});
- let pid=null;if(m>0){pid=uid();S.payments.push({id:pid,recu:nextRecu(),studentId:s.id,date:f.date||today(),montant:m,motif:"Inscription",mode:f.mode,obs:""})}
+ let pid=null;if(m>0){pid=uid();S.payments.push({id:pid,annee:S.settings.annee,recu:nextRecu(),studentId:s.id,date:f.date||today(),montant:m,motif:"Inscription",mode:f.mode,obs:""})}
  log("👤",`${re?"Réinscription":"Nouvelle inscription"} : ${sName(s)} (${c.nom})`);save();closeModal();render();if(pid)showRecu(pid)};
 
 /* --- Notes & Bulletins --- */
 function pNotes(){
  ensureClass("nb");const cur=curTab("nb","saisie");
  let h=head("Notes & Bulletins")+tabs("nb",[["saisie","✏️ Saisie des notes"],["palmares","🏆 Palmarès"],["bulletins","📄 Bulletins"]],"saisie");
- if(!S.classes.length)return h+noClass();
+ if(!visClasses().length)return h+noClass();
  const term=UI.f.term||"T1",c=UI.f.nb;
- const termSel=(a)=>`<select data-chg="uif" data-k="term">${(a?["T1","T2","T3","A"]:["T1","T2","T3"]).map(t=>`<option value="${t}"${t===term||(!a&&term==="A"&&t==="T1")?" selected":""}>${TERMS[t]}</option>`).join("")}</select>`;
+ const termSel=(a)=>`<select data-chg="uif" data-k="term">${(a?["T1","T2","T3","A"]:["T1","T2","T3"]).map(t=>`<option value="${t}"${t===term||(!a&&term==="A"&&t==="T1")?" selected":""}>${termClosed(t)?"🔒 ":""}${TERMS[t]}</option>`).join("")}</select>`;
  const tm=(!UI.f.term||(cur==="saisie"&&UI.f.term==="A"))?"T1":UI.f.term;
  if(cur==="saisie"){
   if(!S.subjects.length)return h+`<div class="notice">Ajoutez des matières dans Paramètres.</div>`;
-  if(!subj(UI.f.sub))UI.f.sub=S.subjects[0].id;
+  const subs=S.subjects.filter(x=>canGrade(c,x.id));if(!subs.length)return h+teachNotice();if(!subs.some(x=>x.id===UI.f.sub))UI.f.sub=subs[0].id;
   const t3=UI.f.term==="A"?"T1":(UI.f.term||"T1");
   const students=S.students.filter(s=>s.classId===c&&active(s)).sort((a,b)=>sName(a).localeCompare(sName(b)));
-  h+=`<div class="toolbar">${selClass("nb")}${termSel(false)}<select data-chg="uif" data-k="sub">${S.subjects.map(x=>`<option value="${x.id}"${x.id===UI.f.sub?" selected":""}>${esc(x.name)} (coef ${x.coef})</option>`).join("")}</select></div>
+  h+=`<div class="toolbar">${selClass("nb")}${termSel(false)}<select data-chg="uif" data-k="sub">${subs.map(x=>`<option value="${x.id}"${x.id===UI.f.sub?" selected":""}>${esc(x.name)} (coef ${x.coef})</option>`).join("")}</select></div>
+  ${termClosed(t3)?`<div class="notice" style="background:#fff4e0;border-color:#f0c36d">🔒 <b>${TERMS[t3]} clôturé</b> le ${fdate(S.settings.clos[t3])} : ${activeUser?.role==="founder"?"seul le Fondateur peut encore modifier ces notes.":"les notes sont verrouillées. Contactez le Fondateur pour toute correction."}</div>`:""}
   <div class="notice">Notes sur 20. Moyenne de la matière = (note de classe × ${S.settings.wClasse} + composition × ${S.settings.wCompo}) ÷ ${(+S.settings.wClasse)+(+S.settings.wCompo)}. Laissez vide si l'élève est absent.</div>
-  <div class="table-wrap"><table><thead><tr><th>N°</th><th>Élève</th><th>Note de classe</th><th>Composition</th><th>Moyenne</th><th>Rang</th></tr></thead><tbody id="gbody">${students.map((s,i)=>{const g=S.grades[t3]?.[s.id]?.[UI.f.sub]||{};return `<tr data-sid="${s.id}"><td>${i+1}</td><td><b>${esc(s.nom)}</b> ${esc(s.prenoms)}</td><td><input class="gin" type="number" min="0" max="20" step="0.25" value="${g.c??""}" data-chg="grade" data-f="c" data-sid="${s.id}"></td><td><input class="gin" type="number" min="0" max="20" step="0.25" value="${g.e??""}" data-chg="grade" data-f="e" data-sid="${s.id}"></td><td class="gavg"></td><td class="grk"></td></tr>`}).join("")||`<tr><td colspan="6" style="text-align:center;padding:30px;color:#71839d">Aucun élève dans cette classe.</td></tr>`}</tbody></table></div>`;
+  <div class="table-wrap"><table><thead><tr><th>N°</th><th>Élève</th><th>Note de classe</th><th>Composition</th><th>Moyenne</th><th>Rang</th></tr></thead><tbody id="gbody">${students.map((s,i)=>{const g=S.grades[t3]?.[s.id]?.[UI.f.sub]||{};return `<tr data-sid="${s.id}"><td>${i+1}</td><td><b>${esc(s.nom)}</b> ${esc(s.prenoms)}</td><td><input class="gin" type="number" min="0" max="20" step="0.25" value="${g.c??""}" data-chg="grade" data-f="c" data-sid="${s.id}"${gradeLocked(t3)?" disabled":""}></td><td><input class="gin" type="number" min="0" max="20" step="0.25" value="${g.e??""}" data-chg="grade" data-f="e" data-sid="${s.id}"${gradeLocked(t3)?" disabled":""}></td><td class="gavg"></td><td class="grk"></td></tr>`}).join("")||`<tr><td colspan="6" style="text-align:center;padding:30px;color:#71839d">Aucun élève dans cette classe.</td></tr>`}</tbody></table></div>`;
   AFTER=refreshGrades;return h}
  if(cur==="palmares"){
   const {ranked,arr}=classStats(c,tm==="T1"&&UI.f.term==="A"?"A":(UI.f.term||"T1"));const tt=UI.f.term||"T1";
@@ -581,7 +649,7 @@ function bulletin(sid,term){
   return `<tr><td>${esc(sb.name)}</td><td style="text-align:center">${cf}</td><td style="text-align:center">${term==="A"?"":f1(gr.c)}</td><td style="text-align:center">${term==="A"?"":f1(gr.e)}</td><td style="text-align:center"><b>${f1(a)}</b></td><td style="text-align:center">${a==null?"—":f1(a*cf)}</td><td>${apprec(a)}</td></tr>`}).join("");
  const abs=Object.entries(S.attendance).filter(([k,v])=>v[sid]==="A").length;
  const cm=ranked.length?ranked.reduce((a,x)=>a+x.m,0)/ranked.length:null;
- return `<div class="bul">${s.photo?`<img class="ph" src="${s.photo}" alt="">`:""}${S.settings.logo?`<img class="logo" src="${S.settings.logo}" alt="">`:""}<h2>${esc(S.settings.nom)}</h2><div class="sub">${esc(S.settings.sousTitre)} — ${esc(S.settings.adresse)}</div><div class="sub"><i>${esc(S.settings.devise)}</i></div>
+ return `<div class="bul">${s.photo?`<img class="ph" src="${isrc(s.photo)}" alt="">`:""}${S.settings.logo?`<img class="logo" src="${isrc(S.settings.logo)}" alt="">`:""}<h2>${esc(S.settings.nom)}</h2><div class="sub">${esc(S.settings.sousTitre)} — ${esc(S.settings.adresse)}</div><div class="sub"><i>${esc(S.settings.devise)}</i></div>
  <div class="ttl">BULLETIN DE NOTES — ${TERMS[term].toUpperCase()} — ANNÉE SCOLAIRE ${esc(S.settings.annee)}</div>
  <div class="info"><div><b>Nom et prénoms :</b> ${esc(sName(s))}</div><div><b>Matricule :</b> ${esc(s.matricule)}</div><div><b>Classe :</b> ${esc(c?.nom)}</div><div><b>Effectif :</b> ${arr.length}</div><div><b>Sexe :</b> ${esc(s.sexe||"—")}</div><div><b>Né(e) le :</b> ${fdate(s.naissance)}</div></div>
  <table><thead><tr><th>Matière</th><th>Coef</th><th>Note classe</th><th>Compo</th><th>Moyenne</th><th>Moy × Coef</th><th>Appréciation</th></tr></thead><tbody>${rows}<tr><td colspan="5" style="text-align:right"><b>TOTAL</b></td><td style="text-align:center"><b>${f1(tp)}</b></td><td>/ ${tc*20}</td></tr></tbody></table>
@@ -594,8 +662,8 @@ A_bulletins=()=>{const t=UI.f.term||"T1",c=UI.f.nb;let ids=UI.f.bsid&&stu(UI.f.b
 /* --- Présences --- */
 const attKey=()=>`${UI.f.pdate}|${UI.f.pc}`;
 function pPres(){
- if(!cls(UI.f.pc))UI.f.pc=S.classes[0]?.id||"";UI.f.pdate=UI.f.pdate||today();
- if(!S.classes.length)return head("Présences")+noClass();
+ if(!visClasses().some(c=>c.id===UI.f.pc))UI.f.pc=visClasses()[0]?.id||"";UI.f.pdate=UI.f.pdate||today();
+ if(!visClasses().length)return head("Présences")+noClass();
  const stds=S.students.filter(s=>s.classId===UI.f.pc&&active(s)).sort((a,b)=>sName(a).localeCompare(sName(b)));const rec=S.attendance[attKey()]||{};
  const cnt={P:0,A:0,R:0};stds.forEach(s=>{if(rec[s.id])cnt[rec[s.id]]++});
  return head("Présences",`<button class="secondary" data-act="allP">✔ Tous présents</button>`)+`<div class="toolbar">${selClass("pc")}<input type="date" value="${UI.f.pdate}" data-chg="uif" data-k="pdate"><span>${badge("Présents "+cnt.P,"ok")} ${badge("Absents "+cnt.A,"bad")} ${badge("Retards "+cnt.R,"warn")}</span></div>
@@ -606,9 +674,16 @@ function pCompta(){
  const t=totals(),cur=curTab("cp","pay");
  let h=head("Comptabilité",cur==="dep"?`<button class="primary" data-act="new" data-k="expenses">＋ Dépense</button>`:`<button class="primary" data-act="pay">＋ Encaisser un paiement</button>`)+
  `<section class="stats four"><div class="stat"><div class="stat-ico">💰</div><div><label>Recettes</label><strong>${short(t.rec)}</strong></div></div><div class="stat"><div class="stat-ico">💸</div><div><label>Dépenses</label><strong>${short(t.dep)}</strong></div></div><div class="stat"><div class="stat-ico">🏦</div><div><label>Solde de caisse</label><strong>${short(t.solde)}</strong></div></div><div class="stat"><div class="stat-ico">🧾</div><div><label>Impayés</label><strong>${short(t.imp)}</strong></div></div></section>`+
- tabs("cp",[["pay","💳 Paiements"],["sol","🧾 Soldes & impayés"],["dep","💸 Dépenses"]],"pay");
+ tabs("cp",[["pay","💳 Paiements"],["ech","📆 Échéancier"],["sol","🧾 Soldes & impayés"],["dep","💸 Dépenses"]],"pay");
  if(cur==="pay"){const rows=[...S.payments].sort((a,b)=>(b.date||"").localeCompare(a.date||"")||b.recu.localeCompare(a.recu));
-  return h+`<div class="toolbar"><input class="search" data-srch placeholder="Rechercher (élève, reçu, motif)..."><button class="secondary" data-act="csvPay">⬇ Export CSV</button></div><div class="table-wrap"><table><thead><tr><th>Reçu</th><th>Date</th><th>Élève</th><th>Classe</th><th>Motif</th><th>Mode</th><th>Montant</th><th></th></tr></thead><tbody>${rows.map(p=>{const s=stu(p.studentId);return `<tr><td>${esc(p.recu)}</td><td>${fdate(p.date)}</td><td><b>${esc(sName(s))}</b></td><td>${esc(cls(s?.classId)?.nom||"—")}</td><td>${badge(p.motif,"info")}</td><td>${esc(p.mode||"")}</td><td><b>${money(p.montant)}</b></td><td style="white-space:nowrap"><button class="secondary sm" data-act="recu" data-id="${p.id}">🧾</button> <button class="secondary sm danger" data-act="delPay" data-id="${p.id}">🗑</button></td></tr>`}).join("")||`<tr><td colspan="8" style="text-align:center;padding:30px;color:#71839d">Aucun paiement enregistré.</td></tr>`}</tbody></table></div>`}
+  return h+`<div class="toolbar"><input class="search" data-srch placeholder="Rechercher (élève, reçu, motif)..."><button class="secondary" data-act="csvPay">⬇ Export CSV</button></div><div class="table-wrap"><table><thead><tr><th>Reçu</th><th>Date</th><th>Élève</th><th>Classe</th><th>Motif</th><th>Mode</th><th>Montant</th><th></th></tr></thead><tbody>${rows.map(p=>{const s=stu(p.studentId);return `<tr><td>${esc(p.recu)}</td><td>${fdate(p.date)}</td><td><b>${esc(sName(s))}</b></td><td>${esc(cls(s?.classId)?.nom||"—")}</td><td>${badge(p.motif,"info")}</td><td>${esc(p.mode||"")}</td><td><b>${money(p.montant)}</b></td><td style="white-space:nowrap"><button class="secondary sm" data-act="recu" data-id="${p.id}">🧾</button> ${s&&can("comm",1)?`<button class="secondary sm" data-act="commSend" data-sid="${s.id}" data-t="recu" data-pid="${p.id}" data-ch="sms" title="SMS de confirmation au parent">📱</button> `:""}<button class="secondary sm danger" data-act="delPay" data-id="${p.id}">🗑</button></td></tr>`}).join("")||`<tr><td colspan="8" style="text-align:center;padding:30px;color:#71839d">Aucun paiement enregistré.</td></tr>`}</tbody></table></div>`}
+ if(cur==="ech"){
+  const E=(S.settings.ech||[]).filter(e=>e.nom&&+e.pct>0),late=UI.f.eonly!=="0";
+  const rows=S.students.filter(active).filter(s=>!UI.f.sc||s.classId===UI.f.sc).map(s=>({s,it:echSchedule(s),r:retardOf(s)})).filter(x=>x.it.length&&(!late||x.r>0)).sort((a,b)=>b.r-a.r);
+  const cell=(x,i)=>{if(!x)return"—";return x.rest<=0?badge("Soldé","ok"):x.late?`<b class="danger">${money(x.rest)}</b><br><small class="muted">en retard</small>`:`${badge(x.paid>0?"Partiel":"À venir","info")}<br><small class="muted">${money(x.rest)}</small>`};
+  const cols=["Inscription",...(E.length?E.map(e=>e.nom):["Scolarité"])];
+  return h+(E.length?"":`<div class="notice">Aucune tranche définie : toute la scolarité est considérée comme due immédiatement. Définissez les tranches et leurs dates limites dans <b>Paramètres › Échéancier de scolarité</b>.</div>`)+`<div class="toolbar">${selClass("sc",true)}<select data-chg="uif" data-k="eonly"><option value="1"${late?" selected":""}>Seulement les retards d'échéance</option><option value="0"${late?"":" selected"}>Tous les élèves</option></select>${allowed("Communication")?`<button class="secondary" data-act="relRetard">📱 Relancer les retards</button>`:""}<span class="muted" style="font-size:12px">Total en retard : <b>${money(rows.reduce((a,x)=>a+x.r,0))}</b></span></div>
+  <div class="table-wrap"><table><thead><tr><th>Élève</th><th>Classe</th>${cols.map(c=>`<th>${esc(c)}${E.find(e=>e.nom===c)?.date?`<br><small>${fdate(E.find(e=>e.nom===c).date)}</small>`:""}</th>`).join("")}<th>Total en retard</th><th></th></tr></thead><tbody>${rows.map(x=>{const by={};x.it.forEach(i=>by[i.nom]=i);return `<tr><td><b>${esc(sName(x.s))}</b></td><td>${esc(cls(x.s.classId)?.nom||"—")}</td>${cols.map(c=>`<td>${cell(by[c])}</td>`).join("")}<td>${x.r?`<b class="danger">${money(x.r)}</b>`:badge("À jour","ok")}</td><td><button class="secondary sm" data-act="pay" data-sid="${x.s.id}" title="Encaisser">💳</button></td></tr>`}).join("")||`<tr><td colspan="${cols.length+4}" style="text-align:center;padding:30px;color:#71839d">Aucun retard d'échéance 🎉</td></tr>`}</tbody></table></div>`}
  if(cur==="dep"){const rows=[...S.expenses].sort((a,b)=>(b.date||"").localeCompare(a.date||""));return h+`<div class="toolbar"><input class="search" data-srch placeholder="Rechercher..."></div>`+tableHTML("expenses",rows)}
  // soldes
  const c=UI.f.sc||"";let st=S.students.filter(active).filter(s=>!c||s.classId===c).map(s=>({s,d:due(s),p:paidScol(s)})).map(x=>({...x,r:Math.max(0,x.d-x.p)}));
@@ -624,20 +699,20 @@ A_pay=(d)=>{
  <div class="modal-actions"><button class="secondary" data-act="closeModal">Annuler</button><button class="primary" data-act="savePay">Enregistrer & reçu</button></div>`,true);
  $("#modal [name=studentId]").dataset.chg="payHint"};
 A_savePay=()=>{const f=form();const m=+f.montant;if(!stu(f.studentId)||!(m>0)){toast("Élève et montant obligatoires");return}
- const id=uid();S.payments.push({id,recu:nextRecu(),studentId:f.studentId,date:f.date||today(),montant:m,motif:f.motif,mode:f.mode,obs:f.obs});UI.f.lastPay=f.studentId;
+ const id=uid();S.payments.push({id,annee:S.settings.annee,recu:nextRecu(),studentId:f.studentId,date:f.date||today(),montant:m,motif:f.motif,mode:f.mode,obs:f.obs});UI.f.lastPay=f.studentId;
  log("💳",`Paiement ${money(m)} — ${sName(stu(f.studentId))}`);save();closeModal();render();showRecu(id)};
 function showRecu(id){const p=S.payments.find(x=>x.id===id);if(!p)return;const s=stu(p.studentId);
  const reste=s?Math.max(0,due(s)-paidScol(s)):0;
- const one=(t)=>`<div class="recu">${S.settings.logo?`<img class="logo" src="${S.settings.logo}" alt="" style="float:left">`:""}<h2>${esc(S.settings.nom)}</h2><div class="sub" style="text-align:center;color:#456080;font-size:12px">${esc(S.settings.sousTitre)} — ${esc(S.settings.adresse)}${S.settings.tel?" — Tél : "+esc(S.settings.tel):""}</div><div class="ttl" style="text-align:center;font-weight:800;background:#082f70;color:#fff;padding:7px;margin:12px 0">REÇU DE PAIEMENT N° ${esc(p.recu)} ${t}</div>
+ const one=(t)=>`<div class="recu">${S.settings.logo?`<img class="logo" src="${isrc(S.settings.logo)}" alt="" style="float:left">`:""}<h2>${esc(S.settings.nom)}</h2><div class="sub" style="text-align:center;color:#456080;font-size:12px">${esc(S.settings.sousTitre)} — ${esc(S.settings.adresse)}${S.settings.tel?" — Tél : "+esc(S.settings.tel):""}</div><div class="ttl" style="text-align:center;font-weight:800;background:#082f70;color:#fff;padding:7px;margin:12px 0">REÇU DE PAIEMENT N° ${esc(p.recu)} ${t}</div>
  <div class="row"><span>Date</span><b>${fdate(p.date)}</b></div><div class="row"><span>Reçu de</span><b>${esc(sName(s))}</b></div><div class="row"><span>Matricule / Classe</span><b>${esc(s?.matricule||"")} · ${esc(cls(s?.classId)?.nom||"")}</b></div><div class="row"><span>Motif</span><b>${esc(p.motif)}</b></div><div class="row"><span>Mode de paiement</span><b>${esc(p.mode||"")}</b></div>
  <div class="big">${money(p.montant)}</div><div style="text-align:center;font-style:italic;margin-bottom:10px">Arrêté le présent reçu à la somme de « ${enLettres(p.montant)} francs guinéens ».</div>
- ${MOTIFS_SCOL.includes(p.motif)?`<div class="row"><span>Reste à payer (scolarité)</span><b>${money(reste)}</b></div>`:""}
+ ${MOTIFS_SCOL.includes(p.motif)&&can("payments",0)?`<div class="row"><span>Reste à payer (scolarité)</span><b>${money(reste)}</b></div>`:""}
  <div class="sign" style="display:flex;justify-content:space-between;margin-top:26px;font-weight:700"><span>Le Parent</span><span style="text-align:center">Le Caissier / Cachet${seals()}</span></div></div>`;
  showDoc(one("— ORIGINAL")+`<div style="height:18px"></div>`+one("— DUPLICATA"))}
 
 function showFacture(sid){const s=stu(sid);if(!s)return;const c=cls(s.classId),pays=S.payments.filter(p=>p.studentId===sid).sort((a,b)=>(a.date||"").localeCompare(b.date||""));
  const d=due(s),p=paidScol(s),reste=Math.max(0,d-p),no=`FAC-${s.matricule}-${today().replace(/-/g,"")}`;
- showDoc(`<div class="recu" style="max-width:760px">${S.settings.logo?`<img class="logo" src="${S.settings.logo}" alt="" style="float:left">`:""}<h2>${esc(S.settings.nom)}</h2><div style="text-align:center;color:#456080;font-size:12px">${esc(S.settings.sousTitre)} — ${esc(S.settings.adresse)}${S.settings.tel?" — Tél : "+esc(S.settings.tel):""}</div>
+ showDoc(`<div class="recu" style="max-width:760px">${S.settings.logo?`<img class="logo" src="${isrc(S.settings.logo)}" alt="" style="float:left">`:""}<h2>${esc(S.settings.nom)}</h2><div style="text-align:center;color:#456080;font-size:12px">${esc(S.settings.sousTitre)} — ${esc(S.settings.adresse)}${S.settings.tel?" — Tél : "+esc(S.settings.tel):""}</div>
  <div style="text-align:center;font-weight:800;background:#082f70;color:#fff;padding:7px;margin:12px 0">FACTURE DE SCOLARITÉ N° ${esc(no)} — ANNÉE ${esc(S.settings.annee)}</div>
  <div class="row"><span>Date</span><b>${fdate(today())}</b></div><div class="row"><span>Élève</span><b>${esc(sName(s))} (${esc(s.matricule)})</b></div><div class="row"><span>Classe</span><b>${esc(c?.nom||"—")}</b></div><div class="row"><span>Parent / Tuteur</span><b>${esc(s.parent||"—")}</b></div>
  <table style="min-width:0;margin-top:14px;border:1px solid #082f70"><thead><tr><th>Désignation</th><th style="text-align:right">Montant</th></tr></thead><tbody><tr><td>Frais d'inscription</td><td style="text-align:right">${money(c?.inscription)}</td></tr><tr><td>Scolarité annuelle</td><td style="text-align:right">${money(c?.frais)}</td></tr><tr><td><b>TOTAL À PAYER</b></td><td style="text-align:right"><b>${money(d)}</b></td></tr></tbody></table>
@@ -647,7 +722,7 @@ function showFacture(sid){const s=stu(sid);if(!s)return;const c=cls(s.classId),p
  <div style="display:flex;justify-content:space-between;margin-top:26px;font-weight:700"><span>Le Parent</span><span style="text-align:center">La Direction / Cachet${seals()}</span></div></div>`)}
 /* --- Emploi du temps --- */
 function pEDT(){
- ensureClass("ec");if(!S.classes.length)return head("Emploi du temps")+noClass();
+ ensureClass("ec");if(!visClasses().length)return head("Emploi du temps")+noClass();
  const c=UI.f.ec;
  return head("Emploi du temps",`<button class="secondary" data-act="print">🖨 Imprimer</button>`)+`<div class="toolbar">${selClass("ec")}<span class="muted" style="font-size:12px">Cliquez sur une case pour l'affecter. Les conflits d'enseignant sont signalés.</span></div>
  <div class="table-wrap"><table class="edt"><thead><tr><th>Horaire</th>${DAYS.map(d=>`<th>${d}</th>`).join("")}</tr></thead><tbody>${SLOTS.map((sl,si)=>`<tr><th>${sl}</th>${DAYS.map((d,di)=>{const e=S.schedule[`${c}|${di}|${si}`];return `<td><button class="cell${e?" f":""}" data-act="slot" data-di="${di}" data-si="${si}">${e?`<b>${esc(subj(e.subjectId)?.name||"?")}</b><br><span class="muted">${esc(staffOf(e.teacherId)?.nom||"")}</span>`:"＋"}</button></td>`}).join("")}</tr>`).join("")}</tbody></table></div>`}
@@ -670,7 +745,7 @@ A_loan=()=>{const av=S.books.filter(b=>(+b.qte||0)-S.loans.filter(l=>l.bookId===
 A_saveLoan=()=>{const f=form();S.loans.push({id:uid(),bookId:f.bookId,studentId:f.studentId,date:f.date||today(),retour:""});log("📖",`Prêt : ${S.books.find(b=>b.id===f.bookId)?.titre}`);save();closeModal();render()};
 
 /* --- Rapports --- */
-function barRows(items,fmt=x=>x){const mx=Math.max(1,...items.map(i=>i[1]));return `<div class="cycles">${items.map(([l,v])=>`<div class="cycle wide"><b>${esc(l)}</b><div class="track"><div class="fill" style="width:${v/mx*100}%"></div></div><b>${fmt(v)}</b></div>`).join("")||'<p class="muted">Aucune donnée.</p>'}</div>`}
+function barRows(items,fmt=x=>x,fix){const mx=fix||Math.max(1,...items.map(i=>i[1]));return `<div class="cycles">${items.map(([l,v])=>`<div class="cycle wide"><b>${esc(l)}</b><div class="track"><div class="fill" style="width:${v/mx*100}%"></div></div><b>${fmt(v)}</b></div>`).join("")||'<p class="muted">Aucune donnée.</p>'}</div>`}
 function pRap(){
  const st=S.students.filter(active),t=totals(),term=UI.f.rterm||"T1";
  const M=["Jan","Fév","Mar","Avr","Mai","Juin","Juil","Août","Sep","Oct","Nov","Déc"];const per={};S.payments.forEach(p=>{const k=(p.date||"").slice(0,7);per[k]=(per[k]||0)+(+p.montant||0)});
@@ -692,11 +767,20 @@ function pRap(){
  <div class="panel"><h3>💸 Dépenses par catégorie</h3>${barRows(Object.entries(dep).sort((a,b)=>b[1]-a[1]),num)}</div></section>`}
 
 /* --- Paramètres --- */
+function closPanel(){const C2=S.settings.clos||{};
+ return `<div class="panel" style="margin-bottom:14px"><h3>🔒 Clôture des périodes</h3><p class="muted" style="font-size:13px;margin-top:0">Une fois un trimestre clôturé, les notes ne peuvent plus être modifiées par les enseignants ni par le Directeur : seul le Fondateur garde la main. Vous pouvez rouvrir un trimestre à tout moment.</p>
+ <div class="toolbar" style="margin:0">${["T1","T2","T3"].map(t=>`<div style="display:flex;gap:8px;align-items:center;border:1px solid var(--line);border-radius:12px;padding:8px 12px;background:#fff"><b>${TERMS[t]}</b> ${C2[t]?badge("Clôturé le "+fdate(C2[t]),"bad"):badge("Ouvert","ok")}<button class="secondary sm" data-act="closeTerm" data-t="${t}">${C2[t]?"🔓 Rouvrir":"🔒 Clôturer"}</button></div>`).join("")}</div></div>`}
+function echPanel(){const E=S.settings.ech||[],tot=E.reduce((a,e)=>a+(+e.pct||0),0);
+ return `<div class="panel" style="margin-bottom:14px"><h3>📆 Échéancier de scolarité</h3><p class="muted" style="font-size:13px;margin-top:0">Les frais de scolarité de chaque classe sont répartis en tranches (l'inscription est due d'emblée). Un paiement règle d'abord l'inscription, puis les tranches dans l'ordre.</p>
+ <div class="table-wrap"><table style="min-width:0"><thead><tr><th>Tranche</th><th>Date limite</th><th>% des frais</th><th></th></tr></thead><tbody>${E.map((e,i)=>`<tr><td><input class="search" style="width:100%" value="${esc(e.nom)}" data-chg="ech" data-i="${i}" data-f="nom"></td><td><input type="date" value="${esc(e.date||"")}" data-chg="ech" data-i="${i}" data-f="date"></td><td><input class="gin" type="number" min="0" max="100" value="${+e.pct||0}" data-chg="ech" data-i="${i}" data-f="pct"></td><td><button class="secondary sm danger" data-act="echDel" data-i="${i}">🗑</button></td></tr>`).join("")||`<tr><td colspan="4" class="muted" style="text-align:center;padding:16px">Aucune tranche : tout est dû immédiatement.</td></tr>`}</tbody></table></div>
+ <div class="toolbar"><button class="secondary" data-act="echAdd">＋ Tranche</button><button class="secondary" data-act="echDef">↺ 3 tranches (40 / 30 / 30)</button>${E.length?(tot===100?badge("Total 100 %","ok"):badge("Total "+tot+" % (doit faire 100)","bad")):""}</div></div>`}
 function pParam(){const s=S.settings;
  const F=(k,l,t="text")=>`<div><label>${l}</label><input data-chg="setting" data-k="${k}" type="${t}" value="${esc(s[k])}"></div>`;
  return head("Paramètres")+
- `<div class="panel" style="margin-bottom:14px"><h3>🏫 Établissement</h3><div style="display:flex;gap:14px;align-items:center;margin-bottom:14px">${s.logo?`<img class="logo" style="height:70px" src="${s.logo}">`:`<div class="crest" style="background:#eaf5ff">📚</div>`}<div><label>Logo de l'école (menu, bulletins, reçus)</label><div class="toolbar" style="margin:6px 0 0"><input type="file" accept="image/*" data-chg="logoPick">${s.logo?`<button class="secondary sm" data-act="logoClear">Retirer</button>`:""}</div></div></div><div class="grid2" style="display:grid">${F("nom","Nom de l'école")}${F("sousTitre","Dénomination complète")}${F("adresse","Adresse")}${F("devise","Devise")}${F("annee","Année scolaire")}${F("directeur","Nom du directeur (bulletins)")}${F("tel","Téléphone (reçus)","tel")}</div></div>
- <div class="panel" style="margin-bottom:14px"><h3>🖋 Cachet numérique & signature</h3><p class="muted" style="font-size:13px;margin-top:0">Envoyez une image (idéalement PNG à fond transparent) du cachet et de la signature du directeur. Ils s'impriment automatiquement sur les reçus, factures et bulletins.</p><div class="grid2" style="display:grid">${[["cachet","Cachet de l'école"],["signature","Signature du directeur"]].map(([k,l])=>`<div><label>${l}</label><div style="display:flex;gap:12px;align-items:center;margin-top:6px">${s[k]?`<img src="${s[k]}" style="max-height:80px;max-width:140px;object-fit:contain;border:1px dashed #c4d8ee;padding:4px;border-radius:8px">`:'<span class="muted" style="font-size:12px">Aucun</span>'}<div><input type="file" accept="image/*" data-chg="sealPick" data-k="${k}" style="border:0;padding:0;margin:0 0 6px;width:auto">${s[k]?`<button class="secondary sm" data-act="sealClear" data-k="${k}">Retirer</button>`:""}</div></div></div>`).join("")}</div></div>
+ `<div class="panel" style="margin-bottom:14px"><h3>🏫 Établissement</h3><div style="display:flex;gap:14px;align-items:center;margin-bottom:14px">${s.logo?`<img class="logo" style="height:70px" src="${isrc(s.logo)}">`:`<div class="crest" style="background:#eaf5ff">📚</div>`}<div><label>Logo de l'école (menu, bulletins, reçus)</label><div class="toolbar" style="margin:6px 0 0"><input type="file" accept="image/*" data-chg="logoPick">${s.logo?`<button class="secondary sm" data-act="logoClear">Retirer</button>`:""}</div></div></div><div class="grid2" style="display:grid">${F("nom","Nom de l'école")}${F("sousTitre","Dénomination complète")}${F("adresse","Adresse")}${F("devise","Devise")}${F("annee","Année scolaire")}${F("directeur","Nom du directeur (bulletins)")}${F("tel","Téléphone (reçus)","tel")}</div></div>
+ <div class="panel" style="margin-bottom:14px"><h3>🖋 Cachet numérique & signature</h3><p class="muted" style="font-size:13px;margin-top:0">Envoyez une image (idéalement PNG à fond transparent) du cachet et de la signature du directeur. Ils s'impriment automatiquement sur les reçus, factures et bulletins.</p><div class="grid2" style="display:grid">${[["cachet","Cachet de l'école"],["signature","Signature du directeur"]].map(([k,l])=>`<div><label>${l}</label><div style="display:flex;gap:12px;align-items:center;margin-top:6px">${s[k]?`<img src="${isrc(s[k])}" style="max-height:80px;max-width:140px;object-fit:contain;border:1px dashed #c4d8ee;padding:4px;border-radius:8px">`:'<span class="muted" style="font-size:12px">Aucun</span>'}<div><input type="file" accept="image/*" data-chg="sealPick" data-k="${k}" style="border:0;padding:0;margin:0 0 6px;width:auto">${s[k]?`<button class="secondary sm" data-act="sealClear" data-k="${k}">Retirer</button>`:""}</div></div></div>`).join("")}</div></div>
+ ${closPanel()}
+ ${echPanel()}
  <div class="panel" style="margin-bottom:14px"><h3>🅰️ Notes & matières</h3><div class="toolbar" style="margin-top:0"><label>Poids note de classe <input class="gin" type="number" min="0" step="0.5" value="${s.wClasse}" data-chg="setting" data-k="wClasse"></label><label>Poids composition <input class="gin" type="number" min="0" step="0.5" value="${s.wCompo}" data-chg="setting" data-k="wCompo"></label></div>
  <div class="table-wrap"><table style="min-width:0"><thead><tr><th>Matière</th><th>Coefficient</th><th></th></tr></thead><tbody>${S.subjects.map(x=>`<tr><td><input class="search" style="width:100%" value="${esc(x.name)}" data-chg="subjName" data-id="${x.id}"></td><td><input class="gin" type="number" min="1" value="${x.coef}" data-chg="subjCoef" data-id="${x.id}"></td><td><button class="secondary sm danger" data-act="delSubj" data-id="${x.id}">🗑</button></td></tr>`).join("")}</tbody></table></div><div class="toolbar"><button class="secondary" data-act="addSubj">＋ Ajouter une matière</button></div></div>
  <div class="panel" style="margin-bottom:14px"><h3>👥 Comptes et autorisations</h3><p class="muted" style="font-size:13px">Le Fondateur crée les accès du Directeur, du Comptable, du Secrétariat et des Enseignants. Chaque compte possède son identifiant et son mot de passe.</p><div class="grid2"><div><label>Nom complet</label><input id="newAccName" placeholder="Nom et prénom"></div><div><label>Adresse e-mail</label><input id="newAccUser" type="email" placeholder="utilisateur@exemple.com"></div><div><label>Profil</label><select id="newAccRole"><option value="director">Directeur</option><option value="accountant">Comptable</option><option value="secretary">Secrétariat</option><option value="teacher">Enseignant</option></select></div><div><label>Mot de passe (8 caractères minimum)</label><input id="newAccPass" type="password" placeholder="Mot de passe initial"></div></div><div class="notice">Pour créer un accès réel, le Fondateur doit créer l'utilisateur dans Firebase Authentication, puis son profil dans Firestore (collection users, identifiant = UID, champs name, email, role, schoolId = gsp-divine-grace). La création directe depuis le navigateur est volontairement désactivée pour empêcher l'attribution frauduleuse du rôle Fondateur.</div><div class="table-wrap"><table style="min-width:0"><thead><tr><th>Utilisateur</th><th>E-mail</th><th>Profil</th><th></th></tr></thead><tbody>${(S.accounts||[]).map(a=>`<tr><td><b>${esc(a.name)}</b></td><td>${esc(a.username)}</td><td>${esc(ROLE_NAMES[a.role]||a.role)}</td><td>${a.role==="founder"?badge("Principal","ok"):`<button class="secondary sm danger" data-act="deleteAccount" data-id="${a.id}">Révoquer</button>`}</td></tr>`).join("")}</tbody></table></div></div>
@@ -734,7 +818,7 @@ function docBlank(k){
  }else if(k==="recu"){
   html=docFrame("REÇU DE SCOLARITÉ VIERGE",`<h3>N° : REC-________________________</h3>${["Reçu de","Parent / Tuteur","Classe","Matricule","Désignation / Motif","Montant en chiffres (GNF)","Montant en lettres","Mode de paiement"].map(line).join("")}<p>☐ Espèces &nbsp; ☐ Orange Money &nbsp; ☐ Virement &nbsp; ☐ Chèque</p><p class="doc-date">Fait à N’Zérékoré, le ____ / ____ / ______</p><div class="doc-sign-row"><span>Le Comptable</span><span>Cachet et signature</span></div>`);
  }else if(k==="carte"){
-  html=`<article class="student-card-print pvc-card"><div class="pvc-top"><img src="logo-gsp.jpg" alt="Logo GSP"><div class="pvc-school"><strong>${esc(S.settings.nom||"Groupe Scolaire Divine Grâce de N’Zérékoré")}</strong><b>GSP DIVINE GRÂCE</b><small>Enseignement – Discipline – Excellence</small></div><div class="pvc-school-photo"></div></div><div class="pvc-title">CARTE SCOLAIRE</div><div class="pvc-year">Année scolaire : __________________</div><div class="pvc-content"><div class="pvc-student-photo"><span>PHOTO</span></div><div class="pvc-details">${["Nom","Prénom(s)","Classe","Matricule","Date de naissance","Sexe"].map(x=>`<p><b>${x} :</b><strong>________________</strong></p>`).join("")}</div><div class="pvc-qr"><div class="qr-blank">QR</div><small>Code à générer</small></div></div><div class="pvc-barcode">________________</div><div class="pvc-seal">GS/D.G<small>N’ZÉRÉKORÉ</small></div><div class="pvc-bottom"><span>GSP DIVINE GRÂCE</span><span>${esc(S.settings.tel||"+224 627 54 19 25")}</span></div></article>`;
+  html=`<article class="student-card-print pvc-card"><div class="pvc-top"><img src="logo-gsp.jpg" alt="Logo GSP"><div class="pvc-school"><strong>${esc(S.settings.nom||"Groupe Scolaire Divine Grâce de N’Zérékoré")}</strong><b>GSP DIVINE GRÂCE</b></div><div class="pvc-school-photo"></div></div><div class="pvc-title">CARTE SCOLAIRE</div><div class="pvc-year">Année scolaire : __________________</div><div class="pvc-content"><div class="pvc-student-photo"><span>PHOTO</span></div><div class="pvc-details">${["Nom","Prénom(s)","Classe","Matricule","Naissance","Sexe"].map(x=>`<p><b>${x} :</b><strong>________________</strong></p>`).join("")}</div><div class="pvc-qr"><div class="qr-blank">QR</div><small>Code à générer</small></div></div><div class="pvc-seal">GS/D.G<small>N’ZÉRÉKORÉ</small></div><div class="pvc-bottom"><span>Enseignement – Discipline – Excellence</span><span>${esc(S.settings.tel||"+224 627 54 19 25")}</span></div></article>`;
  }else if(k==="emploi"){
   html=docFrame("EMPLOI DU TEMPS VIERGE",`<p>Classe : __________________________ Année : __________________</p><table class="doc-table"><tr><th>Heure</th><th>Lundi</th><th>Mardi</th><th>Mercredi</th><th>Jeudi</th><th>Vendredi</th><th>Samedi</th></tr>${["07h30 – 08h30","08h30 – 09h30","09h30 – 10h30","10h30 – 11h00","11h00 – 12h00","12h00 – 13h00","14h00 – 15h00"].map(t=>`<tr><td>${t}</td>${Array.from({length:6},()=>"<td style='height:38px'>&nbsp;</td>").join("")}</tr>`).join("")}</table><div class="doc-sign-row"><span>Le Professeur principal</span><span>Le Directeur</span></div>`);
  }else if(k==="liste"){
@@ -781,8 +865,8 @@ function docOpen(k){
 }
 function docBuild(k){
  const f=form(),s=stu(f.studentId),c=cls(f.classId||s?.classId),date=f.date||today(),logo='';
- const sign=S.settings.signature?`<img class="doc-sign" src="${S.settings.signature}">`:"";
- const seal=S.settings.cachet?`<img class="doc-seal" src="${S.settings.cachet}">`:'<div class="doc-stamp">GS/D.G</div>';
+ const sign=S.settings.signature?`<img class="doc-sign" src="${isrc(S.settings.signature)}">`:"";
+ const seal=S.settings.cachet?`<img class="doc-seal" src="${isrc(S.settings.cachet)}">`:'<div class="doc-stamp">GS/D.G</div>';
  let html="";
  if(k==="inscription"){
   html=docFrame("FICHE D’INSCRIPTION",`<h3>Année scolaire : ${esc(f.objet||S.settings.annee)}</h3><h4>Informations de l’élève</h4><div class="doc-fields">${["Nom","Prénoms","Date de naissance","Lieu de naissance","Sexe","Classe demandée","Matricule"].map(x=>`<p><b>${x} :</b> __________________________________________</p>`).join("")}</div><h4>Informations du parent / tuteur</h4><p>Nom et prénom : __________________________________________</p><p>Contact : _________________________________________________</p><p>Adresse : _________________________________________________</p><p class="doc-date">Fait à N’Zérékoré, le ${fdate(date)}</p><div class="doc-sign-row"><span>Le Parent / Tuteur</span><span>Le Directeur</span></div>`);
@@ -791,8 +875,8 @@ function docBuild(k){
  }else if(k==="recu"){
   html=docFrame("REÇU DE SCOLARITÉ",`<h3>N° : REC-${date.replace(/-/g,"")}-${String(Date.now()).slice(-5)}</h3><p>Reçu de : <b>${esc(s?sName(s):"")}</b></p><p>Parent / Tuteur : <b>${esc(s?.parent||"")}</b></p><p>Classe : <b>${esc(c?.nom||"")}</b></p><table class="doc-table"><tr><th>Désignation</th><th>Montant (GNF)</th></tr><tr><td>${esc(f.motif||"Frais de scolarité")}</td><td>${num(+f.montant||0)}</td></tr><tr><th>Total payé</th><th>${num(+f.montant||0)} GNF</th></tr></table><p>Mode de paiement : ${esc(f.mode||"Espèces")}</p><p class="doc-date">Fait à N’Zérékoré, le ${fdate(date)}</p><div class="doc-sign-row"><span>Le Comptable ${sign}</span><span>${seal}</span></div>`);
  }else if(k==="carte"){
-  const qrPayload=JSON.stringify({etablissement:S.settings.nom||"GSP Divine Grâce",matricule:s?.matricule||"",nom:s?.nom||"",prenoms:s?.prenoms||"",classe:c?.nom||"",annee:S.settings.annee||""});
-  html=`<article class="student-card-print pvc-card"><div class="pvc-top"><img src="logo-gsp.jpg" alt="Logo GSP"><div class="pvc-school"><strong>Groupe Scolaire Divine Grâce de N’Zérékoré</strong><b>GSP DIVINE GRÂCE</b><small>Enseignement – Discipline – Excellence</small></div><div class="pvc-school-photo"></div></div><div class="pvc-title">CARTE SCOLAIRE</div><div class="pvc-year">Année scolaire : ${esc(S.settings.annee||"2026 - 2027")}</div><div class="pvc-content"><div class="pvc-student-photo">${s?.photo?`<img src="${s.photo}" alt="Photo de ${esc(sName(s))}">`:"<span>PHOTO</span>"}</div><div class="pvc-details"><p><b>Nom :</b><strong>${esc(s?.nom||"")}</strong></p><p><b>Prénom(s) :</b><strong>${esc(s?.prenoms||"")}</strong></p><p><b>Classe :</b><strong>${esc(c?.nom||"")}</strong></p><p><b>Matricule :</b><strong>${esc(s?.matricule||"")}</strong></p><p><b>Date de naissance :</b><strong>${esc(s?.naissance||"")}</strong></p><p><b>Sexe :</b><strong>${esc(s?.sexe==="F"?"Féminin":s?.sexe==="M"?"Masculin":"—")}</strong></p></div><div class="pvc-qr"><div id="studentQr"></div><small>Scanner pour vérifier</small></div></div><div class="pvc-barcode" aria-label="Code matricule">${esc(s?.matricule||"")}</div><div class="pvc-seal">${S.settings.cachet?`<img src="${S.settings.cachet}" alt="Cachet">`:"GS/D.G"}<small>N’ZÉRÉKORÉ</small></div><div class="pvc-bottom"><span>GSP DIVINE GRÂCE</span><span>${esc(S.settings.tel||"+224 627 54 19 25")}</span></div><script type="application/json" id="studentQrData">${qrPayload.replace(/</g,"\\u003c")}<\/script></article>`;
+  const asc=x=>String(x||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[\u2013\u2014]/g,"-").replace(/[|\n]/g," ").replace(/[^\x20-\x7e]/g,"");const qrPayload=["GSPDG",asc(s?.matricule),asc(sName(s)),asc(c?.nom),asc(S.settings.annee)].join("|");
+  html=`<article class="student-card-print pvc-card"><div class="pvc-top"><img src="logo-gsp.jpg" alt="Logo GSP"><div class="pvc-school"><strong>Groupe Scolaire Divine Grâce de N’Zérékoré</strong><b>GSP DIVINE GRÂCE</b></div><div class="pvc-school-photo"></div></div><div class="pvc-title">CARTE SCOLAIRE</div><div class="pvc-year">Année scolaire : ${esc(S.settings.annee||"2026–2027")}</div><div class="pvc-content"><div class="pvc-student-photo">${isrc(s?.photo)?`<img src="${isrc(s.photo)}" alt="Photo de ${esc(sName(s))}">`:"<span>PHOTO</span>"}</div><div class="pvc-details"><p><b>Nom :</b><strong>${esc(s?.nom||"")}</strong></p><p><b>Prénom(s) :</b><strong>${esc(s?.prenoms||"")}</strong></p><p><b>Classe :</b><strong>${esc(c?.nom||"")}</strong></p><p><b>Matricule :</b><strong>${esc(s?.matricule||"")}</strong></p><p><b>Naissance :</b><strong>${s?.naissance?fdate(s.naissance):"—"}</strong></p><p><b>Sexe :</b><strong>${s?.sexe==="F"?"Féminin":s?.sexe==="M"?"Masculin":"—"}</strong></p></div><div class="pvc-qr">${qrSvg(qrPayload)}<small>Scanner pour vérifier</small></div></div><div class="pvc-seal">${isrc(S.settings.cachet)?`<img src="${isrc(S.settings.cachet)}" alt="Cachet">`:"GS/D.G"}<small>N’ZÉRÉKORÉ</small></div><div class="pvc-bottom"><span>Enseignement – Discipline – Excellence</span><span>${esc(S.settings.tel||"+224 627 54 19 25")}</span></div></article>`;
  }else if(k==="certificat"){
   html=docFrame("CERTIFICAT DE SCOLARITÉ",`<p style="text-align:center;margin:45px 0 25px">Le Directeur du ${esc(S.settings.nom)} certifie que :</p><p>Nom : <b>${esc(s?.nom||"")}</b></p><p>Prénom(s) : <b>${esc(s?.prenoms||"")}</b></p><p>Né(e) le : <b>${esc(s?.naissance||"")}</b> à : <b>${esc(s?.lieuNaissance||"N’Zérékoré")}</b></p><p>est régulièrement inscrit(e) dans notre établissement en classe de : <b>${esc(c?.nom||"")}</b> pour l’année scolaire ${esc(S.settings.annee)}.</p><p class="doc-date">Fait à N’Zérékoré, le ${fdate(date)}</p><div class="doc-sign-row"><span>${seal}</span><span>Le Directeur ${sign}</span></div>`);
  }else if(k==="liste"){
@@ -806,20 +890,15 @@ function docBuild(k){
   html=students.map(one).join('<div class="page-break"></div>');
  }
  closeModal();showDoc(html);
- if(k==="carte"){
-  const q=$("#studentQr"),data=$("#studentQrData")?.textContent||"";
-  if(q&&window.QRCode){new QRCode(q,{text:data,width:104,height:104,colorDark:"#071b45",colorLight:"#ffffff",correctLevel:QRCode.CorrectLevel.M});}
-  else if(q){q.innerHTML='<span class="qr-fallback">QR indisponible<br>Connexion Internet requise</span>';}
- }
 }
 
 const PAGES={dashboard:pDash,"Élèves":()=>pCrud("students"),"Personnel":()=>pCrud("staff"),"Classes & Niveaux":()=>pCrud("classes"),"Inscriptions":pInscr,"Notes & Bulletins":pNotes,"Présences":pPres,"Comptabilité":pCompta,"Emploi du temps":pEDT,"Discipline":()=>pCrud("discipline"),"Bibliothèque":pBiblio,"Rapports":pRap,"Documents à imprimer":pDocs,"Paramètres":pParam};
 let activeUser=null,authMode="login";
 const ROLE_PAGES={
- founder:Object.keys({dashboard:1,"Élèves":1,"Personnel":1,"Classes & Niveaux":1,"Inscriptions":1,"Notes & Bulletins":1,"Présences":1,"Comptabilité":1,"Emploi du temps":1,"Discipline":1,"Bibliothèque":1,"Rapports":1,"Documents à imprimer":1,"Paramètres":1}),
- director:["dashboard","Élèves","Personnel","Classes & Niveaux","Inscriptions","Notes & Bulletins","Présences","Emploi du temps","Discipline","Bibliothèque","Rapports","Documents à imprimer"],
- accountant:["dashboard","Comptabilité","Rapports","Documents à imprimer"],
- secretary:["dashboard","Élèves","Classes & Niveaux","Inscriptions","Présences","Rapports","Documents à imprimer"],
+ founder:Object.keys({dashboard:1,"Élèves":1,"Personnel":1,"Classes & Niveaux":1,"Inscriptions":1,"Notes & Bulletins":1,"Présences":1,"Comptabilité":1,"Paie":1,"Communication":1,"Emploi du temps":1,"Discipline":1,"Bibliothèque":1,"Rapports":1,"Documents à imprimer":1,"Paramètres":1}),
+ director:["dashboard","Élèves","Personnel","Classes & Niveaux","Inscriptions","Notes & Bulletins","Présences","Communication","Emploi du temps","Discipline","Bibliothèque","Rapports","Documents à imprimer"],
+ accountant:["dashboard","Comptabilité","Paie","Communication","Rapports","Documents à imprimer"],
+ secretary:["dashboard","Élèves","Classes & Niveaux","Inscriptions","Présences","Communication","Rapports","Documents à imprimer"],
  teacher:["dashboard","Notes & Bulletins","Présences","Emploi du temps"]
 };
 const ROLE_NAMES={founder:"Fondateur / Administrateur",director:"Directeur",accountant:"Comptable",secretary:"Secrétariat",teacher:"Enseignant"};
@@ -832,21 +911,21 @@ async function authSubmit(){
   if(!fbAuth||!fbDb)throw new Error("Firebase indisponible. Vérifiez Internet et la configuration.");
   const cred=await fbAuth.signInWithEmailAndPassword(email,pw);
   const p=await fbDb.collection("users").doc(cred.user.uid).get();
-  if(!p.exists||p.data().schoolId!=="gsp-divine-grace"){await fbAuth.signOut();throw new Error("Profil scolaire absent. L'administrateur doit créer votre profil dans Firebase Console.");}
-  activeUser={id:cred.user.uid,name:p.data().name||email,username:email,email,role:p.data().role||"teacher"};
+  if(!p.exists||p.data().schoolId!=="gsp-divine-grace"){const _u=cred.user.uid;await fbAuth.signOut();throw new Error(p.exists?"Profil trouvé mais le champ schoolId doit valoir exactement : gsp-divine-grace":"Profil scolaire absent. Dans Firestore, créez users/"+_u+" (ID du document = cet UID exact, à copier-coller) avec name, email, role, schoolId.");}
+  activeUser={id:cred.user.uid,name:p.data().name||email,username:email,email,role:p.data().role||"teacher",staffId:p.data().staffId||""};
   await cloudPull();authDone();
  }catch(e){$("#authError").textContent=e.code==="auth/invalid-credential"?"E-mail ou mot de passe incorrect.":e.message;console.error(e)}
 }
 function authDone(){$("#auth").style.display="none";$(".profile").innerHTML=`<div class="avatar">${esc((activeUser.name||"U").slice(0,2).toUpperCase())}</div><span>${esc(activeUser.name)}<br><small style="color:#71839d;font-weight:500">${esc(ROLE_NAMES[activeUser.role]||"")}</small></span> <button class="secondary sm" data-act="logout">Quitter</button>`;document.querySelectorAll("#nav .nav").forEach(b=>b.style.display=allowed(b.dataset.page)?"flex":"none");if(!allowed(cur))cur="dashboard";render()}
-function logout(){if(fbAuth)fbAuth.signOut().catch(()=>{});if(cloudUnsub){cloudUnsub();cloudUnsub=null}activeUser=null;$(".profile").innerHTML='<div class="avatar">GSP</div><span>Déconnecté</span>';authShow("login")}
+function logout(){if(fbAuth)fbAuth.signOut().catch(()=>{});if(cloudUnsub){cloudUnsub();cloudUnsub=null}activeUser=null;try{localStorage.removeItem(KEY);localStorage.removeItem(BKEY)}catch(e){}S=fresh();base={};$("#view").innerHTML="";$("#printDoc").style.display="none";closeModal();$(".profile").innerHTML='<div class="avatar">GSP</div><span>Déconnecté</span>';authShow("login")}
 let cur="dashboard",AFTER=null;
-function render(){if(activeUser&&!allowed(cur))cur="dashboard";AFTER=null;const y=window.scrollY;$("#view").innerHTML=PAGES[cur]();AFTER&&AFTER();window.scrollTo(0,y);
- $("#sbName").textContent=S.settings.nom;document.querySelector(".crest").innerHTML=S.settings.logo?`<img src="${S.settings.logo}" alt="">`:"📚";$("#sbLoc").innerHTML="📍 "+esc(S.settings.adresse).replace(" · ","<br>🇬🇳 ");$("#sbFoot").innerHTML="✨ "+esc(S.settings.devise)+"<br>Année scolaire "+esc(S.settings.annee)+"<br>";$("#topYear").textContent="Année scolaire : "+S.settings.annee;document.title=S.settings.nom+" — Gestion scolaire"}
+function render(){try{sessionStorage.setItem("gsp-ui",JSON.stringify({t:UI.tab,f:UI.f}))}catch(e){}if(activeUser&&!allowed(cur))cur="dashboard";AFTER=null;const y=window.scrollY;$("#view").innerHTML=PAGES[cur]();AFTER&&AFTER();window.scrollTo(0,y);
+ $("#sbName").textContent=S.settings.nom;document.querySelector(".crest").innerHTML=S.settings.logo?`<img src="${isrc(S.settings.logo)}" alt="">`:"📚";$("#sbLoc").innerHTML="📍 "+esc(S.settings.adresse).replace(" · ","<br>🇬🇳 ");$("#sbFoot").innerHTML="✨ "+esc(S.settings.devise)+"<br>Année scolaire "+esc(S.settings.annee)+"<br>";$("#topYear").textContent="Année scolaire : "+S.settings.annee;document.title=S.settings.nom+" — Gestion scolaire"}
 function go(p){if(!allowed(p)){toast("Accès non autorisé pour ce profil");return}if(!PAGES[p])p="dashboard";cur=p;$("#sidebar").classList.remove("open");document.querySelectorAll(".nav").forEach(b=>b.classList.toggle("active",b.dataset.page===p));history.replaceState(null,"",p==="dashboard"?location.pathname+location.search:"#"+encodeURIComponent(p));render();window.scrollTo(0,0)}
 
 /* ============ Actions ============ */
 const A={
- logout:()=>logout(),
+ logout:()=>{if(pendCount()>0&&!confirm("Des saisies ne sont pas encore envoyées au serveur : si vous quittez maintenant, elles seront perdues. Quitter quand même ?"))return;logout()},
  addAccount:()=>toast("Créez les utilisateurs dans Firebase Console selon le guide fourni."),
  deleteAccount:d=>{if(activeUser?.role!=="founder"){toast("Réservé au Fondateur");return}const a=S.accounts.find(x=>x.id===d.id);if(a&&a.role!=="founder"&&confirm("Révoquer définitivement cet accès ?")){S.accounts=S.accounts.filter(x=>x.id!==d.id);saveNow();render()}},
  tab:d=>{UI.tab[d.k]=d.v;render()},
@@ -857,11 +936,13 @@ const A={
  saveForm:d=>saveForm(),
  csv:d=>csv(d.k),
  enrol:d=>A_enrol(d),saveEnrol:d=>A_saveEnrol(d),bulletins:()=>A_bulletins(),
- mark:d=>{const k=attKey();S.attendance[k]=S.attendance[k]||{};if(S.attendance[k][d.sid]===d.v)delete S.attendance[k][d.sid];else S.attendance[k][d.sid]=d.v;save();render()},
- allP:()=>{const k=attKey();S.attendance[k]=S.attendance[k]||{};S.students.filter(s=>s.classId===UI.f.pc&&active(s)).forEach(s=>{if(!S.attendance[k][s.id])S.attendance[k][s.id]="P"});log("☑️",`Présences enregistrées : ${cls(UI.f.pc)?.nom}`);save();render()},
+ mark:d=>{if(!canAtt(UI.f.pc)){toast("Cette classe n'est pas la vôtre");return}
+  const k=attKey();S.attendance[k]=S.attendance[k]||{};if(S.attendance[k][d.sid]===d.v)delete S.attendance[k][d.sid];else S.attendance[k][d.sid]=d.v;save();render()},
+ allP:()=>{if(!canAtt(UI.f.pc)){toast("Cette classe n'est pas la vôtre");return}
+  const k=attKey();S.attendance[k]=S.attendance[k]||{};S.students.filter(s=>s.classId===UI.f.pc&&active(s)).forEach(s=>{if(!S.attendance[k][s.id])S.attendance[k][s.id]="P"});log("☑️",`Présences enregistrées : ${cls(UI.f.pc)?.nom}`);save();render()},
  facture:d=>showFacture(d.sid),sealClear:d=>{delete S.settings[d.k];save();render()},
  pay:d=>A_pay(d),savePay:()=>A_savePay(),recu:d=>showRecu(d.id),
- delPay:d=>{if(confirm("Supprimer ce paiement ?")){S.payments=S.payments.filter(p=>p.id!==d.id);save();render()}},
+ delPay:d=>{const dp=S.payments.find(x=>x.id===d.id);if(dp&&confirm("Supprimer ce paiement ?")){log("🗑",`Paiement supprimé : ${dp.recu} (${money(dp.montant)}) — ${sName(stu(dp.studentId))}`);S.payments=S.payments.filter(p=>p.id!==d.id);save();render()}},
  csvPay:()=>dl("paiements.csv",toCSV([["Reçu","Date","Élève","Classe","Motif","Mode","Montant"],...S.payments.map(p=>[p.recu,p.date,sName(stu(p.studentId)),cls(stu(p.studentId)?.classId)?.nom||"",p.motif,p.mode,p.montant])])),
  slot:d=>A_slot(d),saveSlot:d=>A_saveSlot(d),
  loan:()=>A_loan(),saveLoan:()=>A_saveLoan(),
@@ -873,15 +954,17 @@ const A={
  setPin:()=>{const v=$("#pinIn").value.trim();if(v&&v.length<4){toast("4 caractères minimum");return}S.settings.pin=v?hash(v):"";saveNow();toast(v?"Code enregistré":"Verrouillage désactivé");render()},
  lock:()=>{if(!S.settings.pin){toast("Définissez d'abord un code dans Paramètres");return}sessionStorage.removeItem("gsp-ok");showLock()},
  backup:()=>dl(`sauvegarde-gsp-divine-grace-${today()}.json`,JSON.stringify(S),"application/json"),
- demo:()=>{if((S.students.length||S.classes.length)&&!confirm("Cela remplace toutes les données actuelles par des données de démonstration. Continuer ?"))return;S=demoData();saveNow();toast("Données de démonstration chargées");go("dashboard")},
- reset:()=>{if(confirm("Effacer TOUTES les données de l'application ? Cette action est irréversible.")&&confirm("Dernière confirmation : tout supprimer ?")){const p=S.settings;S=fresh();S.settings=p;saveNow();toast("Données effacées");go("dashboard")}}
+ demo:()=>{if(S.students.length||S.classes.length){if(prompt("Cela REMPLACE toutes les données actuelles (supprimées aussi sur le cloud, sur tous les appareils) par des données fictives. Une sauvegarde sera téléchargée. Tapez SUPPRIMER pour continuer.")!=="SUPPRIMER")return;A.backup()}S=demoData();saveNow();toast("Données de démonstration chargées");go("dashboard")},
+ reset:()=>{if(prompt("Effacer TOUTES les données (sur tous les appareils) ? Une sauvegarde sera téléchargée avant. Tapez SUPPRIMER pour confirmer.")==="SUPPRIMER"){A.backup();const p=S.settings;S=fresh();S.settings=p;saveNow();toast("Données effacées");go("dashboard")}}
 };
 const C={
  uif:(v,d)=>{UI.f[d.k]=v;render()},
  setting:(v,d)=>{S.settings[d.k]=["wClasse","wCompo"].includes(d.k)?Math.max(0,+v||0):v;save();toast("Enregistré");if(!["wClasse","wCompo"].includes(d.k))render()},
  subjName:(v,d)=>{const x=subj(d.id);if(x){x.name=v.trim()||x.name;save()}},
  subjCoef:(v,d)=>{const x=subj(d.id);if(x){x.coef=Math.max(1,+v||1);save()}},
- grade:(v,d,el)=>{const t=UI.f.term==="A"?"T1":(UI.f.term||"T1");let n=v===""?undefined:+String(v).replace(",",".");
+ grade:(v,d,el)=>{if(!canGrade(UI.f.nb,UI.f.sub)){toast("Vous ne pouvez saisir que les notes de vos classes et matières");render();return}
+  if(gradeLocked(UI.f.term==="A"?"T1":(UI.f.term||"T1"))){toast("Trimestre clôturé : notes verrouillées");render();return}
+  const t=UI.f.term==="A"?"T1":(UI.f.term||"T1");let n=v===""?undefined:+String(v).replace(",",".");
   if(n!==undefined&&(isNaN(n)||n<0||n>20)){toast("Note invalide (0 à 20)");el.value="";n=undefined}
   S.grades[t]=S.grades[t]||{};const g=(S.grades[t][d.sid]=S.grades[t][d.sid]||{})[UI.f.sub]=(S.grades[t][d.sid][UI.f.sub]||{});
   if(n===undefined)delete g[d.f];else g[d.f]=n;save();refreshGrades()},
@@ -889,7 +972,7 @@ const C={
  sealPick:(v,d,el)=>{const f=el.files[0];if(!f)return;resizeImg(f,d.k==='cachet'?400:500,true,u=>{S.settings[d.k]=u;saveNow();toast('Enregistré');render()})},
  logoPick:(v,d,el)=>{const f=el.files[0];if(!f)return;resizeImg(f,320,true,u=>{S.settings.logo=u;saveNow();toast("Logo enregistré");render()})},
  payHint:(v)=>{const h=$("#hint");if(h)h.innerHTML=soldeHint(v)},
- restore:(v,d,el)=>{const f=el.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const x=JSON.parse(r.result);if(!x||typeof x!=="object"||!Array.isArray(x.students)||!Array.isArray(x.classes))throw 0;if(!confirm("Remplacer toutes les données actuelles par cette sauvegarde ?"))return;S=Object.assign(fresh(),x);S.settings=Object.assign(structuredClone(DEF.settings),x.settings||{});saveNow();toast("Sauvegarde restaurée");go("dashboard")}catch(e){toast("Fichier de sauvegarde invalide")}};r.readAsText(f)}
+ restore:(v,d,el)=>{const f=el.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const x=JSON.parse(r.result);if(!x||typeof x!=="object"||!Array.isArray(x.students)||!Array.isArray(x.classes))throw 0;if(!confirm("Remplacer toutes les données actuelles par cette sauvegarde ? L'état actuel sera d'abord téléchargé en sauvegarde."))return;A.backup();const sq=S.seq||{};S=Object.assign(fresh(),x);S.seq={mat:Math.max(+sq.mat||0,+x.seq?.mat||0),recu:Math.max(+sq.recu||0,+x.seq?.recu||0)};S.settings=Object.assign(structuredClone(DEF.settings),x.settings||{});saveNow();toast("Sauvegarde restaurée");go("dashboard")}catch(e){toast("Fichier de sauvegarde invalide")}};r.readAsText(f)}
 };
 /* CRUD générique */
 let FORM=null;
@@ -904,20 +987,20 @@ function saveForm(){const {k,id}=FORM,c=CFG[k],f=form();
  const rec=id?S[c.coll].find(x=>x.id===id):{id:uid()};
  c.fields.forEach(fl=>{let v=f[fl.k];if(fl.t==="number")v=v===""?"":+v;else if(typeof v==="string")v=v.trim();rec[fl.k]=v});
  if(k==="students")rec.nom=rec.nom.toUpperCase();
- if(!id){c.init&&c.init(rec);S[c.coll].push(rec)}
+ if(!id){c.init&&c.init(rec);if(k==="expenses")rec.annee=S.settings.annee;S[c.coll].push(rec)}
  const lbl=rec.nom||rec.titre||rec.libelle||"";log({students:"👤",staff:"👨‍🏫",classes:"🎓",discipline:"🛡️",books:"📖",expenses:"💸"}[k],`${id?"Modification":"Ajout"} (${c.label}) : ${lbl||sName(stu(rec.studentId))}`);
  save();closeModal();render()}
 function delRec(k,id){const c=CFG[k];
  if(k==="classes"&&S.students.some(s=>s.classId===id)){toast("Cette classe contient des élèves : déplacez-les d'abord");return}
  if(k==="staff"&&S.classes.some(x=>x.titulaire===id)){toast("Cet enseignant est titulaire d'une classe");return}
  if(!confirm("Supprimer cet enregistrement ?"))return;
- if(k==="students"){const n=S.payments.filter(p=>p.studentId===id).length;if(n&&!confirm(`Cet élève a ${n} paiement(s). Les supprimer aussi ? (Annuler = ne rien supprimer)`))return;
+ if(k==="students"){const n=S.payments.filter(p=>p.studentId===id).length;if(n&&activeUser.role!=="founder"){toast("Élève avec paiements : suppression réservée au Fondateur (utilisez plutôt le statut Transféré / Abandon)");return}if(n&&!confirm(`Cet élève a ${n} paiement(s). Les supprimer aussi ? (Annuler = ne rien supprimer)`))return;
   S.payments=S.payments.filter(p=>p.studentId!==id);S.discipline=S.discipline.filter(x=>x.studentId!==id);S.loans=S.loans.filter(x=>x.studentId!==id);S.enrol=S.enrol.filter(x=>x.studentId!==id);
   Object.values(S.grades).forEach(t=>delete t[id]);Object.values(S.attendance).forEach(a=>delete a[id])}
  if(k==="staff"){Object.values(S.schedule).forEach(v=>{if(v.teacherId===id)v.teacherId=""})}
  if(k==="classes"){Object.keys(S.schedule).forEach(x=>{if(x.startsWith(id+"|"))delete S.schedule[x]})}
  if(k==="books"){S.loans=S.loans.filter(l=>l.bookId!==id)}
- S[c.coll]=S[c.coll].filter(x=>x.id!==id);save();render()}
+ {const g=S[c.coll].find(x=>x.id===id);log("🗑",`Suppression (${c.label}) : ${g?(g.nom||g.titre||g.libelle||sName(stu(g.studentId))):id}`)}S[c.coll]=S[c.coll].filter(x=>x.id!==id);save();render()}
 /* Export */
 function toCSV(rows){return "﻿"+rows.map(r=>r.map(v=>`"${String(v??"").replace(/"/g,'""')}"`).join(";")).join("\r\n")}
 function dl(name,txt,type="text/csv"){const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([txt],{type:type+";charset=utf-8"}));a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500)}
@@ -957,6 +1040,185 @@ function demoData(){
  return D}
 
 /* ============ Démarrage ============ */
+/* ============ Communication SMS / WhatsApp ============ */
+const TPL_DEF={
+ relance:"{ecole} : Bonjour {parent}, la scolarité de {eleve} ({classe}) présente un solde de {reste}. Merci de régulariser.{contact}",
+ absence:"{ecole} : {eleve} ({classe}) était absent(e) le {date}. Merci de nous informer du motif.",
+ retard:"{ecole} : {eleve} ({classe}) est arrivé(e) en retard le {date}. Merci de veiller à sa ponctualité.",
+ convocation:"{ecole} : Bonjour {parent}, vous êtes convoqué(e) à l'école {rdv} au sujet de {eleve} ({classe}). Merci de votre présence.",
+ bulletin:"{ecole} : le bulletin de {eleve} ({classe}) est disponible. Merci de passer le retirer au secrétariat.",
+ recu:"{ecole} : paiement de {montant} reçu le {date} pour {eleve} (reçu {recu}). Reste à payer : {reste}. Merci.",
+ libre:"{ecole} : Bonjour {parent}, "
+};
+const TPL_LBL={relance:"Relance de scolarité",absence:"Absence",retard:"Retard",convocation:"Convocation",bulletin:"Bulletin disponible",recu:"Reçu de paiement",libre:"Message libre"};
+const tplOf=t=>(S.settings.tpl&&S.settings.tpl[t])||TPL_DEF[t]||"";
+const fillTpl=(t,v)=>String(t).replace(/\{(\w+)\}/g,(m,k)=>v[k]??m);
+const plainTxt=t=>String(t).normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/[’‘]/g,"'").replace(/[“”«»]/g,'"').replace(/[–—]/g,"-").replace(/œ/g,"oe").replace(/Œ/g,"OE");
+const smsTxt=m=>UI.f.noacc!=="0"?plainTxt(m):m;
+const smsSegs=m=>{const n=m.length,g=/^[\x20-\x7E\n€]*$/.test(m);return n===0?0:g?(n<=160?1:Math.ceil(n/153)):(n<=70?1:Math.ceil(n/67))};
+const telOf=s=>{let d=String(s?.tel||"").replace(/\D/g,"");if(d.length<8)return"";if(d.length===9)d="224"+d;return d};
+function msgVars(s,x={}){const c=cls(s.classId);return Object.assign({ecole:S.settings.nom||"GSP DIVINE GRÂCE",eleve:sName(s),classe:c?.nom||"",parent:s.parent||"Madame/Monsieur",reste:money(Math.max(0,due(s)-paidScol(s))),tel:S.settings.tel||"",contact:S.settings.tel?" Contact : "+S.settings.tel:"",date:fdate(today()),rdv:"prochainement",montant:"",recu:""},x)}
+function buildMsg(s,type,d={}){
+ if(type==="recu"){const p=S.payments.find(x=>x.id===d.pid);return fillTpl(tplOf("recu"),msgVars(s,p?{montant:money(p.montant),recu:p.recu||"",date:fdate(p.date)}:{}))}
+ if(type==="absence"||type==="retard")return fillTpl(tplOf(type),msgVars(s,{date:fdate(d.ref||today())}));
+ if(d.free)return fillTpl(UI.f.cmsg||tplOf(UI.f.clt||"libre"),msgVars(s,{rdv:UI.f.crdv?"le "+UI.f.crdv:"prochainement"}));
+ return fillTpl(tplOf(type),msgVars(s,d.late?{reste:money(retardOf(s))}:{}))}
+const sentOf=(sid,type,ref)=>S.comm.filter(e=>e.studentId===sid&&e.type===type&&(ref?e.ref===ref:(Date.now()-new Date(e.at))<7*864e5));
+function commRow(s,type,info,ref,free,late){
+ const m=buildMsg(s,type,{ref,free,late}),sm=smsTxt(m),tel=telOf(s),sent=sentOf(s.id,type,ref).slice(0,2);
+ const bt=(ch,l)=>`<button class="secondary sm" data-act="commSend" data-sid="${s.id}" data-t="${type}" data-ch="${ch}" data-ref="${esc(ref||"")}"${free?' data-free="1"':""}${late?' data-late="1"':""}${tel?"":" disabled"}>${l}</button>`;
+ return `<tr${tel&&!sent.length?' data-todo="1"':""}><td><b>${esc(sName(s))}</b><br><small class="muted">${esc(cls(s.classId)?.nom||"—")}</small></td><td>${esc(s.parent||"—")}<br><small class="muted">${tel?esc(s.tel):"⚠ n° manquant"}</small></td><td>${info}</td><td style="max-width:340px;font-size:12px;color:#456080" title="${esc(sm)}">${esc(sm.length>110?sm.slice(0,110)+"…":sm)}<br><small class="muted">${sm.length} car. · ${smsSegs(sm)} SMS</small></td><td>${sent.map(e=>badge((e.ch==="wa"?"WhatsApp ":"SMS ")+fdate(e.at.slice(0,10)),"ok")).join(" ")||'<span class="muted">—</span>'}</td><td style="white-space:nowrap">${bt("sms","📱 SMS")} ${bt("wa","💬 WhatsApp")}</td></tr>`}
+const commTable=(rows,empty)=>`<div class="table-wrap"><table><thead><tr><th>Élève</th><th>Parent</th><th>Situation</th><th>Message</th><th>Déjà envoyé</th><th></th></tr></thead><tbody>${rows.join("")||`<tr><td colspan="6" style="text-align:center;padding:30px;color:#71839d">${empty}</td></tr>`}</tbody></table></div>`;
+function pComm(){
+ const cur=curTab("cm","rel");
+ let h=head("Communication",`<button class="primary" data-act="commNext" title="Ouvre le prochain parent non contacté">▶ Suivant (SMS)</button>`)+
+ `<div class="notice" style="margin-top:0">Chaque bouton ouvre l'application SMS ou WhatsApp de ce téléphone avec le message prérempli : vous validez l'envoi vous-même. Sur ordinateur, préférez WhatsApp. Les envois sont enregistrés dans le journal.</div>`+
+ tabs("cm",[["rel","💰 Relances scolarité"],["abs","📅 Absences & retards"],["lib","✉️ Convocation / libre"],["tpl","📝 Modèles"],["jnl","🗂 Journal"]],"rel");
+ const noacc=`<label style="font-size:12px"><input type="checkbox" data-chg="commAcc"${UI.f.noacc!=="0"?" checked":""}> SMS sans accents (moins de segments, moins cher)</label>`;
+ if(cur==="rel"){
+  const late=(UI.f.rm||((S.settings.ech||[]).length?"late":"all"))==="late";
+  const st=S.students.filter(active).filter(s=>!UI.f.cc||s.classId===UI.f.cc).map(s=>({s,r:late?retardOf(s):Math.max(0,due(s)-paidScol(s))})).filter(x=>x.r>0).sort((a,b)=>b.r-a.r);
+  return h+`<div class="toolbar">${selClass("cc",true)}<select data-chg="uif" data-k="rm"><option value="late"${late?" selected":""}>Montant échu (retards d'échéance)</option><option value="all"${late?"":" selected"}>Solde total de l'année</option></select>${noacc}<span class="muted" style="font-size:12px">${st.length} parent(s) · total restant <b>${money(st.reduce((a,x)=>a+x.r,0))}</b></span></div>`+commTable(st.map(x=>commRow(x.s,"relance",`<b class="danger">${money(x.r)}</b>`,"",false,late)),"Aucun impayé 🎉")}
+ if(cur==="abs"){
+  const d=UI.f.cdate||today(),rows=[];
+  for(const k in S.attendance){const [dt,cid]=k.split("|");if(dt!==d)continue;for(const sid in S.attendance[k]){const v=S.attendance[k][sid];if(v!=="A"&&v!=="R")continue;const s=stu(sid);if(s&&active(s)&&(!UI.f.cc||s.classId===UI.f.cc))rows.push({s,v})}}
+  rows.sort((a,b)=>sName(a.s).localeCompare(sName(b.s)));
+  return h+`<div class="toolbar">${selClass("cc",true)}<input type="date" value="${d}" data-chg="uif" data-k="cdate">${noacc}</div>`+commTable(rows.map(x=>commRow(x.s,x.v==="A"?"absence":"retard",badge(x.v==="A"?"Absent":"Retard",x.v==="A"?"bad":"warn"),d)),"Aucune absence ni retard pointé à cette date (voir Présences).")}
+ if(cur==="lib"){
+  const clt=UI.f.clt||"libre",txt=UI.f.cmsg||tplOf(clt);
+  const pool=S.students.filter(active).filter(s=>!UI.f.cc||s.classId===UI.f.cc);
+  const one=UI.f.cs&&pool.find(s=>s.id===UI.f.cs);const list=(one?[one]:pool).sort((a,b)=>sName(a).localeCompare(sName(b)));
+  return h+`<div class="toolbar">${selClass("cc",true)}<select data-chg="uif" data-k="cs"><option value="">Toute la sélection (${pool.length})</option>${pool.map(s=>`<option value="${s.id}"${s.id===UI.f.cs?" selected":""}>${esc(sName(s))}</option>`).join("")}</select><select data-chg="commTpl">${["libre","convocation","bulletin"].map(t=>`<option value="${t}"${t===clt?" selected":""}>${TPL_LBL[t]}</option>`).join("")}</select>${clt==="convocation"?`<input class="search" style="max-width:230px" placeholder="ex : lundi 15/12 à 9h" value="${esc(UI.f.crdv||"")}" data-chg="uif" data-k="crdv">`:""}${noacc}</div>
+  <div class="panel" style="margin-bottom:14px"><label>Message (variables : {eleve} {classe} {parent} {reste} {rdv} {ecole} {date})</label><textarea data-chg="uif" data-k="cmsg" rows="3" style="width:100%;padding:10px;border:1px solid var(--line);border-radius:10px;font:inherit">${esc(txt)}</textarea><small class="muted">Cliquez en dehors de la zone pour actualiser l'aperçu.</small></div>`+
+  commTable(list.map(s=>commRow(s,clt,`<span class="muted">—</span>`,"",true)),"Aucun élève sélectionné.")}
+ if(cur==="tpl"){const fo=activeUser?.role==="founder";
+  return h+`<div class="panel"><p class="muted" style="margin-top:0">Variables : <code>{ecole} {eleve} {classe} {parent} {reste} {tel} {contact} {date} {rdv} {montant} {recu}</code>.${fo?"":" Seul le Fondateur peut modifier les modèles."}</p>`+
+  Object.keys(TPL_DEF).map(k=>`<div style="margin-bottom:14px"><label><b>${TPL_LBL[k]}</b></label><textarea data-chg="tpl" data-k="${k}" rows="2"${fo?"":" disabled"} style="width:100%;padding:10px;border:1px solid var(--line);border-radius:10px;font:inherit">${esc(tplOf(k))}</textarea>${fo?`<button class="secondary sm" data-act="tplReset" data-k="${k}">↺ Modèle par défaut</button>`:""}</div>`).join("")+`</div>`}
+ const rows=[...S.comm].sort((a,b)=>b.at.localeCompare(a.at));
+ return h+`<div class="toolbar"><input class="search" data-srch placeholder="Rechercher (élève, type, utilisateur)..."><button class="secondary" data-act="csvComm">⬇ Export CSV</button><span class="muted" style="font-size:12px">${rows.length} envoi(s) (500 derniers conservés)</span></div><div class="table-wrap"><table><thead><tr><th>Date</th><th>Élève</th><th>Type</th><th>Canal</th><th>Envoyé par</th></tr></thead><tbody>${rows.map(e=>`<tr><td>${fdate(e.at.slice(0,10))} ${esc(new Date(e.at).toLocaleTimeString("fr-FR",{hour:"2-digit",minute:"2-digit"}))}</td><td><b>${esc(sName(stu(e.studentId)))}</b></td><td>${badge(TPL_LBL[e.type]||e.type,"info")}</td><td>${e.ch==="wa"?"WhatsApp":"SMS"}</td><td>${esc(e.by||"")}</td></tr>`).join("")||`<tr><td colspan="5" style="text-align:center;padding:30px;color:#71839d">Aucun message envoyé.</td></tr>`}</tbody></table></div>`}
+PAGES["Communication"]=pComm;
+Object.assign(A,{
+ commSend:d=>{if(!can("comm",1)){toast("Accès non autorisé");return}
+  const s=stu(d.sid);if(!s)return;const tel=telOf(s);if(!tel){toast("Numéro du parent manquant ou invalide");return}
+  const m=buildMsg(s,d.t,{ref:d.ref,free:d.free,pid:d.pid,late:d.late});
+  S.comm.unshift({id:uid(),at:new Date().toISOString(),studentId:s.id,type:d.t,ch:d.ch,ref:d.ref||"",by:activeUser?.name||""});S.comm=S.comm.slice(0,500);save();
+  if(d.ch==="wa")window.open(`https://wa.me/${tel}?text=${encodeURIComponent(m)}`,"_blank","noopener");
+  else location.href=`sms:+${tel}${/iphone|ipad|ipod/i.test(navigator.userAgent)?"&":"?"}body=${encodeURIComponent(smsTxt(m))}`;
+  setTimeout(render,400)},
+ commNext:()=>{const b=document.querySelector('#view tr[data-todo="1"] button[data-ch="sms"]:not([disabled])');if(b)b.click();else toast("Plus aucun parent à contacter dans cette liste")},
+ tplReset:d=>{if(S.settings.tpl)delete S.settings.tpl[d.k];save();render()},
+ csvComm:()=>dl("communications.csv",toCSV([["Date","Élève","Type","Canal","Envoyé par"],...S.comm.map(e=>[e.at,sName(stu(e.studentId)),TPL_LBL[e.type]||e.type,e.ch==="wa"?"WhatsApp":"SMS",e.by])]))
+});
+Object.assign(A,{
+ closeTerm:d=>{if(activeUser?.role!=="founder"){toast("Réservé au Fondateur");return}const t=d.t;S.settings.clos=Object.assign({},S.settings.clos||{});
+  if(S.settings.clos[t]){if(!confirm(`Rouvrir le ${TERMS[t]} ? Les notes redeviennent modifiables.`))return;delete S.settings.clos[t];log("🔓",`Réouverture : ${TERMS[t]}`)}
+  else{const sans=S.students.filter(active).filter(x=>genAvg(x.id,t)==null).length;
+   if(!confirm(`Clôturer le ${TERMS[t]} ?${sans?`\n\n⚠ ${sans} élève(s) actif(s) n'ont encore aucune note pour ce trimestre.`:""}\n\nLes notes seront verrouillées (sauf pour le Fondateur).`))return;S.settings.clos[t]=today();log("🔒",`Clôture : ${TERMS[t]}`)}
+  save();render()},
+ echAdd:()=>{S.settings.ech=[...(S.settings.ech||[]),{nom:"Tranche "+((S.settings.ech||[]).length+1),date:"",pct:0}];save();render()},
+ echDel:d=>{S.settings.ech=(S.settings.ech||[]).filter((_,i)=>i!==+d.i);save();render()},
+ echDef:()=>{const y=+String(S.settings.annee||"").slice(0,4)||new Date().getFullYear();S.settings.ech=[{nom:"Tranche 1",date:`${y}-10-15`,pct:40},{nom:"Tranche 2",date:`${y+1}-01-15`,pct:30},{nom:"Tranche 3",date:`${y+1}-04-15`,pct:30}];save();render()},
+ relRetard:()=>{UI.tab.cm="rel";UI.f.rm="late";go("Communication")}
+});
+Object.assign(C,{
+ ech:(v,d)=>{const e=(S.settings.ech||[])[+d.i];if(!e)return;e[d.f]=d.f==="pct"?Math.min(100,Math.max(0,+v||0)):v;save();render()},
+ commAcc:(v,d,t)=>{UI.f.noacc=t.checked?"1":"0";render()},
+ commTpl:v=>{UI.f.clt=v;UI.f.cmsg="";render()},
+ tpl:(v,d)=>{if(activeUser?.role!=="founder")return;S.settings.tpl=S.settings.tpl||{};S.settings.tpl[d.k]=v;save();toast("Modèle enregistré")}
+});
+
+/* ============ Paie du personnel ============ */
+const MOIS_FR=["janvier","février","mars","avril","mai","juin","juillet","août","septembre","octobre","novembre","décembre"];
+const curMois=()=>UI.f.pm||today().slice(0,7);
+const moisLbl=m=>{const [y,n]=String(m).split("-");return (MOIS_FR[+n-1]||m)+" "+y};
+const paieOf=(sid,m)=>S.paie.find(x=>x.staffId===sid&&x.mois===m);
+const netOf=x=>Math.max(0,(+x.base||0)+(+x.primes||0)-(+x.retenues||0)-(+x.avances||0));
+function paieEnsure(sid,m){let p=paieOf(sid,m);if(!p){const st=staffOf(sid);if(!st)return null;p={id:sid+"_"+m,staffId:sid,mois:m,base:+st.salaire||0,primes:0,retenues:0,avances:0,paidDate:""};S.paie.push(p)}return p}
+function pPaie(){
+ const m=curMois(),staff=S.staff.filter(x=>(x.statut||"Actif")==="Actif").sort((a,b)=>String(a.nom).localeCompare(String(b.nom)));
+ const rows=staff.map(st=>({st,p:paieOf(st.id,m)}));
+ const tot=rows.reduce((a,r)=>{const n=r.p?netOf(r.p):(+r.st.salaire||0);a.m+=n;if(r.p?.paidDate)a.p+=n;return a},{m:0,p:0});
+ const inp=(r,f)=>{const v=r.p?(+r.p[f]||0):0,dis=r.p?.paidDate?" disabled":"";return `<input class="gin" style="width:110px" type="number" min="0" step="any" value="${v}" data-chg="paie" data-sid="${r.st.id}" data-f="${f}"${dis}>`};
+ return head("Paie du personnel",`<button class="secondary" data-act="paieGen">⚙ Préparer le mois</button> <button class="primary" data-act="paieAll">💸 Tout payer</button>`)+
+ `<section class="stats four"><div class="stat"><div class="stat-ico">👥</div><div><label>Personnel actif</label><strong>${staff.length}</strong></div></div><div class="stat"><div class="stat-ico">🧾</div><div><label>Masse salariale nette</label><strong>${short(tot.m)}</strong></div></div><div class="stat"><div class="stat-ico">✅</div><div><label>Déjà payé</label><strong>${short(tot.p)}</strong></div></div><div class="stat"><div class="stat-ico">⏳</div><div><label>Reste à payer</label><strong>${short(tot.m-tot.p)}</strong></div></div></section>
+ <div class="toolbar"><label>Mois <input type="month" value="${m}" data-chg="uif" data-k="pm"></label><button class="secondary" data-act="csvPaie">⬇ Export CSV</button><span class="muted" style="font-size:12px">Net = salaire de base + primes − retenues − avances. Le paiement crée automatiquement une dépense « Salaires ».</span></div>
+ <div class="table-wrap"><table><thead><tr><th>Employé</th><th>Fonction</th><th>Base</th><th>Primes</th><th>Retenues</th><th>Avances</th><th>Net à payer</th><th>Statut</th><th></th></tr></thead><tbody>${rows.map(r=>{const p=r.p,paid=!!p?.paidDate;return `<tr><td><b>${esc(r.st.nom)}</b></td><td>${esc(r.st.fonction||"—")}</td><td>${p?`<input class="gin" style="width:120px" type="number" min="0" step="any" value="${+p.base||0}" data-chg="paie" data-sid="${r.st.id}" data-f="base"${paid?" disabled":""}>`:money(r.st.salaire)}</td><td>${inp(r,"primes")}</td><td>${inp(r,"retenues")}</td><td>${inp(r,"avances")}</td><td><b>${money(p?netOf(p):(+r.st.salaire||0))}</b></td><td>${paid?badge("Payé le "+fdate(p.paidDate),"ok"):badge("À payer","warn")}</td><td style="white-space:nowrap">${paid?`<button class="secondary sm" data-act="paieSlip" data-sid="${r.st.id}" title="Fiche de paie">🧾</button> <button class="secondary sm danger" data-act="paieUndo" data-sid="${r.st.id}" title="Annuler le paiement">↩</button>`:`<button class="secondary sm" data-act="paieOne" data-sid="${r.st.id}">💸 Payer</button>${p?` <button class="secondary sm" data-act="paieSlip" data-sid="${r.st.id}" title="Aperçu fiche">🧾</button>`:""}`}</td></tr>`}).join("")||`<tr><td colspan="9" style="text-align:center;padding:30px;color:#71839d">Aucun employé actif. Ajoutez-les dans Personnel (avec leur salaire).</td></tr>`}</tbody></table></div>`}
+PAGES["Paie"]=pPaie;
+function paieSlip(sid){const m=curMois(),st=staffOf(sid),p=paieOf(sid,m);if(!st||!p)return;const n=netOf(p);
+ showDoc(`<div class="recu" style="max-width:760px">${S.settings.logo?`<img class="logo" src="${isrc(S.settings.logo)}" alt="" style="float:left">`:""}<h2>${esc(S.settings.nom)}</h2><div style="text-align:center;color:#456080;font-size:12px">${esc(S.settings.sousTitre)} — ${esc(S.settings.adresse)}${S.settings.tel?" — Tél : "+esc(S.settings.tel):""}</div>
+ <div style="text-align:center;font-weight:800;background:#082f70;color:#fff;padding:7px;margin:12px 0">FICHE DE PAIE — ${esc(moisLbl(m).toUpperCase())}</div>
+ <div class="row"><span>Employé</span><b>${esc(st.nom)}</b></div><div class="row"><span>Fonction</span><b>${esc(st.fonction||"")}${st.matieres?" · "+esc(st.matieres):""}</b></div><div class="row"><span>Salaire de base</span><b>${money(p.base)}</b></div><div class="row"><span>Primes</span><b>${money(p.primes)}</b></div><div class="row"><span>Retenues</span><b>− ${money(p.retenues)}</b></div><div class="row"><span>Avances déduites</span><b>− ${money(p.avances)}</b></div><div class="row" style="font-size:1.15em"><span><b>NET À PAYER</b></span><b>${money(n)}</b></div>
+ <p style="font-size:13px;margin-top:14px">Arrêté la présente fiche à la somme de <b>${esc(enLettres(n))} francs guinéens</b>.${p.paidDate?` Payé le ${fdate(p.paidDate)}.`:" (Aperçu — paiement non encore effectué.)"}</p>
+ <div style="display:flex;justify-content:space-between;margin-top:30px;font-weight:700"><span>L'employé</span><span>La Direction${seals()}</span></div></div>`)}
+Object.assign(A,{
+ paieGen:()=>{if(!can("paie",1))return;const m=curMois();let n=0;S.staff.filter(x=>(x.statut||"Actif")==="Actif"&&+x.salaire>0).forEach(x=>{if(!paieOf(x.id,m)){paieEnsure(x.id,m);n++}});save();render();toast(n?`${n} fiche(s) préparée(s)`:"Toutes les fiches existent déjà")},
+ paieOne:d=>{if(!can("paie",1))return;const m=curMois(),st=staffOf(d.sid),p=paieEnsure(d.sid,m);if(!st||!p||p.paidDate)return;const n=netOf(p);if(!(n>0)){toast("Net à payer nul : vérifiez le salaire");return}
+  if(!confirm(`Payer ${money(n)} à ${st.nom} pour ${moisLbl(m)} ?`))return;paieDo(p,st,m);save();render()},
+ paieAll:()=>{if(!can("paie",1))return;const m=curMois(),todo=S.staff.filter(x=>(x.statut||"Actif")==="Actif").map(x=>({st:x,p:paieEnsure(x.id,m)})).filter(x=>x.p&&!x.p.paidDate&&netOf(x.p)>0);
+  if(!todo.length){toast("Rien à payer ce mois-ci");return}const t=todo.reduce((a,x)=>a+netOf(x.p),0);
+  if(!confirm(`Payer ${todo.length} employé(s) pour ${moisLbl(m)} ?\n\nTotal : ${money(t)}`))return;todo.forEach(x=>paieDo(x.p,x.st,m));save();render()},
+ paieUndo:d=>{if(!can("paie",1))return;const m=curMois(),p=paieOf(d.sid,m);if(!p||!p.paidDate)return;if(!confirm("Annuler ce paiement ? La dépense « Salaires » associée sera supprimée."))return;
+  S.expenses=S.expenses.filter(e=>e.id!==p.expenseId);p.paidDate="";p.expenseId="";log("↩️",`Paie annulée : ${staffOf(d.sid)?.nom} (${moisLbl(m)})`);save();render()},
+ paieSlip:d=>paieSlip(d.sid),
+ csvPaie:()=>{const m=curMois();dl(`paie-${m}.csv`,toCSV([["Employé","Fonction","Base","Primes","Retenues","Avances","Net","Statut"],...S.staff.filter(x=>(x.statut||"Actif")==="Actif").map(st=>{const p=paieOf(st.id,m);return [st.nom,st.fonction||"",p?p.base:st.salaire||0,p?.primes||0,p?.retenues||0,p?.avances||0,p?netOf(p):(+st.salaire||0),p?.paidDate?"Payé le "+p.paidDate:"À payer"]})]))}
+});
+function paieDo(p,st,m){const eid="sal_"+p.id;S.expenses.push({id:eid,annee:S.settings.annee,date:today(),categorie:"Salaires",libelle:`Salaire ${moisLbl(m)} — ${st.nom}`,montant:netOf(p),obs:"Généré par la paie"});p.paidDate=today();p.expenseId=eid;log("💸",`Salaire payé : ${st.nom} (${moisLbl(m)})`)}
+Object.assign(C,{
+ paie:(v,d)=>{if(!can("paie",1))return;const m=curMois(),p=paieEnsure(d.sid,m);if(!p||p.paidDate)return;p[d.f]=Math.max(0,+v||0);save();render()}
+});
+
+/* ============ Impression des pages de listes (soldes, palmarès, rapports, présences…) ============ */
+function printLandscape(on){let st=document.getElementById("pgland");if(!on){st&&st.remove();return}if(!st){st=document.createElement("style");st.id="pgland";document.head.appendChild(st)}st.textContent="@page{size:A4 landscape;margin:10mm}"}
+window.addEventListener("afterprint",()=>printLandscape(false));
+function printView(){
+ const v=document.getElementById("view");if(!v)return;
+ const title=v.querySelector(".page-title h2")?.innerText||"Impression";
+ const sub=[...v.querySelectorAll(".toolbar select")].map(x=>x.options[x.selectedIndex]?.text).filter(Boolean).join(" · ");
+ const c=v.cloneNode(true);
+ c.querySelectorAll(".page-title,.toolbar,.tabs,.notice,.footer,.doc-actions,button,.search,script").forEach(x=>x.remove());
+ c.querySelectorAll("a[href]").forEach(a=>a.replaceWith(document.createTextNode(a.innerText||"")));
+ // champs de saisie : on imprime leur valeur
+ const live=[...v.querySelectorAll("input,select,textarea")].filter(x=>!x.closest(".toolbar,.page-title"));
+ c.querySelectorAll("input,select,textarea").forEach((el,i)=>{const t=document.createElement("span");t.textContent=el.tagName==="SELECT"?el.options[el.selectedIndex]?.text||"":(el.value||"");el.replaceWith(t)});
+ // lignes masquées par la recherche
+ const rowsLive=[...v.querySelectorAll("tbody tr")],rowsClone=[...c.querySelectorAll("tbody tr")];
+ rowsClone.forEach((tr,i)=>{if(rowsLive[i]&&rowsLive[i].style.display==="none")tr.remove()});
+ // colonnes d'actions (en-tête vide) supprimées
+ let maxCols=0;
+ c.querySelectorAll("table").forEach(t=>{t.removeAttribute("style");
+  const ths=[...t.querySelectorAll("thead th")],empty=ths.map((th,i)=>th.textContent.trim()===""?i:-1).filter(i=>i>=0).reverse();
+  t.querySelectorAll("tr").forEach(tr=>{empty.forEach(i=>{if(tr.children[i]&&tr.children.length>1)tr.children[i].remove()})});
+  maxCols=Math.max(maxCols,t.querySelector("tr")?.children.length||0)});
+ if(!c.textContent.trim()){toast("Rien à imprimer sur cette page");return}
+ printLandscape(maxCols>7);
+ showDoc(`<article class="school-print list-print">${docHeader()}<h1 class="doc-title">${esc(title)}</h1><div class="doc-subtitle">${esc(sub)}${sub?" — ":""}Imprimé le ${fdate(today())}</div>${c.innerHTML}<footer class="doc-footer">GSP DIVINE GRÂCE · ${esc(S.settings.annee||"")} <span>Propulsé par HABATECH</span></footer></article>`)}
+Object.assign(A,{
+ print:()=>{const d=document.getElementById("printDoc");if(d&&d.style.display==="block"){window.print();return}printView();setTimeout(()=>window.print(),150)},
+ closeDoc:()=>{document.getElementById("printDoc").style.display="none";printLandscape(false)},
+ docBlank:d=>{docBlank(d.k);printLandscape(["presence","notes"].includes(d.k))}
+});
+
+/* ============ Tableau de bord : pilotage (recouvrement, absentéisme, résultats) ============ */
+function dashInsights(){
+ const st=S.students.filter(active),out=[];
+ if(!st.length)return"";
+ if(can("payments",0)){
+  const per=S.classes.map(c=>{const l=st.filter(s=>s.classId===c.id);const d=l.reduce((a,s)=>a+due(s),0),p=l.reduce((a,s)=>a+Math.min(due(s),paidScol(s)),0);return d?[c.nom,Math.round(p/d*100)]:null}).filter(Boolean);
+  const late=st.map(s=>({s,r:retardOf(s)})).filter(x=>x.r>0).sort((a,b)=>b.r-a.r);
+  out.push(`<div class="panel"><h3>💳 Recouvrement par classe</h3>${barRows(per,v=>v+"%",100)}<p class="muted" style="font-size:12px;margin-top:12px">Retards d'échéance : <b>${late.length}</b> élève(s) · <b>${money(late.reduce((a,x)=>a+x.r,0))}</b></p>${late.slice(0,5).map(x=>`<div class="activity-row"><div class="activity-ico">⏰</div><div><b>${esc(sName(x.s))}</b><small>${esc(cls(x.s.classId)?.nom||"")} · ${money(x.r)} en retard</small></div></div>`).join("")}${allowed("Communication")&&late.length?`<p style="margin:10px 0 0"><button class="secondary sm" data-act="relRetard">📱 Relancer les parents</button></p>`:""}</div>`)}
+ if(can("attendance",0)){
+  const lim=new Date(Date.now()-30*864e5).toISOString().slice(0,10);let a=0,n=0;const per={};
+  for(const k in S.attendance){const [dt,cid]=k.split("|");if(dt<lim)continue;for(const sid in S.attendance[k]){const v=S.attendance[k][sid];n++;if(v==="A"){a++;per[cid]=(per[cid]||0)+1}}}
+  const abs={};for(const k in S.attendance)for(const sid in S.attendance[k])if(S.attendance[k][sid]==="A")abs[sid]=(abs[sid]||0)+1;
+  const risk=st.map(s=>({s,n:abs[s.id]||0})).filter(x=>x.n>=5).sort((x,y)=>y.n-x.n).slice(0,5);
+  out.push(`<div class="panel"><h3>📅 Assiduité (30 derniers jours)</h3><p style="margin:0 0 10px;font-size:26px;font-weight:800;color:#082f70">${n?(a/n*100).toFixed(1).replace(".",","):"—"}${n?" %":""}<small style="font-size:12px;color:#6d7f9d;font-weight:500"> d'absences sur ${num(n)} pointages</small></p><p class="muted" style="font-size:12px;margin:0 0 8px">Nombre d'absences par classe</p>${barRows(S.classes.map(c=>[c.nom,per[c.id]||0]).filter(x=>x[1]>0).sort((x,y)=>y[1]-x[1]).slice(0,6),v=>v)}${risk.length?`<p class="muted" style="font-size:12px;margin:12px 0 4px">Élèves à surveiller (5 absences et plus)</p>`+risk.map(x=>`<div class="activity-row"><div class="activity-ico">⚠️</div><div><b>${esc(sName(x.s))}</b><small>${esc(cls(x.s.classId)?.nom||"")} · ${x.n} absences</small></div></div>`).join(""):""}</div>`)}
+ if(can("grades",0)){
+  const t=["T3","T2","T1"].find(k=>S.grades[k]&&Object.keys(S.grades[k]).length);
+  if(t){const r=st.map(s=>({s,m:genAvg(s.id,t)})).filter(x=>x.m!=null).sort((x,y)=>y.m-x.m);
+   const cm=S.classes.map(c=>{const v=r.filter(x=>x.s.classId===c.id);return v.length?[c.nom,v.reduce((a,x)=>a+x.m,0)/v.length]:null}).filter(Boolean);
+   const row=(x,ic)=>`<div class="activity-row"><div class="activity-ico">${ic}</div><div><b>${esc(sName(x.s))}</b><small>${esc(cls(x.s.classId)?.nom||"")} · ${f1(x.m)} / 20</small></div></div>`;
+   out.push(`<div class="panel"><h3>🏆 Résultats — ${TERMS[t]}</h3><p class="muted" style="font-size:12px;margin:0 0 8px">Moyenne de l'école : <b>${f1(r.reduce((a,x)=>a+x.m,0)/r.length)}</b> · Admis (≥10) : <b>${r.filter(x=>x.m>=10).length}/${r.length}</b></p>${barRows(cm.sort((x,y)=>y[1]-x[1]).slice(0,6),v=>f1(v),20)}<p class="muted" style="font-size:12px;margin:12px 0 4px">Meilleurs élèves</p>${r.slice(0,3).map(x=>row(x,"🥇")).join("")}<p class="muted" style="font-size:12px;margin:12px 0 4px">En difficulté</p>${r.slice(-3).reverse().map(x=>row(x,"📉")).join("")}</div>`)}}
+ return out.length?`<h3 style="margin:22px 0 10px">📊 Pilotage</h3><section class="panels">${out.join("")}</section>`:""}
 document.addEventListener("click",e=>{
  const g=e.target.closest("[data-go]");if(g){go(g.dataset.go);return}
  const n=e.target.closest(".nav");if(n){go(n.dataset.page);return}
@@ -968,6 +1230,17 @@ $("#modalBg").addEventListener("click",e=>{if(e.target.id==="modalBg")closeModal
 $("#lockBtn").onclick=tryUnlock;$("#authBtn").onclick=authSubmit;
 $("#menuBtn").onclick=()=>$("#sidebar").classList.toggle("open");
 authShow("login");
+/* Rafraîchissement : on reste sur la même page, avec le même onglet et les mêmes filtres, sans se reconnecter */
+try{const u=JSON.parse(sessionStorage.getItem("gsp-ui")||"null");if(u){Object.assign(UI.tab,u.t||{});Object.assign(UI.f,u.f||{})}}catch(e){}
+async function resumeSession(u){
+ if(activeUser||!u)return;
+ try{$("#authInfo").textContent="Reprise de votre session…";
+  const p=await fbDb.collection("users").doc(u.uid).get();
+  if(!p.exists||p.data().schoolId!=="gsp-divine-grace"){authShow("login");return}
+  activeUser={id:u.uid,name:p.data().name||u.email,username:u.email,email:u.email,role:p.data().role||"teacher",staffId:p.data().staffId||""};
+  await cloudPull();authDone()}
+ catch(e){console.error(e);activeUser=null;authShow("login")}}
+if(fbAuth){const _off=fbAuth.onAuthStateChanged(u=>{_off();resumeSession(u)})}
 {const p=decodeURIComponent(location.hash.slice(1));cur=PAGES[p]?p:"dashboard";document.querySelectorAll(".nav").forEach(b=>b.classList.toggle("active",b.dataset.page===cur));render()}
 if("serviceWorker" in navigator&&location.protocol.startsWith("http")){navigator.serviceWorker.register("./sw.js").catch(()=>{})}
 window.addEventListener("beforeunload",saveNow);window.addEventListener("pagehide",saveNow);document.addEventListener("visibilitychange",()=>{if(document.hidden)saveNow()});

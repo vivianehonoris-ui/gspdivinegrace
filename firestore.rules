@@ -33,12 +33,14 @@ service cloud.firestore {
     }
     match /payments/{id} {
       allow read: if has(["founder", "director", "accountant"]);
-      allow create: if has(["founder", "accountant", "secretary"]);
-      allow update, delete: if has(["founder","accountant"]);
+      allow create: if has(["founder", "accountant", "secretary"]) && request.resource.data.montant is number && request.resource.data.montant > 0;
+      allow update: if has(["founder","accountant"]) && request.resource.data.montant is number && request.resource.data.montant > 0;
+      allow delete: if has(["founder","accountant"]);
     }
     match /expenses/{id} {
       allow read: if has(["founder", "director", "accountant"]);
-      allow write: if has(["founder", "accountant"]);
+      allow create, update: if has(["founder", "accountant"]) && request.resource.data.montant is number && request.resource.data.montant >= 0;
+      allow delete: if has(["founder", "accountant"]);
     }
     match /discipline/{id} {
       allow read: if has(["founder", "director"]);
@@ -56,13 +58,21 @@ service cloud.firestore {
       allow read: if has(["founder", "director", "secretary"]);
       allow write: if has(["founder", "director", "secretary"]);
     }
-    match /log/{id} {
-      allow read: if has(["founder", "director", "accountant", "secretary", "teacher"]);
-      allow write: if has(["founder", "director", "accountant", "secretary", "teacher"]);
+    match /comm/{id} {
+      allow read, write: if has(["founder", "director", "accountant", "secretary"]);
     }
+    match /paie/{id} {
+      allow read, write: if has(["founder", "accountant"]);
+    }
+    match /log/{id} {
+      allow read, create: if has(["founder", "director", "accountant", "secretary", "teacher"]);
+      allow update, delete: if has(["founder"]); // journal non modifiable par les autres profils
+    }
+    // Trimestre clôturé (config/settings.clos) : seul le Fondateur peut encore écrire. Id de fiche = "T1%7C<élève>"
     match /grades/{id} {
       allow read: if has(["founder", "director", "teacher"]);
-      allow write: if has(["founder", "director", "teacher"]);
+      allow write: if has(["founder"]) || (has(["director", "teacher"])
+        && !(id.split("%7C")[0] in get(/databases/$(database)/documents/schools/gsp-divine-grace/config/settings).data.get("clos", {}).keys()));
     }
     match /attendance/{id} {
       allow read: if has(["founder", "director", "accountant", "secretary", "teacher"]);
