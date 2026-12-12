@@ -4,10 +4,14 @@ service cloud.firestore {
   function me(){return get(/databases/$(database)/documents/users/$(request.auth.uid)).data;}
   function has(roles){return request.auth != null
     && exists(/databases/$(database)/documents/users/$(request.auth.uid))
-    && me().schoolId == "gsp-divine-grace" && me().role in roles;}
+    && me().schoolId == "gsp-divine-grace" && me().get("disabled", false) != true && me().role in roles;}
+  function validUser(d){return d.schoolId == "gsp-divine-grace" && d.role in ["founder","director","accountant","secretary","teacher"];}
   match /users/{uid} {
     allow read: if request.auth != null && (request.auth.uid == uid || has(["founder"]));
-    allow write: if false;
+    // le Fondateur gère les comptes depuis Paramètres ; il ne peut pas modifier ni supprimer son propre profil
+    allow create: if has(["founder"]) && validUser(request.resource.data);
+    allow update: if has(["founder"]) && uid != request.auth.uid && validUser(request.resource.data);
+    allow delete: if has(["founder"]) && uid != request.auth.uid;
   }
   match /schools/gsp-divine-grace {
     allow read: if has(["founder"]); // ancien document V14, conservé en secours

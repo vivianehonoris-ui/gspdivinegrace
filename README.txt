@@ -1,3 +1,10 @@
+V15.14 — DEUX EXEMPLAIRES + COMPTES DANS PARAMÈTRES (republier firestore.rules !)
+- Reçus, fiches de paie, factures et reçus des « Documents à imprimer » : ORIGINAL + DUPLICATA.
+- Paramètres > Comptes et autorisations (Fondateur) : créer un accès (nom, e-mail, profil, mot de passe initial, fiche Personnel liée pour un enseignant), changer le profil, suspendre/réactiver, envoyer un e-mail de réinitialisation du mot de passe, retirer l'accès. Tableau des autorisations par profil.
+- Prérequis : firestore.rules V15.14 publiées ; connexion par e-mail/mot de passe activée dans Firebase Authentication. Un compte suspendu ou retiré perd l'accès aux données immédiatement (règles serveur).
+- Le Fondateur ne peut pas modifier, suspendre ni retirer son propre compte. Si l'e-mail existe déjà dans Firebase Authentication sans profil, créez le profil dans Firestore (users/UID) ou supprimez cet utilisateur dans la console.
+- Un changement de profil s'applique côté serveur tout de suite ; l'utilisateur doit se reconnecter pour voir ses nouveaux menus.
+
 V15.13 — CARTE SCOLAIRE
 - QR code : généré en local (qrcode.js, plus de dépendance Internet), en SVG net à l'impression ; contenu raccourci (matricule, nom, classe, année) pour un code plus gros et facile à scanner.
 - Mise en page recalculée au millimètre : plus de chevauchement du code-barres avec « Date de naissance », ligne « Sexe » visible, bandeau bas affiché, cachet décalé hors du QR. Le faux code-barres (non scannable) est supprimé. Date de naissance au format JJ/MM/AAAA.

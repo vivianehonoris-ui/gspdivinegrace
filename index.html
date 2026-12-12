@@ -179,6 +179,7 @@ main{min-width:0}.topbar{height:66px;background:#fff;border-bottom:1px solid var
 .pvc-seal img{max-width:7mm;max-height:6mm;object-fit:contain}.pvc-seal small{font-size:3pt}
 .pvc-bottom{position:absolute;bottom:0;left:0;right:0;height:3mm;background:linear-gradient(90deg,#06247e,#0879e8);color:#fff;display:flex;justify-content:space-between;padding:0 2.3mm;font-size:4.4pt;align-items:center}
 .qr-fallback{font-size:5pt;color:#b42318}
+.copy-tag{text-align:right;font:800 11px Arial,sans-serif;color:#082f70;margin:0 0 3px;break-after:avoid}
 @media print{
  #printDoc .student-card-print.pvc-card{width:85.6mm!important;height:54mm!important;min-height:54mm!important;max-width:85.6mm!important;margin:0!important;padding:2mm 2.3mm 0!important;border-radius:3mm!important;box-shadow:none!important;page-break-after:always;-webkit-print-color-adjust:exact;print-color-adjust:exact}
  .pvc-card{page:card}
@@ -522,6 +523,8 @@ function fieldHTML(f,v){
 function form(){const o={};document.querySelectorAll("#modal [name]").forEach(e=>o[e.name]=e.value);return o}
 function modal(html,wide){const m=$("#modal");m.className="modal"+(wide?" wide":"");m.innerHTML=html;$("#modalBg").style.display="grid"}
 function closeModal(){$("#modalBg").style.display="none"}
+const twin=(h,a,b)=>`<div class="copy-tag">${a}</div>${h}<div style="height:12px"></div><div class="copy-tag">${b}</div>${h}`;
+function showDocTwin(h){showDoc(twin(h,"ORIGINAL","DUPLICATA"))}
 function showDoc(html){$("#printDoc").innerHTML=`<div class="doc-actions"><button class="primary" data-act="print">🖨 Imprimer</button><button class="secondary" data-act="closeDoc">Fermer</button></div>${html}`;$("#printDoc").style.display="block"}
 
 /* ============ Pages ============ */
@@ -712,7 +715,7 @@ function showRecu(id){const p=S.payments.find(x=>x.id===id);if(!p)return;const s
 
 function showFacture(sid){const s=stu(sid);if(!s)return;const c=cls(s.classId),pays=S.payments.filter(p=>p.studentId===sid).sort((a,b)=>(a.date||"").localeCompare(b.date||""));
  const d=due(s),p=paidScol(s),reste=Math.max(0,d-p),no=`FAC-${s.matricule}-${today().replace(/-/g,"")}`;
- showDoc(`<div class="recu" style="max-width:760px">${S.settings.logo?`<img class="logo" src="${isrc(S.settings.logo)}" alt="" style="float:left">`:""}<h2>${esc(S.settings.nom)}</h2><div style="text-align:center;color:#456080;font-size:12px">${esc(S.settings.sousTitre)} — ${esc(S.settings.adresse)}${S.settings.tel?" — Tél : "+esc(S.settings.tel):""}</div>
+ showDocTwin(`<div class="recu" style="max-width:760px">${S.settings.logo?`<img class="logo" src="${isrc(S.settings.logo)}" alt="" style="float:left">`:""}<h2>${esc(S.settings.nom)}</h2><div style="text-align:center;color:#456080;font-size:12px">${esc(S.settings.sousTitre)} — ${esc(S.settings.adresse)}${S.settings.tel?" — Tél : "+esc(S.settings.tel):""}</div>
  <div style="text-align:center;font-weight:800;background:#082f70;color:#fff;padding:7px;margin:12px 0">FACTURE DE SCOLARITÉ N° ${esc(no)} — ANNÉE ${esc(S.settings.annee)}</div>
  <div class="row"><span>Date</span><b>${fdate(today())}</b></div><div class="row"><span>Élève</span><b>${esc(sName(s))} (${esc(s.matricule)})</b></div><div class="row"><span>Classe</span><b>${esc(c?.nom||"—")}</b></div><div class="row"><span>Parent / Tuteur</span><b>${esc(s.parent||"—")}</b></div>
  <table style="min-width:0;margin-top:14px;border:1px solid #082f70"><thead><tr><th>Désignation</th><th style="text-align:right">Montant</th></tr></thead><tbody><tr><td>Frais d'inscription</td><td style="text-align:right">${money(c?.inscription)}</td></tr><tr><td>Scolarité annuelle</td><td style="text-align:right">${money(c?.frais)}</td></tr><tr><td><b>TOTAL À PAYER</b></td><td style="text-align:right"><b>${money(d)}</b></td></tr></tbody></table>
@@ -774,7 +777,7 @@ function echPanel(){const E=S.settings.ech||[],tot=E.reduce((a,e)=>a+(+e.pct||0)
  return `<div class="panel" style="margin-bottom:14px"><h3>📆 Échéancier de scolarité</h3><p class="muted" style="font-size:13px;margin-top:0">Les frais de scolarité de chaque classe sont répartis en tranches (l'inscription est due d'emblée). Un paiement règle d'abord l'inscription, puis les tranches dans l'ordre.</p>
  <div class="table-wrap"><table style="min-width:0"><thead><tr><th>Tranche</th><th>Date limite</th><th>% des frais</th><th></th></tr></thead><tbody>${E.map((e,i)=>`<tr><td><input class="search" style="width:100%" value="${esc(e.nom)}" data-chg="ech" data-i="${i}" data-f="nom"></td><td><input type="date" value="${esc(e.date||"")}" data-chg="ech" data-i="${i}" data-f="date"></td><td><input class="gin" type="number" min="0" max="100" value="${+e.pct||0}" data-chg="ech" data-i="${i}" data-f="pct"></td><td><button class="secondary sm danger" data-act="echDel" data-i="${i}">🗑</button></td></tr>`).join("")||`<tr><td colspan="4" class="muted" style="text-align:center;padding:16px">Aucune tranche : tout est dû immédiatement.</td></tr>`}</tbody></table></div>
  <div class="toolbar"><button class="secondary" data-act="echAdd">＋ Tranche</button><button class="secondary" data-act="echDef">↺ 3 tranches (40 / 30 / 30)</button>${E.length?(tot===100?badge("Total 100 %","ok"):badge("Total "+tot+" % (doit faire 100)","bad")):""}</div></div>`}
-function pParam(){const s=S.settings;
+function pParam(){const s=S.settings;AFTER=loadUsers;
  const F=(k,l,t="text")=>`<div><label>${l}</label><input data-chg="setting" data-k="${k}" type="${t}" value="${esc(s[k])}"></div>`;
  return head("Paramètres")+
  `<div class="panel" style="margin-bottom:14px"><h3>🏫 Établissement</h3><div style="display:flex;gap:14px;align-items:center;margin-bottom:14px">${s.logo?`<img class="logo" style="height:70px" src="${isrc(s.logo)}">`:`<div class="crest" style="background:#eaf5ff">📚</div>`}<div><label>Logo de l'école (menu, bulletins, reçus)</label><div class="toolbar" style="margin:6px 0 0"><input type="file" accept="image/*" data-chg="logoPick">${s.logo?`<button class="secondary sm" data-act="logoClear">Retirer</button>`:""}</div></div></div><div class="grid2" style="display:grid">${F("nom","Nom de l'école")}${F("sousTitre","Dénomination complète")}${F("adresse","Adresse")}${F("devise","Devise")}${F("annee","Année scolaire")}${F("directeur","Nom du directeur (bulletins)")}${F("tel","Téléphone (reçus)","tel")}</div></div>
@@ -783,7 +786,13 @@ function pParam(){const s=S.settings;
  ${echPanel()}
  <div class="panel" style="margin-bottom:14px"><h3>🅰️ Notes & matières</h3><div class="toolbar" style="margin-top:0"><label>Poids note de classe <input class="gin" type="number" min="0" step="0.5" value="${s.wClasse}" data-chg="setting" data-k="wClasse"></label><label>Poids composition <input class="gin" type="number" min="0" step="0.5" value="${s.wCompo}" data-chg="setting" data-k="wCompo"></label></div>
  <div class="table-wrap"><table style="min-width:0"><thead><tr><th>Matière</th><th>Coefficient</th><th></th></tr></thead><tbody>${S.subjects.map(x=>`<tr><td><input class="search" style="width:100%" value="${esc(x.name)}" data-chg="subjName" data-id="${x.id}"></td><td><input class="gin" type="number" min="1" value="${x.coef}" data-chg="subjCoef" data-id="${x.id}"></td><td><button class="secondary sm danger" data-act="delSubj" data-id="${x.id}">🗑</button></td></tr>`).join("")}</tbody></table></div><div class="toolbar"><button class="secondary" data-act="addSubj">＋ Ajouter une matière</button></div></div>
- <div class="panel" style="margin-bottom:14px"><h3>👥 Comptes et autorisations</h3><p class="muted" style="font-size:13px">Le Fondateur crée les accès du Directeur, du Comptable, du Secrétariat et des Enseignants. Chaque compte possède son identifiant et son mot de passe.</p><div class="grid2"><div><label>Nom complet</label><input id="newAccName" placeholder="Nom et prénom"></div><div><label>Adresse e-mail</label><input id="newAccUser" type="email" placeholder="utilisateur@exemple.com"></div><div><label>Profil</label><select id="newAccRole"><option value="director">Directeur</option><option value="accountant">Comptable</option><option value="secretary">Secrétariat</option><option value="teacher">Enseignant</option></select></div><div><label>Mot de passe (8 caractères minimum)</label><input id="newAccPass" type="password" placeholder="Mot de passe initial"></div></div><div class="notice">Pour créer un accès réel, le Fondateur doit créer l'utilisateur dans Firebase Authentication, puis son profil dans Firestore (collection users, identifiant = UID, champs name, email, role, schoolId = gsp-divine-grace). La création directe depuis le navigateur est volontairement désactivée pour empêcher l'attribution frauduleuse du rôle Fondateur.</div><div class="table-wrap"><table style="min-width:0"><thead><tr><th>Utilisateur</th><th>E-mail</th><th>Profil</th><th></th></tr></thead><tbody>${(S.accounts||[]).map(a=>`<tr><td><b>${esc(a.name)}</b></td><td>${esc(a.username)}</td><td>${esc(ROLE_NAMES[a.role]||a.role)}</td><td>${a.role==="founder"?badge("Principal","ok"):`<button class="secondary sm danger" data-act="deleteAccount" data-id="${a.id}">Révoquer</button>`}</td></tr>`).join("")}</tbody></table></div></div>
+ <div class="panel" style="margin-bottom:14px"><h3>👥 Comptes et autorisations</h3><p class="muted" style="font-size:13px">Créez ici les accès. Le profil détermine les modules et les droits (tableau ci-dessous). Un compte suspendu ne peut plus se connecter.</p>
+ <div class="grid2"><div><label>Nom complet</label><input class="search" style="width:100%" id="newAccName" placeholder="Nom et prénom" autocomplete="off"></div><div><label>Adresse e-mail</label><input class="search" style="width:100%" id="newAccUser" type="email" autocomplete="off" placeholder="utilisateur@exemple.com"></div>
+ <div><label>Profil</label><select class="search" style="width:100%" id="newAccRole" data-chg="accRoleSel"><option value="director">Directeur</option><option value="accountant">Comptable</option><option value="secretary">Secrétariat</option><option value="teacher">Enseignant</option><option value="founder">Fondateur (tous les droits)</option></select></div><div><label>Mot de passe initial (8 caractères min.)</label><input class="search" style="width:100%" id="newAccPass" autocomplete="off" placeholder="À communiquer à l'utilisateur"></div>
+ <div class="full" id="newAccStaffBox" style="display:none"><label>Fiche Personnel liée (enseignant)</label><select class="search" style="width:100%" id="newAccStaff">${staffOpts().map(([a,b])=>`<option value="${esc(a)}">${esc(b)}</option>`).join("")}</select></div></div>
+ <div class="toolbar"><button class="primary" data-act="accCreate">＋ Créer le compte</button></div>
+ <div class="table-wrap" id="acctBox"><p class="muted" style="padding:14px">Chargement des comptes…</p></div>
+ <h4 style="margin:16px 0 8px">Autorisations par profil</h4>${roleMatrix()}</div>
  <div class="panel" style="margin-bottom:14px"><h3>🔒 Verrouillage</h3><p class="muted" style="font-size:13px">Code d'accès local demandé à l'ouverture (laisser vide pour désactiver). C'est un verrouillage de confort sur cet appareil, pas une sécurité des données : la vraie sécurité viendra avec Firebase Auth.</p><div class="toolbar"><input class="search" id="pinIn" type="password" inputmode="numeric" placeholder="Nouveau code (4 chiffres min.)" value=""><button class="secondary" data-act="setPin">Enregistrer</button>${s.pin?badge("Activé","ok"):badge("Désactivé","warn")}</div></div>
  <div class="panel" style="margin-bottom:14px"><h3>💾 Sauvegarde & données</h3><p class="muted" style="font-size:13px">Les données sont stockées dans ce navigateur. Faites une sauvegarde régulière : elle permet aussi de transférer les données vers un autre appareil.</p><div class="toolbar"><button class="primary" data-act="backup">⬇ Exporter la sauvegarde (JSON)</button><label class="secondary" style="padding:10px 14px;border-radius:10px;cursor:pointer">⬆ Importer une sauvegarde<input type="file" accept=".json,application/json" data-chg="restore" style="display:none"></label><button class="secondary" data-act="demo">🧪 Charger la démonstration</button><button class="secondary danger" data-act="reset">🗑 Tout effacer</button></div></div>
  <div class="notice">☁️ <b>Synchronisation multi-appareils :</b> pas encore active. Elle demande de créer le projet Firebase de l'école (Auth + Firestore + règles de sécurité) et de fournir sa configuration.</div>`}
@@ -889,7 +898,7 @@ function docBuild(k){
   const one=x=>{const stats=classStats(f.classId,term).ranked.find(r=>r.s.id===x.id);const av=stats?.m;return docFrame("BULLETIN DE NOTES",`<p>Trimestre : <b>${esc(TERMS[term]||term)}</b></p><p>Élève : <b>${esc(sName(x))}</b> · Matricule : ${esc(x.matricule||"")}</p><p>Classe : <b>${esc(c?.nom||"")}</b></p><table class="doc-table"><tr><th>Matières</th><th>Coef.</th><th>Note /20</th><th>Total</th><th>Appréciation</th></tr>${S.subjects.map(sub=>{const g=S.grades[term]?.[x.id]?.[sub.id]||{},v=(g.c!=null&&g.e!=null)?(+g.c*(+S.settings.wClasse)+ +g.e*(+S.settings.wCompo))/(+S.settings.wClasse + +S.settings.wCompo):null;return `<tr><td>${esc(sub.name)}</td><td>${sub.coef}</td><td>${v==null?"—":v.toFixed(2)}</td><td>${v==null?"—":(v*sub.coef).toFixed(2)}</td><td>${v==null?"":v>=16?"Très bien":v>=14?"Bien":v>=12?"Assez bien":v>=10?"Passable":"Insuffisant"}</td></tr>`}).join("")}</table><h3>Moyenne générale : ${av==null?"—":av.toFixed(2)+" / 20"}</h3><p>Appréciation générale : __________________________________________</p><div class="doc-sign-row"><span>Le Professeur Principal</span><span>Le Directeur ${sign}</span></div>${seal}`)};
   html=students.map(one).join('<div class="page-break"></div>');
  }
- closeModal();showDoc(html);
+ closeModal();showDoc(k==="recu"?twin(html,"ORIGINAL","DUPLICATA"):html);
 }
 
 const PAGES={dashboard:pDash,"Élèves":()=>pCrud("students"),"Personnel":()=>pCrud("staff"),"Classes & Niveaux":()=>pCrud("classes"),"Inscriptions":pInscr,"Notes & Bulletins":pNotes,"Présences":pPres,"Comptabilité":pCompta,"Emploi du temps":pEDT,"Discipline":()=>pCrud("discipline"),"Bibliothèque":pBiblio,"Rapports":pRap,"Documents à imprimer":pDocs,"Paramètres":pParam};
@@ -912,6 +921,7 @@ async function authSubmit(){
   const cred=await fbAuth.signInWithEmailAndPassword(email,pw);
   const p=await fbDb.collection("users").doc(cred.user.uid).get();
   if(!p.exists||p.data().schoolId!=="gsp-divine-grace"){const _u=cred.user.uid;await fbAuth.signOut();throw new Error(p.exists?"Profil trouvé mais le champ schoolId doit valoir exactement : gsp-divine-grace":"Profil scolaire absent. Dans Firestore, créez users/"+_u+" (ID du document = cet UID exact, à copier-coller) avec name, email, role, schoolId.");}
+  if(p.data().disabled){await fbAuth.signOut();throw new Error("Compte suspendu. Contactez le Fondateur.")}
   activeUser={id:cred.user.uid,name:p.data().name||email,username:email,email,role:p.data().role||"teacher",staffId:p.data().staffId||""};
   await cloudPull();authDone();
  }catch(e){$("#authError").textContent=e.code==="auth/invalid-credential"?"E-mail ou mot de passe incorrect.":e.message;console.error(e)}
@@ -1127,6 +1137,42 @@ Object.assign(C,{
  tpl:(v,d)=>{if(activeUser?.role!=="founder")return;S.settings.tpl=S.settings.tpl||{};S.settings.tpl[d.k]=v;save();toast("Modèle enregistré")}
 });
 
+
+/* ============ Comptes et autorisations (Paramètres, Fondateur) ============ */
+let USERS=[];
+function roleMatrix(){const pages=["Élèves","Personnel","Classes & Niveaux","Inscriptions","Notes & Bulletins","Présences","Comptabilité","Paie","Communication","Emploi du temps","Discipline","Bibliothèque","Rapports","Documents à imprimer","Paramètres"],roles=Object.keys(ROLE_NAMES);
+ return `<div class="table-wrap"><table style="min-width:0"><thead><tr><th>Module</th>${roles.map(r=>`<th>${esc(ROLE_NAMES[r])}</th>`).join("")}</tr></thead><tbody>${pages.map(p=>`<tr><td>${esc(p)}</td>${roles.map(r=>`<td style="text-align:center">${(ROLE_PAGES[r]||[]).includes(p)?"✅":"—"}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`}
+function drawUsers(){const box=$("#acctBox");if(!box)return;const me=activeUser?.id;
+ box.innerHTML=`<table style="min-width:0"><thead><tr><th>Utilisateur</th><th>Profil</th><th>Personnel lié</th><th>Statut</th><th></th></tr></thead><tbody>${USERS.map(u=>`<tr><td><b>${esc(u.name)}</b><br><small class="muted">${esc(u.email||"")}</small></td><td>${u.id===me?esc(ROLE_NAMES[u.role]||u.role):`<select data-chg="accRole" data-id="${esc(u.id)}">${Object.keys(ROLE_NAMES).map(r=>`<option value="${r}"${r===u.role?" selected":""}>${esc(ROLE_NAMES[r])}</option>`).join("")}</select>`}</td><td>${u.role==="teacher"?`<select data-chg="accStaff" data-id="${esc(u.id)}">${staffOpts().map(([a,b])=>`<option value="${esc(a)}"${a===(u.staffId||"")?" selected":""}>${esc(b)}</option>`).join("")}</select>`:"—"}</td><td>${u.disabled?badge("Suspendu","bad"):badge("Actif","ok")}</td><td style="white-space:nowrap">${u.id===me?badge("Vous","info"):`<button class="secondary sm" data-act="accToggle" data-id="${esc(u.id)}">${u.disabled?"Réactiver":"Suspendre"}</button> <button class="secondary sm" data-act="accReset" data-id="${esc(u.id)}" title="Envoyer un e-mail de réinitialisation du mot de passe">🔑</button> <button class="secondary sm danger" data-act="accDel" data-id="${esc(u.id)}">Retirer</button>`}</td></tr>`).join("")||'<tr><td colspan="5" class="muted">Aucun compte.</td></tr>'}</tbody></table>`}
+async function loadUsers(){const box=$("#acctBox");if(!box||activeUser?.role!=="founder")return;
+ try{const q=await fbDb.collection("users").get();USERS=q.docs.map(d=>({id:d.id,...d.data()})).filter(u=>u.schoolId===SCHOOL).sort((a,b)=>String(a.name).localeCompare(String(b.name)));drawUsers()}
+ catch(e){box.innerHTML=`<div class="notice">Impossible de charger les comptes : ${esc(e.message)}. Republiez firestore.rules (V15.14).</div>`}}
+const userUpd=async(id,patch,msg)=>{try{await fbDb.collection("users").doc(id).update(patch);log("👥",msg);save();toast("Enregistré");loadUsers()}catch(e){toast("Échec : "+(e.code||e.message));drawUsers()}};
+Object.assign(A,{
+ accCreate:async()=>{if(activeUser?.role!=="founder")return;
+  const name=$("#newAccName").value.trim(),email=$("#newAccUser").value.trim().toLowerCase(),role=$("#newAccRole").value,pw=$("#newAccPass").value,staffId=role==="teacher"?$("#newAccStaff").value:"";
+  if(!name||!/^\S+@\S+\.\S+$/.test(email)){toast("Nom et e-mail valides obligatoires");return}
+  if(pw.length<8){toast("Mot de passe : 8 caractères minimum");return}
+  if(role==="founder"&&!confirm("Créer un second compte FONDATEUR (tous les droits) ?"))return;
+  toast("Création du compte…");let sec;
+  try{sec=firebase.apps.find(a=>a.name==="sec")||firebase.initializeApp(firebaseConfig,"sec");
+   const cred=await sec.auth().createUserWithEmailAndPassword(email,pw);
+   try{await fbDb.collection("users").doc(cred.user.uid).set({name,email,role,staffId,schoolId:SCHOOL,disabled:false})}catch(e){await cred.user.delete().catch(()=>{});throw e}
+   await sec.auth().signOut();log("👥",`Compte créé : ${name} (${ROLE_NAMES[role]})`);save();
+   ["newAccName","newAccUser","newAccPass"].forEach(i=>$("#"+i).value="");toast("Compte créé : communiquez-lui son e-mail et son mot de passe initial");loadUsers()}
+  catch(e){try{await sec?.auth().signOut()}catch(_){}toast(e.code==="auth/email-already-in-use"?"Cette adresse e-mail a déjà un compte":"Échec : "+(e.code||e.message))}},
+ accToggle:d=>{const u=USERS.find(x=>x.id===d.id);if(!u||u.id===activeUser.id)return;const dis=!u.disabled;if(confirm(`${dis?"Suspendre":"Réactiver"} le compte de ${u.name} ?`))userUpd(u.id,{disabled:dis},`${dis?"Compte suspendu":"Compte réactivé"} : ${u.name}`)},
+ accReset:async d=>{const u=USERS.find(x=>x.id===d.id);if(!u?.email)return;try{await fbAuth.sendPasswordResetEmail(u.email);toast("E-mail de réinitialisation envoyé à "+u.email)}catch(e){toast("Échec : "+(e.code||e.message))}},
+ accDel:async d=>{const u=USERS.find(x=>x.id===d.id);if(!u||u.id===activeUser.id)return;if(!confirm(`Retirer l'accès de ${u.name} ? Il ne pourra plus se connecter.`))return;
+  try{await fbDb.collection("users").doc(u.id).delete();log("👥",`Accès retiré : ${u.name}`);save();toast("Accès retiré");loadUsers()}catch(e){toast("Échec : "+(e.code||e.message))}}
+});
+Object.assign(C,{
+ accRoleSel:v=>{const b=$("#newAccStaffBox");if(b)b.style.display=v==="teacher"?"":"none"},
+ accRole:(v,d)=>{const u=USERS.find(x=>x.id===d.id);if(!u||u.id===activeUser.id)return;if(v==="founder"&&!confirm(`Donner TOUS les droits (Fondateur) à ${u.name} ?`)){drawUsers();return}
+  userUpd(u.id,v==="teacher"?{role:v}:{role:v,staffId:""},`Profil modifié : ${u.name} → ${ROLE_NAMES[v]} (reconnexion nécessaire)`)},
+ accStaff:(v,d)=>{const u=USERS.find(x=>x.id===d.id);if(u)userUpd(u.id,{staffId:v},`Personnel lié : ${u.name}`)}
+});
+
 /* ============ Paie du personnel ============ */
 const MOIS_FR=["janvier","février","mars","avril","mai","juin","juillet","août","septembre","octobre","novembre","décembre"];
 const curMois=()=>UI.f.pm||today().slice(0,7);
@@ -1145,7 +1191,7 @@ function pPaie(){
  <div class="table-wrap"><table><thead><tr><th>Employé</th><th>Fonction</th><th>Base</th><th>Primes</th><th>Retenues</th><th>Avances</th><th>Net à payer</th><th>Statut</th><th></th></tr></thead><tbody>${rows.map(r=>{const p=r.p,paid=!!p?.paidDate;return `<tr><td><b>${esc(r.st.nom)}</b></td><td>${esc(r.st.fonction||"—")}</td><td>${p?`<input class="gin" style="width:120px" type="number" min="0" step="any" value="${+p.base||0}" data-chg="paie" data-sid="${r.st.id}" data-f="base"${paid?" disabled":""}>`:money(r.st.salaire)}</td><td>${inp(r,"primes")}</td><td>${inp(r,"retenues")}</td><td>${inp(r,"avances")}</td><td><b>${money(p?netOf(p):(+r.st.salaire||0))}</b></td><td>${paid?badge("Payé le "+fdate(p.paidDate),"ok"):badge("À payer","warn")}</td><td style="white-space:nowrap">${paid?`<button class="secondary sm" data-act="paieSlip" data-sid="${r.st.id}" title="Fiche de paie">🧾</button> <button class="secondary sm danger" data-act="paieUndo" data-sid="${r.st.id}" title="Annuler le paiement">↩</button>`:`<button class="secondary sm" data-act="paieOne" data-sid="${r.st.id}">💸 Payer</button>${p?` <button class="secondary sm" data-act="paieSlip" data-sid="${r.st.id}" title="Aperçu fiche">🧾</button>`:""}`}</td></tr>`}).join("")||`<tr><td colspan="9" style="text-align:center;padding:30px;color:#71839d">Aucun employé actif. Ajoutez-les dans Personnel (avec leur salaire).</td></tr>`}</tbody></table></div>`}
 PAGES["Paie"]=pPaie;
 function paieSlip(sid){const m=curMois(),st=staffOf(sid),p=paieOf(sid,m);if(!st||!p)return;const n=netOf(p);
- showDoc(`<div class="recu" style="max-width:760px">${S.settings.logo?`<img class="logo" src="${isrc(S.settings.logo)}" alt="" style="float:left">`:""}<h2>${esc(S.settings.nom)}</h2><div style="text-align:center;color:#456080;font-size:12px">${esc(S.settings.sousTitre)} — ${esc(S.settings.adresse)}${S.settings.tel?" — Tél : "+esc(S.settings.tel):""}</div>
+ showDocTwin(`<div class="recu" style="max-width:760px">${S.settings.logo?`<img class="logo" src="${isrc(S.settings.logo)}" alt="" style="float:left">`:""}<h2>${esc(S.settings.nom)}</h2><div style="text-align:center;color:#456080;font-size:12px">${esc(S.settings.sousTitre)} — ${esc(S.settings.adresse)}${S.settings.tel?" — Tél : "+esc(S.settings.tel):""}</div>
  <div style="text-align:center;font-weight:800;background:#082f70;color:#fff;padding:7px;margin:12px 0">FICHE DE PAIE — ${esc(moisLbl(m).toUpperCase())}</div>
  <div class="row"><span>Employé</span><b>${esc(st.nom)}</b></div><div class="row"><span>Fonction</span><b>${esc(st.fonction||"")}${st.matieres?" · "+esc(st.matieres):""}</b></div><div class="row"><span>Salaire de base</span><b>${money(p.base)}</b></div><div class="row"><span>Primes</span><b>${money(p.primes)}</b></div><div class="row"><span>Retenues</span><b>− ${money(p.retenues)}</b></div><div class="row"><span>Avances déduites</span><b>− ${money(p.avances)}</b></div><div class="row" style="font-size:1.15em"><span><b>NET À PAYER</b></span><b>${money(n)}</b></div>
  <p style="font-size:13px;margin-top:14px">Arrêté la présente fiche à la somme de <b>${esc(enLettres(n))} francs guinéens</b>.${p.paidDate?` Payé le ${fdate(p.paidDate)}.`:" (Aperçu — paiement non encore effectué.)"}</p>
@@ -1236,7 +1282,7 @@ async function resumeSession(u){
  if(activeUser||!u)return;
  try{$("#authInfo").textContent="Reprise de votre session…";
   const p=await fbDb.collection("users").doc(u.uid).get();
-  if(!p.exists||p.data().schoolId!=="gsp-divine-grace"){authShow("login");return}
+  if(!p.exists||p.data().schoolId!=="gsp-divine-grace"||p.data().disabled){authShow("login");return}
   activeUser={id:u.uid,name:p.data().name||u.email,username:u.email,email:u.email,role:p.data().role||"teacher",staffId:p.data().staffId||""};
   await cloudPull();authDone()}
  catch(e){console.error(e);activeUser=null;authShow("login")}}
