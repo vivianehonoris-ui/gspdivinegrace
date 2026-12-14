@@ -1,3 +1,7 @@
+V15.18 — SYNCHRONISATION MULTI-APPAREILS (textes)
+- Paramètres : l'encart « Synchronisation pas encore active » était périmé ; il affiche maintenant l'état réel (synchronisé / en attente / hors ligne). Textes Verrouillage et Sauvegarde mis à jour.
+- Aucune règle à republier.
+
 V15.17 — TRAÇABILITÉ
 - Nouvelle page « Traçabilité » (Fondateur et Directeur) : date/heure, utilisateur, profil, action, détail. Filtres par utilisateur et par période, recherche, export CSV, impression.
 - Chaque action est signée : connexion/déconnexion, ajout/modification/suppression de fiches (avec l'ancienne et la nouvelle valeur de chaque champ), notes, paiements, paie, présences, comptes, paramètres.
