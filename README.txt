@@ -1,3 +1,10 @@
+V15.22 — NETTOYAGE DE LA TRAÇABILITÉ
+- Traçabilité > « 🧹 Nettoyer la traçabilité » (Fondateur uniquement) : export CSV automatique, confirmation par le mot SUPPRIMER, puis effacement du journal sur tous les appareils. Une entrée « Traçabilité nettoyée » est ajoutée pour garder la trace du nettoyage.
+- Aucune republication de firestore.rules nécessaire (suppression déjà autorisée au Fondateur).
+
+V15.21 — MONTANTS EN ENTIER
+- Tous les montants s'affichent en toutes lettres chiffrées (ex. 69 100 000 au lieu de 69,1 M).
+
 V15.20 — IMPORT AUTOMATIQUE
 - La liste des 888 élèves est intégrée : elle s'importe seule à la première connexion (avec Internet) d'un Fondateur, Directeur ou Secrétariat, une seule fois. Le bouton « Importer » du menu Élèves reste disponible.
 

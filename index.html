@@ -406,7 +406,7 @@ const money=n=>(Math.round(+n||0)).toLocaleString("fr-FR").replace(/[  ]/g," 
 const num=n=>(Math.round(+n||0)).toLocaleString("fr-FR").replace(/[  ]/g," ");
 const today=()=>new Date().toISOString().slice(0,10);
 const fdate=d=>d?String(d).split("-").reverse().join("/"):"—";
-const short=n=>{n=Math.round(+n||0);return Math.abs(n)>=1e6?(n/1e6).toFixed(1).replace(".",",")+" M":num(n)};
+const short=n=>num(Math.round(+n||0)); // montants toujours écrits en entier (V15.21)
 const f1=n=>n==null?"—":(Math.round(n*100)/100).toFixed(2).replace(".",",");
 const pad=(n,l=4)=>String(n).padStart(l,"0");
 const DAYS=["Lundi","Mardi","Mercredi","Jeudi","Vendredi","Samedi"];
@@ -947,7 +947,7 @@ function docBuild(k){
 const lday=at=>new Date(at).toLocaleDateString("sv-SE");
 function traceRows(){const f=UI.f;return S.log.filter(l=>(!f.tu||l.by===f.tu)&&(!f.td1||lday(l.at)>=f.td1)&&(!f.td2||lday(l.at)<=f.td2))}
 function pTrace(){const L=S.log,f=UI.f,users=[...new Set(L.map(l=>l.by).filter(Boolean))].sort(),rows=traceRows(),shown=rows.slice(0,500);
- return head("Traçabilité",`<button class="secondary" data-act="csvTrace">⬇ Export CSV</button> <button class="secondary" data-act="print">🖨 Imprimer</button>`)+
+ return head("Traçabilité",`<button class="secondary" data-act="csvTrace">⬇ Export CSV</button> <button class="secondary" data-act="print">🖨 Imprimer</button>${activeUser?.role==="founder"?` <button class="secondary danger" data-act="clearTrace">🧹 Nettoyer la traçabilité</button>`:""}`)+
  `<div class="notice">Journal en lecture seule : chaque action (connexion, ajout, modification, suppression, note, paiement…) est enregistrée avec son auteur, la date et l'heure. Les ${LOGMAX} dernières actions sont conservées.</div>
  <div class="toolbar"><input class="search" data-srch placeholder="Rechercher (action, détail, utilisateur)..."><select data-chg="uif" data-k="tu"><option value="">Tous les utilisateurs</option>${users.map(u=>`<option value="${esc(u)}"${f.tu===u?" selected":""}>${esc(u)}</option>`).join("")}</select><label class="muted" style="font-size:12px">Du <input type="date" value="${esc(f.td1||"")}" data-chg="uif" data-k="td1"></label><label class="muted" style="font-size:12px">au <input type="date" value="${esc(f.td2||"")}" data-chg="uif" data-k="td2"></label><span class="muted" style="font-size:12px">${rows.length} action(s)${rows.length>shown.length?" · "+shown.length+" affichées (exportez en CSV pour tout voir)":""}</span></div>
  <div class="table-wrap"><table><thead><tr><th>Date et heure</th><th>Utilisateur</th><th>Action</th><th>Détail</th></tr></thead><tbody>${shown.map(l=>`<tr><td style="white-space:nowrap">${new Date(l.at).toLocaleString("fr-FR",{dateStyle:"short",timeStyle:"medium"})}</td><td>${l.by?`<b>${esc(l.by)}</b><br><small class="muted">${esc(ROLE_NAMES[l.role]||"")}</small>`:'<span class="muted">—</span>'}</td><td>${esc(l.ic||"🔔")} ${esc(l.txt)}</td><td style="font-size:12px;white-space:pre-wrap;max-width:420px">${esc(l.det||"")}</td></tr>`).join("")||`<tr><td colspan="4" style="text-align:center;padding:30px;color:#71839d">Aucune action enregistrée.</td></tr>`}</tbody></table></div>`}
@@ -1017,6 +1017,10 @@ const A={
  lock:()=>{if(!S.settings.pin){toast("Définissez d'abord un code dans Paramètres");return}sessionStorage.removeItem("gsp-ok");showLock()},
  backup:()=>dl(`sauvegarde-gsp-divine-grace-${today()}.json`,JSON.stringify(S),"application/json"),
  demo:()=>{if(S.students.length||S.classes.length){if(prompt("Cela REMPLACE toutes les données actuelles (supprimées aussi sur le cloud, sur tous les appareils) par des données fictives. Une sauvegarde sera téléchargée. Tapez SUPPRIMER pour continuer.")!=="SUPPRIMER")return;A.backup()}S=demoData();saveNow();toast("Données de démonstration chargées");go("dashboard")},
+ clearTrace:()=>{if(activeUser?.role!=="founder"){toast("Réservé au Fondateur");return}
+  const n=S.log.length;if(!n){toast("Le journal est déjà vide");return}
+  if(prompt(`Supprimer les ${n} entrées de la traçabilité (sur tous les appareils) ? Un export CSV sera téléchargé avant. Tapez SUPPRIMER pour confirmer.`)!=="SUPPRIMER")return;
+  A.csvTrace();S.log=[];log("🧹",`Traçabilité nettoyée : ${n} entrée(s) supprimée(s)`,"Export CSV téléchargé avant la suppression.");saveNow();render();toast("Traçabilité nettoyée")},
  reset:()=>{if(prompt("Effacer TOUTES les données (sur tous les appareils) ? Une sauvegarde sera téléchargée avant. Tapez SUPPRIMER pour confirmer.")==="SUPPRIMER"){A.backup();const p=S.settings;S=fresh();S.settings=p;saveNow();toast("Données effacées");go("dashboard")}}
 };
 const C={
