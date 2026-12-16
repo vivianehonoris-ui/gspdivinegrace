@@ -1,6 +1,9 @@
-V15.18 — SYNCHRONISATION MULTI-APPAREILS (textes)
-- Paramètres : l'encart « Synchronisation pas encore active » était périmé ; il affiche maintenant l'état réel (synchronisé / en attente / hors ligne). Textes Verrouillage et Sauvegarde mis à jour.
-- Aucune règle à republier.
+V15.20 — IMPORT AUTOMATIQUE
+- La liste des 888 élèves est intégrée : elle s'importe seule à la première connexion (avec Internet) d'un Fondateur, Directeur ou Secrétariat, une seule fois. Le bouton « Importer » du menu Élèves reste disponible.
+
+V15.19 — CORRECTIF IMPORT ÉLÈVES
+- Corrige la normalisation des noms (échappements) : les 19 classes sont maintenant bien distinguées (avant, 2ème à 12ème étaient fusionnées).
+- Les homonymes d'une même classe sont tous importés.
 
 V15.17 — TRAÇABILITÉ
 - Nouvelle page « Traçabilité » (Fondateur et Directeur) : date/heure, utilisateur, profil, action, détail. Filtres par utilisateur et par période, recherche, export CSV, impression.
@@ -98,3 +101,12 @@ LIMITES
 - Droits enseignants : limités à leurs classes/matières dans l'application seulement (pas côté serveur Firestore) ; un utilisateur technique pourrait encore écrire ailleurs.
 - Deux reçus ou matricules créés au même instant, ou hors ligne, peuvent avoir le même numéro.
 - Le journal d'activité est visible par tous les profils.
+
+
+IMPORT INITIAL DES ELEVES 2026-2027 — V15.19
+- Ouvrir l'application et se connecter avec un compte Fondateur, Directeur ou Secrétariat.
+- Ouvrir le menu « Élèves », puis cliquer « Importer les 888 élèves (2026-2027) ».
+- Confirmer l'opération. Les classes manquantes seront créées et les fiches existantes reconnues seront ignorées.
+- L'import est synchronisé via le mécanisme Firebase existant. Il faut une connexion et les droits Firestore de création/modification sur schools/gsp-divine-grace/classes et students.
+- Le fichier Excel source contient 19 feuilles/classes et 888 noms d'élèves. Les colonnes inscription, 4 versements, contacts et totaux sont vides : aucun montant, téléphone, sexe ou responsable n'est inventé.
+- Les noms complets sont conservés tels qu'ils figurent dans le classeur, dans le champ Nom de la fiche élève. Les autres renseignements peuvent être complétés ensuite.
